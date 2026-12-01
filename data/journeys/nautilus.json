@@ -17,7 +17,7 @@
       "place": "Brooklyn",
       "lat": 40.69,
       "lon": -74.0,
-      "note": "The frigate Abraham Lincoln sails to hunt the 'monster' that has been holing ships. Aboard are Professor Aronnax of the Paris Museum, his servant Conseil and the harpooner Ned Land (Part 1, ch. 3–4).",
+      "note": "The frigate Abraham Lincoln sails to hunt the 'monster' that has been holing ships. Aboard are Professor Aronnax of the Paris Museum, his servant Conseil and the harpooner Ned Land. Verne's own dates for the frigate do not agree: the news that sends her off arrives on 2 July, yet she is off the Falklands on 30 June (Part 1, ch. 2–5).",
       "date": "June 1867",
       "confidence": "low"
     },
@@ -26,13 +26,14 @@
       "place": "Cape Horn",
       "lat": -56.1,
       "lon": -67.3,
-      "note": "Commander Farragut will not risk the Strait of Magellan, and doubles the Horn into the Pacific (Part 1, ch. 5)."
+      "note": "Commander Farragut will not risk the Strait of Magellan, and doubles the Horn into the Pacific (Part 1, ch. 5).",
+      "date": "6 July 1867"
     },
     {
       "year": 1867,
       "place": "The encounter",
       "lat": 31.25,
-      "lon": 139.05,
+      "lon": 136.7,
       "note": "Some 200 miles south of Japan, after three months of empty sea, a glow in the night. Ned's harpoon rings on metal, and the three men are thrown overboard onto the back of a submarine: the Nautilus (Part 1, ch. 5–7).",
       "date": "5 November 1867"
     },
@@ -72,11 +73,19 @@
     },
     {
       "year": 1867,
+      "place": "The wreck of the Florida",
+      "lat": -13.6,
+      "lon": -138.0,
+      "note": "Through the window, a three-master sunk only hours before, her drowned crew still lashed to the deck, the helmsman's hand on the wheel. The name on her stern: Florida, Sunderland (Part 1, ch. 18).",
+      "date": "11 December 1867",
+      "confidence": "low"
+    },
+    {
+      "year": 1867,
       "place": "Clermont-Tonnerre",
       "lat": -18.47,
       "lon": -136.45,
-      "note": "Off a Tuamotu atoll Aronnax studies how coral builds islands (Part 1, ch. 18).",
-      "date": "11 December 1867"
+      "note": "Off a Tuamotu atoll Aronnax studies how coral builds islands (Part 1, ch. 18)."
     },
     {
       "year": 1867,
@@ -85,6 +94,21 @@
       "lon": -149.0,
       "note": "The Society Islands left to the east (Part 1, ch. 18).",
       "date": "15 December 1867"
+    },
+    {
+      "waypoint": true,
+      "lat": -16.8,
+      "lon": -173.5
+    },
+    {
+      "waypoint": true,
+      "lat": -15.8,
+      "lon": 179.5
+    },
+    {
+      "waypoint": true,
+      "lat": -15.2,
+      "lon": 168.4
     },
     {
       "year": 1867,
@@ -112,12 +136,17 @@
       "date": "11 January 1868"
     },
     {
+      "waypoint": true,
+      "lat": -11.3,
+      "lon": 123.0
+    },
+    {
       "year": 1868,
       "place": "The coral cemetery",
       "lat": -15.0,
       "lon": 107.3,
-      "note": "The prisoners are drugged and shut in. A crewman, hurt in the night, dies, and is buried in a coral grove on the seabed (Part 1, ch. 22–23).",
-      "date": "18 January 1868",
+      "note": "On the 18th the prisoners are drugged and shut in. A crewman, hurt in the night, dies, and the next day Nemo's men bury him in a coral grove on the seabed (Part 1, ch. 23–24).",
+      "date": "19 January 1868",
       "confidence": "low"
     },
     {
@@ -151,6 +180,15 @@
       "lat": 11.48,
       "lon": 73.0,
       "note": "Between the Maldives and the Laccadives (Part 2, ch. 4)."
+    },
+    {
+      "year": 1868,
+      "place": "The Sea of Oman",
+      "lat": 23.75,
+      "lon": 58.9,
+      "note": "Four days wandering the Sea of Oman; Ned hopes for the Persian Gulf, but Nemo has other plans. Leaving, a glimpse of Muscat: white houses and forts against black rock, green terraces (Part 2, ch. 4).",
+      "date": "3 February 1868",
+      "confidence": "low"
     },
     {
       "year": 1868,
@@ -305,6 +343,15 @@
     },
     {
       "year": 1868,
+      "place": "The cachalots",
+      "lat": -50.5,
+      "lon": -46.0,
+      "note": "Nemo will not let Ned hunt the whales, but turns the Nautilus's spur on a pack of sperm whales and slaughters them (Part 2, ch. 12).",
+      "date": "14 March 1868",
+      "confidence": "low"
+    },
+    {
+      "year": 1868,
       "place": "The ice barrier",
       "lat": -67.65,
       "lon": -53.8,
@@ -339,12 +386,27 @@
       "date": "31 March 1868"
     },
     {
+      "waypoint": true,
+      "lat": -51.2,
+      "lon": -58.0
+    },
+    {
+      "waypoint": true,
+      "lat": -5.3,
+      "lon": -34.6
+    },
+    {
       "year": 1868,
       "place": "The mouth of the Amazon",
       "lat": 0.6,
       "lon": -48.5,
       "note": "Land at last, too far for Ned to swim (Part 2, ch. 17).",
       "date": "11 April 1868"
+    },
+    {
+      "waypoint": true,
+      "lat": 14.6,
+      "lon": -60.3
     },
     {
       "year": 1868,
@@ -365,6 +427,14 @@
     },
     {
       "year": 1868,
+      "place": "Off Long Island",
+      "lat": 40.3,
+      "lon": -72.5,
+      "note": "A hurricane, ridden out on the surface, wrecks Ned's hope of escaping near New York. Verne dates it 18 May, after the visit to the Newfoundland Bank that his next chapter dates 15 May (Part 2, ch. 19–20).",
+      "confidence": "low"
+    },
+    {
+      "year": 1868,
       "place": "The Grand Banks",
       "lat": 43.0,
       "lon": -50.5,
@@ -381,6 +451,19 @@
       "confidence": "low"
     },
     {
+      "waypoint": true,
+      "lat": 51.3,
+      "lon": -11.5
+    },
+    {
+      "year": 1868,
+      "place": "Land's End",
+      "lat": 49.95,
+      "lon": -6.0,
+      "note": "Past Ireland and within sight of Land's End and the Scilly Isles. Aronnax hopes for France, but the Nautilus turns away and spends the next day circling (Part 2, ch. 20).",
+      "date": "30 May 1868"
+    },
+    {
       "year": 1868,
       "place": "The wreck of the Vengeur",
       "lat": 47.4,
@@ -393,8 +476,8 @@
       "place": "The Maelstrom",
       "lat": 67.8,
       "lon": 12.75,
-      "note": "After some weeks adrift in the north, the three escape in the dinghy as the Nautilus is drawn into the whirlpool. They wake in a fisherman's hut in the Lofoten Islands (Part 2, ch. 22–23).",
-      "date": "20 June 1868",
+      "note": "Some two or three weeks later, after wandering the northern seas, the three escape in the dinghy as the Nautilus is drawn into the whirlpool. They wake in a fisherman's hut in the Lofoten Islands (Part 2, ch. 22–23).",
+      "date": "June 1868",
       "confidence": "low"
     }
   ]

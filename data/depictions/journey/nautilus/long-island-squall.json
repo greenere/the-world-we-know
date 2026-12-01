@@ -1,0 +1,11 @@
+{
+  "subject": "journey/nautilus",
+  "era": "long-island-squall",
+  "provider": "openai",
+  "method": "built-in imagegen",
+  "date": "2026-11-30",
+  "prompt": "Use case: illustration-story. A single landscape 3:2 illustration for the historical atlas sketchbook of Jules Verne's Twenty Thousand Leagues Under the Sea. A nineteenth-century naturalist's field sketch in graphite and sepia pen with restrained transparent watercolour washes on warm ivory paper. Fine irregular parallel hatching, economical contour lines, a few details sharply observed; leave areas of cream paper around irregular unfinished edges. One coherent scene that reads at small sizes. No captions, labels, border, binding, signatures, photorealism, modern equipment, or Disney submarine designs. Off Long Island in an Atlantic gale in 1868 at failing daylight. Close view from the low wet iron platform of the Nautilus: Captain Nemo stands braced, a stout rope around his waist, and the French naturalist Aronnax grips the rail beside him, both in soaked plain dark period coats, seen from behind. Beyond one shoulder a tiny distant 1860s paddle or screw steamer with a single funnel struggles between towering slate swells under a dirty violet sky. Wind-struck diagonal rain, deck awash, no coast or modern conning tower.",
+  "reference_sources": [
+    "https://www.gutenberg.org/ebooks/164"
+  ]
+}

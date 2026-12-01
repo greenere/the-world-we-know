@@ -126,7 +126,11 @@ async function openPage() {
   if (!opt.plain) await page.evaluateOnNewDocument(virtualClock);
   await page.goto(url, {waitUntil: 'networkidle0', timeout: 120_000});
   if (opt.plain) return {browser, page};
-  await page.waitForFunction(() => window.capture && window.atlas?.map?.loaded() && !document.getElementById('loading'), {timeout: 120_000, polling: 250});
+  // On the globe MapLibre's loaded() never turns true, though the style and every tile are in.
+  await page.waitForFunction(() => {
+    const map = window.atlas?.map;
+    return window.capture && map && (map.loaded() || (map.isStyleLoaded() && map.areTilesLoaded())) && !document.getElementById('loading');
+  }, {timeout: 120_000, polling: 250});
   await page.evaluate(() => window.capture.ready());
   // Let the first frame settle: tiles, labels, the fog snapped to its year.
   await new Promise(r => setTimeout(r, 1500));

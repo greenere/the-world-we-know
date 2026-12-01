@@ -1,0 +1,11 @@
+{
+  "subject": "journey/nautilus",
+  "era": "cornish-headland",
+  "provider": "openai",
+  "method": "built-in imagegen",
+  "date": "2026-11-30",
+  "prompt": "Use case: illustration-story. A single landscape 3:2 illustration for the historical atlas sketchbook of Jules Verne's Twenty Thousand Leagues Under the Sea. A nineteenth-century naturalist's field sketch in graphite and sepia pen with restrained transparent watercolour washes on warm ivory paper. Fine irregular parallel hatching, economical contour lines, a few details sharply observed; leave areas of cream paper around irregular unfinished edges. One coherent scene that reads at small sizes. No captions, labels, border, binding, signatures, photorealism, modern equipment, or Disney submarine designs. View looking south over the low iron foredeck of the Nautilus between Cornwall and the Scilly Isles, in late May 1868. Two small figures in period seagoing coats seen from behind, a stocky harpooner turning to speak to a French naturalist. Far left a distant granite headland, far right a few much lower island silhouettes, with broad open water between. Cool light, long silver ripples on pale green water, emphasis on far-separated distant shores and the quiet exchange, no lighthouse or buildings close by.",
+  "reference_sources": [
+    "https://www.gutenberg.org/ebooks/164"
+  ]
+}
