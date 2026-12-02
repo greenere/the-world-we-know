@@ -302,7 +302,7 @@ export class Capture {
     // Every instrument and piece the video will call for, loaded before the first note.
     const seen = new Set<string>();
     for (const {h} of heard) {
-      const key = `${h.style.id}|${h.year === undefined ? '' : Math.round(h.year / 50)}`;
+      const key = `${h.style.id}|${h.year === undefined ? '' : Math.round(h.year / 50)}|${h.tunes?.[0]?.id ?? ''}`;
       if (!seen.has(key)) {
         seen.add(key);
         score.preload(h);

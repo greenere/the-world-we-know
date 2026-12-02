@@ -64,6 +64,51 @@ export interface Soundscapes {
   viewpoints: (Span & {vp: VpId; tradition: string})[];
   /** Whose music is heard in a region, in which years. */
   lands: (Span & {regions: string[]; vp: VpId})[];
+  /** Tunes of regions with no tradition of their own here, and of the empty sea and ice: a traveller's own
+   * tradition plays them. */
+  airs?: Air[];
+}
+
+/** A region's tune (or the empty sea's, or the ice's), arranged for every tradition and age. */
+export interface Air {
+  id: string;
+  name: string;
+  about: string;
+  score: string;
+  beat: number;
+  meter: number;
+  /** For the places where no one lived within reach: the sea, or the ice and empty lands. */
+  empty?: 'sea' | 'ice';
+  regions?: string[];
+  source: string;
+  /** The study whose description of the music it follows. */
+  after?: string;
+  confidence: string;
+}
+
+const AGES: [string, number][] = [['early', -500], ['classical', 500], ['caravans', 1400], ['crossings', 1800], ['steam', 1900], ['shared', Infinity]];
+
+/** The air of a region, if it has one. */
+export function airOf(sc: Soundscapes, region: {id: string; within?: string[]} | undefined): Air | null {
+  if (!region) return null;
+  const ids = [region.id, ...(region.within ?? [])];
+  return sc.airs?.find(a => a.regions?.some(id => ids.includes(id))) ?? null;
+}
+
+/** An air as `tradition` plays it in `year`: its arrangement for that age, as one of the tradition's tunes. */
+export function airTune(air: Air, tradition: Tradition, year: number): Tune {
+  const age = AGES.find(([, until]) => year < until)![0];
+  return {
+    id: `air-${air.id}-${tradition.id}-${age}`,
+    name: air.name,
+    about: air.about,
+    midi: `midi/air-${air.id}-${tradition.id}-${age}.mid`,
+    beat: air.beat,
+    meter: air.meter,
+    theme: air.id,
+    source: air.source,
+    confidence: air.confidence,
+  };
 }
 
 const within = (s: Span, year: number) => (s.from === undefined || year >= s.from) && (s.until === undefined || year < s.until);

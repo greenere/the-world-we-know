@@ -1,0 +1,10 @@
+{
+ "id": "mele-pahu",
+ "name": "A chant to the pahu",
+ "source": "atlas-composed",
+ "meter": 4,
+ "pickup": 0,
+ "transpose": 0,
+ "about": "A chant composed for this atlas in the manner of the mele pahu, the Hawaiian chants delivered to the sharkskin pahu drum (Roberts 1926): a recitation on two or three neighbouring notes, held tones shaken by the ʻiʻi vibrato, each line falling back to its reciting note.",
+ "notes": "D4:1 D4:1 E4:1 D4:1 | E4:2 G4:2 | E4:1 D4:1 E4:2 | D4:4 / G4:1 G4:1 E4:1 G4:1 | A4:2 G4:2 | E4:1 G4:1 E4:1 D4:1 | E4:4 / D4:1 E4:1 G4:1 A4:1 | G4:2 E4:2 | D4:1 E4:1 D4:1 C4:1 | D4:4 /"
+}

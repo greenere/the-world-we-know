@@ -1,0 +1,10 @@
+{
+ "id": "long-song-north",
+ "name": "A song of the taiga",
+ "source": "atlas-composed",
+ "meter": 4,
+ "pickup": 0,
+ "transpose": 0,
+ "about": "A song composed for this atlas in the manner of the long-held songs of Siberia's Turkic and Mongolic peoples, the Sakha toyuk and the Tuvan uzun yryt (Levin 2006): a narrow pentatonic line, long notes broken by quick turns in the throat.",
+ "notes": "A4:3 B4:0.5 A4:0.5 | G4:2 A4:2 | E4:3 G4:0.5 E4:0.5 | D4:4 / D4:1 E4:1 G4:2 | A4:3 B4:0.5 A4:0.5 | G4:1 E4:1 G4:2 | A4:4 / B4:2 A4:1 G4:1 | A4:3 G4:0.5 E4:0.5 | G4:2 E4:2 | D4:4 /"
+}

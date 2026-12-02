@@ -1,0 +1,10 @@
+{
+ "id": "tende",
+ "name": "A tende song",
+ "source": "atlas-composed",
+ "meter": 6,
+ "pickup": 0,
+ "transpose": 0,
+ "about": "A song composed for this atlas in the manner of the Tuareg women's tende songs (Wendt 1998): a short pentatonic call and the chorus's answer, over the tende mortar drum in a lilting six.",
+ "notes": "A4:1 A4:1 G4:1 A4:2 C5:1 | A4:2 G4:1 E4:3 / G4:1 G4:1 E4:1 G4:2 A4:1 | G4:2 E4:1 D4:3 / A4:1 C5:1 D5:1 C5:2 A4:1 | G4:2 A4:1 G4:3 / E4:1 G4:1 E4:1 D4:2 C4:1 | D4:6 /"
+}

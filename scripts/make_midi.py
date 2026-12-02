@@ -482,7 +482,7 @@ def mama_hao_mingbai(score: dict) -> list[Track]:
 
 # Tunes too short to make a verse alone go round this many times in each verse (the same in every age, so
 # that a change of age still finds the matching phrase).
-PASSES = {"huayno": 3, "mbira-cycle": 3, "gallop": 3, "son": 2, "doos-ya-lellee": 2, "seikilos": 2, "call-response": 2, "dolanan": 2, "bilahari": 2, "calliope": 2, "lamban": 2, "riu-riu-chiu": 2, "claire-fontaine": 3, "stomp-dance": 2, "katajjaq": 2, "shuffle-dance": 2, "ahidus": 2}
+PASSES = {"huayno": 3, "mbira-cycle": 3, "gallop": 3, "son": 2, "doos-ya-lellee": 2, "seikilos": 2, "call-response": 2, "dolanan": 2, "bilahari": 2, "calliope": 2, "lamban": 2, "riu-riu-chiu": 2, "claire-fontaine": 3, "stomp-dance": 2, "katajjaq": 2, "shuffle-dance": 2, "ahidus": 2, "canoe-song": 2, "tende": 2}
 
 
 def theme(name: str, members: list[str], beat: float, levels: list[float], play, top: int = 66, taiko: bool = False, transpose: int = 2, bars: int = 0, bed=None):
@@ -1682,6 +1682,32 @@ INUIT = {
     },
 }
 
+# Polynesia's two themes, composed for the atlas: a chant to the pahu, the sharkskin drum (the ceremonial
+# one), recited on a few notes as the Hawaiian mele pahu were, and a paddling song (the folk one), a leader's
+# line and the paddlers' answer over the tōʻere slit drum. From voices and drums, the ʻohe hano ihu (nose
+# flute), through the himene the missions taught from the 1820s, to the guitar and ukulele and a film orchestra.
+PAHU = ("pahu", 45, [0, 2], 0, 60)
+IPU = ("ipu", 60, [1, 3], 0, 44)
+TOERE = ("toere", 76, [0, 1, 2, 3], 0, 46)
+POLYNESIA = {
+    "mele": {
+        "early": {"lead": [("voices", 0), ("voices", 0), ("voices", 0)], "join": [(1, "voices", -1, 46)], "drums": [PAHU]},
+        "classical": {"lead": [("voices", 0), ("voices", 0), ("voices", 0)], "join": [(1, "voices", -1, 48)], "drums": [PAHU, ("ipu", 60, [1, 3], 1, 44)]},
+        "caravans": {"lead": [("voices", 0), ("voices", 0), ("voices", 0)], "join": [(0, "voices", -1, 50)], "drums": [PAHU, IPU, ("pahu", 45, [1.5], 2, 44)]},
+        "crossings": {"lead": [("voices", 0), ("ihu", 0), ("voices", 0)], "join": [(0, "voices", -1, 50)], "drums": [PAHU, IPU]},
+        "steam": {"lead": [("voices", 0), ("himene", 0), ("himene", 0)], "join": [(1, "voices", -1, 48)], "hold": ("himene", -1, 1), "drums": [("pahu", 45, [0, 2], 0, 52)]},
+        "shared": {"lead": [("voices", 0), ("strings", 0), ("horn", 0)], "join": [(0, "voices", -1, 48), (2, "voices", 0, 52)], "drums": [PAHU, ("ipu", 60, [1, 3], 1, 40)]},
+    },
+    "canoe": {
+        "early": {"lead": [("voices", 0), ("voices", 0), ("voices", 0)], "respond": [("men", -1, 76)], "drums": [TOERE]},
+        "classical": {"lead": [("voices", 0), ("voices", 0), ("ihu", 0)], "respond": [("men", -1, 76)], "drums": [TOERE]},
+        "caravans": {"lead": [("voices", 0), ("voices", 0), ("voices", 0)], "respond": [("men", -1, 78)], "join": [(2, "ihu", 1, 36)], "drums": [TOERE, ("pahu", 45, [0], 1, 52)]},
+        "crossings": {"lead": [("ihu", 0), ("voices", 0), ("voices", 0)], "respond": [("men", -1, 78)], "drums": [TOERE, ("pahu", 45, [0], 1, 52)]},
+        "steam": {"lead": [("guitar", 0), ("voices", 0), ("guitar", 0)], "respond": [("himene", -1, 70)], "pulse": [("guitar", 1, 40, 0.5, [-12, -5])], "drums": [("ipu", 60, [0, 1.5, 2, 3], 0, 40)]},
+        "shared": {"lead": [("guitar", 0), ("strings", 0), ("voices", 0)], "respond": [("himene", -1, 70)], "pulse": [("guitar", 0, 38, 0.5, [-12, -5])], "drums": [("toere", 76, [0, 1, 2, 3], 0, 42)]},
+    },
+}
+
 # The Mississippian world's two themes, composed for the atlas in the manner of the Southeast's music, which
 # its peoples (Muscogee, Cherokee, Choctaw, Chickasaw) carried on: a stomp dance of the Green Corn ceremony
 # (the ceremonial one), where there is no drum, only a leader's call, the men's answer and the women's
@@ -1771,6 +1797,7 @@ INUIT_BEAT = {"qilaut": [0.46, 0.44, 0.42, 0.42, 0.4, 0.4], "katajjaq": [0.3, 0.
 MISSISSIPPIAN_BEAT = {"stomp": [0.5, 0.48, 0.47, 0.46, 0.45, 0.45], "cane": [0.6, 0.58, 0.56, 0.55, 0.54, 0.52]}
 HAUDENOSAUNEE_BEAT = {"feather": [0.34, 0.33, 0.32, 0.31, 0.3, 0.3], "shuffle": [0.38, 0.37, 0.36, 0.35, 0.34, 0.34]}
 MAGHREB_BEAT = {"nuba": [0.46, 0.44, 0.42, 0.42, 0.4, 0.4], "ahidus": [0.28, 0.27, 0.26, 0.26, 0.25, 0.25]}
+POLYNESIA_BEAT = {"mele": [0.5, 0.48, 0.46, 0.46, 0.45, 0.44], "canoe": [0.36, 0.35, 0.34, 0.34, 0.33, 0.32]}
 RUSSIA_BEAT = {"tsar": [0.8, 0.76, 0.75, 0.72, 0.7, 0.7], "uchnem": [0.75, 0.72, 0.7, 0.68, 0.66, 0.65]}
 
 MAYA_BEAT = {"tun": [0.8, 0.76, 0.72, 0.7, 0.66, 0.64], "son": [0.34, 0.32, 0.31, 0.3, 0.29, 0.28]}
@@ -1790,7 +1817,8 @@ for table, beats, scores in ((EUROPE, EUROPE_BEAT, {"emmanuel": "veni-emmanuel",
                               (EGYPT, EGYPT_BEAT, {"hymn": "egypt-hymn", "nile": "nile-song"}), (PERSIA, PERSIA_BEAT, {"royal": "naqqareh-khaneh", "shesh": "shesh-o-hasht"}),
                               (TURKS, TURKS_BEAT, {"mehter": "mehter-march", "turku": "turku"}),
                               (INUIT, INUIT_BEAT, {"qilaut": "qilaut-song", "katajjaq": "katajjaq"}), (MISSISSIPPIAN, MISSISSIPPIAN_BEAT, {"stomp": "stomp-dance", "cane": "cane-flute"}),
-                              (HAUDENOSAUNEE, HAUDENOSAUNEE_BEAT, {"feather": "feather-dance", "shuffle": "shuffle-dance"}), (MAGHREB, MAGHREB_BEAT, {"nuba": "nuba", "ahidus": "ahidus"})):
+                              (HAUDENOSAUNEE, HAUDENOSAUNEE_BEAT, {"feather": "feather-dance", "shuffle": "shuffle-dance"}), (MAGHREB, MAGHREB_BEAT, {"nuba": "nuba", "ahidus": "ahidus"}),
+                              (POLYNESIA, POLYNESIA_BEAT, {"mele": "mele-pahu", "canoe": "canoe-song"})):
     # A key is the theme's tune prefix; the Maya's son is "mayason" so its files don't meet the Mexica's.
     for th, eras in table.items():
         sc = json.loads((SCORES / f"{scores[th]}.json").read_text())
@@ -1895,6 +1923,53 @@ def roman(levels: list[float]):
     return arrange
 
 
+# Airs: the music of a region with no tradition of its own in the atlas (Aboriginal Australia, Siberia, the
+# Sahara), and of the empty places (the open sea, the ice). The region gives the tune; whoever travels there
+# plays it, each tradition with its own players of the age and its own manner, the arrangement of its folk
+# theme. Over the sea and the ice there are no drums. Files: air-<air>-<tradition>-<era>.mid.
+AIRS = {"open-sea": (0.55, True), "the-ice": (0.85, True), "songline": (0.42, False), "long-song-north": (0.6, False), "tende": (0.32, False)}
+TABLES = {"chant": EUROPE, "maqam": MAQAM, "greek": GREEK, "andes": ANDES, "steppe": STEPPE, "mexica": MEXICA, "maya": MAYA, "ethiopia": ETHIOPIA, "griot": GRIOT, "swahili": SWAHILI,
+          "iberia": IBERIA, "france": FRANCE, "germany": GERMANY, "norse": NORSE, "russia": RUSSIA, "egypt": EGYPT, "persia": PERSIA, "turks": TURKS, "inuit": INUIT,
+          "mississippian": MISSISSIPPIAN, "haudenosaunee": HAUDENOSAUNEE, "maghreb": MAGHREB, "polynesia": POLYNESIA}
+
+
+def air_players(trad: str, era: str, meter: int, scale: set[int], empty: bool):
+    """Who plays an air for `trad` in `era`, and how: (members, play, keyword arguments for theme())."""
+    if trad in TABLES:
+        spec = list(TABLES[trad].values())[1][era]
+        if empty:
+            spec = {k: v for k, v in spec.items() if k not in ("drums", "pulse", "drone")}
+        return members_of(spec), arranged(spec, meter, scale), {"top": 62, "bars": 1}
+    if trad == "japan":
+        return JAPAN_MEMBERS[era], JAPAN_PLAY[era], {"top": 62, "bars": 1}
+    if trad == "raga":
+        return INDIA_MEMBERS[era], INDIA_PLAY[era], {"top": 60, "bars": 1, "bed": _tanpura}
+    if trad == "gamelan":
+        return GAMELAN_MEMBERS, gamelan(GAMELAN["dolanan"][era], 16), {"top": 60}
+    if trad == "mbira":
+        return MBIRA_MEMBERS, mbira(MBIRA["song"][era]), {"top": 60, "bars": 1}
+    if trad in ("china", "rome"):
+        play = {"china": {"early": _early, "classical": _classical, "caravans": _caravans, "crossings": _crossings, "steam": _steam, "shared": _shared},
+                "rome": {"early": _seik_early, "classical": _seik_classical, "caravans": _seik_caravans, "crossings": _seik_crossings, "steam": _seik_steam, "shared": _seik_shared}}[trad][era]
+        members = {"china": {"early": ["xun", "se", "bianzhong", "bianqing", "tezhong", "drum"], "classical": ["qin", "xiao", "se", "bianzhong"], "caravans": ["pipa", "dizi", "sheng", "drum"],
+                             "crossings": ["huqin", "dizi", "pipa", "clapper", "woodblock"], "steam": ["suona", "sheng", "drum", "cymbals", "gong"], "shared": ["huqin", "dizi", "yangqin"]},
+                   "rome": {"early": ["kithara", "tibia"], "classical": ["kithara", "tibia", "crotala"], "caravans": ["vielle", "flauto", "liuto", "tympanum"],
+                            "crossings": ["liuto", "flauto", "viola", "cembalo"], "steam": ["mandolino", "oboe", "strings"], "shared": ["pianoforte", "strings", "horn", "oboe"]}}[trad][era]
+        return members, play, {"top": 62, "bars": 1}
+    return None
+
+
+AIR_THEME = {}
+for air, (beat, empty) in AIRS.items():
+    sc = json.loads((SCORES / f"{air}.json").read_text())
+    scale = {p % 12 for p, _, _ in parse_notes(sc["notes"], 0) if p is not None}
+    for trad in [*TABLES, "china", "rome", "japan", "raga", "gamelan", "mbira"]:
+        for era in ERA_KEYS:
+            members, play, kw = air_players(trad, era, sc.get("meter", 4), scale, empty)
+            levels = [min(x, 1.5) for x in LEVELS[era][:2]] if empty else LEVELS[era][:2]
+            AIR_THEME[f"air-{air}-{trad}-{era}"] = (air, theme(f"air_{air}_{trad}_{era}", members, beat, levels, play, transpose=0, **kw))
+
+
 PIECES = {
     "guanju": guanju,
     "confucius-hymn": confucius_hymn,
@@ -1906,7 +1981,7 @@ PIECES = {
 
 def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
-    jobs = {**{n: (n, a) for n, a in PIECES.items()}, **THEME, **ROME_THEME, **ASIA_THEME, **LATER_THEME}
+    jobs = {**{n: (n, a) for n, a in PIECES.items()}, **THEME, **ROME_THEME, **ASIA_THEME, **LATER_THEME, **AIR_THEME}
     for name, (source, arrange) in jobs.items():
         score = json.loads((SCORES / f"{source}.json").read_text(encoding="utf-8"))
         size = write(OUT / f"{name}.mid", arrange(score))

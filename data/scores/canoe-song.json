@@ -1,0 +1,10 @@
+{
+ "id": "canoe-song",
+ "name": "A paddling song",
+ "source": "atlas-composed",
+ "meter": 4,
+ "pickup": 0,
+ "transpose": 0,
+ "about": "A song composed for this atlas in the manner of the Polynesian paddling and welcome songs that met Cook's and Bougainville's ships: a leader's line and the paddlers' answer, in a steady stroke.",
+ "notes": "A4:1 G4:1 A4:2 | C5:1 A4:1 G4:2 / A4:1 G4:1 E4:2 | G4:1 E4:1 D4:2 / D4:1 E4:1 G4:2 | A4:1 G4:1 A4:2 / C5:1 A4:1 G4:1 E4:1 | D4:4 /"
+}

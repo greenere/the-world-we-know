@@ -215,6 +215,8 @@ export interface Journey {
   years: string;
   kind: string;
   viewpoint: VpId;
+  /** The tradition its travellers' own musicians play, where the viewpoint has none (Humanity's journeys). */
+  music?: string;
   summary: string;
   source: string;
   confidence: string;

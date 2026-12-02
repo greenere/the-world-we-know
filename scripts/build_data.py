@@ -1534,6 +1534,7 @@ def load_translations(journeys, regions_by_id, inventions, vp_ids, viewpoints, c
     sids = {x["id"] for x in straditions}
     # Pieces, and the themes whose arrangements they are (a theme has a name and a sentence too).
     tids = {tu["id"] for x in straditions for tu in x.get("tunes", [])} | {th["id"] for x in straditions for th in x.get("themes", [])}
+    tids |= {a["id"] for a in json.loads((DATA / "soundscapes.json").read_text(encoding="utf-8")).get("airs", [])}
     for k in sz:
         if k not in sids:
             fail(f"i18n/zh/soundscapes.json: unknown tradition {k!r}")
@@ -1736,7 +1737,7 @@ def load_living(sources, viewpoints, journey_ids):
 SOUND_VOICES = ("pluck", "lute", "bow", "flute", "reed", "pipe", "voice", "bell", "stone", "metal", "tine", "keys", "gong")
 SOUND_PATTERNS = ("wander", "alap", "ostinato")
 SOUND_ROLES = ("melody", "accompany", "both", "accent", "part")
-NOT_INSTRUMENTS = {"voices", "cantores", "psaltes", "khoomei", "sygyt", "sindhen", "clap", "hooves", "katajjaq", "stomp", "men"}
+NOT_INSTRUMENTS = {"voices", "cantores", "psaltes", "khoomei", "sygyt", "sindhen", "clap", "hooves", "katajjaq", "stomp", "men", "himene"}
 NOTE_RE = re.compile(r"^([A-G][#b]?-?\d|r):[\d.]+/?$")
 
 
@@ -1751,7 +1752,7 @@ def load_soundscapes(sources, vp_ids, regions_by_id, music_ids, city_ids) -> dic
     """The atlas's music (data/soundscapes.json): the traditions it plays, which one each viewpoint hears in
     which years, and whose music is heard in a region (for a traveller passing through)."""
     doc = json.loads((DATA / "soundscapes.json").read_text(encoding="utf-8"))
-    out = {"traditions": [], "viewpoints": [], "lands": []}
+    out = {"traditions": [], "viewpoints": [], "lands": [], "airs": []}
     manifest = ROOT / "public" / "audio" / "samples.json"
     samples = json.loads(manifest.read_text(encoding="utf-8"))["instruments"] if manifest.exists() else {}
     ids = set()
@@ -1841,6 +1842,33 @@ def load_soundscapes(sources, vp_ids, regions_by_id, music_ids, city_ids) -> dic
             if rid not in regions_by_id:
                 fail(f"soundscapes.json lands[{k}]: unknown region {rid!r}")
         out["lands"].append(r)
+    # Airs: a region's tune, played by whichever tradition travels there (every tradition has its arrangement).
+    played = [x["id"] for x in out["traditions"] if x.get("tunes")]
+    empties = set()
+    for k, a in enumerate(doc.get("airs", [])):
+        where = f"soundscapes.json airs[{k}] {a.get('id')!r}"
+        for key in ("id", "name", "score", "about", "source", "confidence"):
+            if key not in a:
+                fail(f"{where}: missing {key}")
+        if not (DATA / "scores" / f"{a.get('score')}.json").exists():
+            fail(f"{where}: no score data/scores/{a.get('score')}.json")
+        check_ref(where, a.get("source"), a.get("confidence"), sources)
+        if a.get("after") and a["after"] not in sources:
+            fail(f"{where}: unknown source {a['after']!r}")
+        if a.get("empty") not in (None, "sea", "ice") or bool(a.get("empty")) == bool(a.get("regions")):
+            fail(f"{where}: needs either `empty` (sea or ice) or `regions`")
+        if a.get("empty"):
+            empties.add(a["empty"])
+        for rid in a.get("regions", []):
+            if rid not in regions_by_id:
+                fail(f"{where}: unknown region {rid!r}")
+        missing = [f"{t}-{e}" for t in played for e in ("early", "classical", "caravans", "crossings", "steam", "shared")
+                   if not (ROOT / "public" / "audio" / "midi" / f"air-{a.get('id')}-{t}-{e}.mid").exists()]
+        if missing:
+            fail(f"{where}: no arrangement for {', '.join(missing[:4])}{'…' if len(missing) > 4 else ''} (run scripts/make_midi.py)")
+        out["airs"].append(a)
+    if doc.get("airs") and empties != {"sea", "ice"}:
+        fail("soundscapes.json airs: one air must be for the empty sea and one for the ice")
     return out
 
 
@@ -2189,6 +2217,9 @@ def main() -> int:
     sizes["inventions.json"] = write_json("inventions.json", inventions)
     sizes["living.json"] = write_json("living.json", living)
     soundscapes = load_soundscapes(sources, vp_ids, regions_by_id, {x["id"] for x in living if x["kind"] == "music"}, {c["id"] for c in cities})
+    for j in journeys:
+        if j.get("music") and j["music"] not in {x["id"] for x in soundscapes["traditions"]}:
+            fail(f"journeys/{j['id']}.json: unknown music tradition {j['music']!r}")
     sizes["soundscapes.json"] = write_json("soundscapes.json", soundscapes)
     sizes["beyond.json"] = write_json("beyond.json", beyond)
     sizes["sources.json"] = write_json("sources.json", sources)

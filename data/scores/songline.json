@@ -1,0 +1,10 @@
+{
+ "id": "songline",
+ "name": "A song of the country",
+ "source": "atlas-composed",
+ "meter": 4,
+ "pickup": 0,
+ "transpose": 0,
+ "about": "A song composed for this atlas in the manner of the Central Australian songs Catherine Ellis described (1985): it starts high and comes down by steps to the low tonic, each step a repeated rhythm, to the beat of clapsticks. It borrows the manner of public song only, nothing restricted or sacred.",
+ "notes": "D5:1 D5:1 D5:2 | C5:1 C5:1 A4:2 / C5:1 C5:1 C5:2 | A4:1 A4:1 G4:2 / A4:1 A4:1 G4:2 | F4:1 F4:1 D4:2 / F4:1 D4:1 D4:2 | C4:1 C4:1 A3:2 / C4:1 C4:1 D4:2 | D4:1 D4:1 D4:2 /"
+}

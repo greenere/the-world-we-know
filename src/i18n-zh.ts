@@ -27,6 +27,8 @@ export const zhUi: Record<string, string> = {
   'Follow the map again': '重新跟随地图',
   'Chosen in the settings': '在设置中选择',
   'With {who}, in {place}': '随{who}，在{place}',
+  'With {who}, far from any people': '随{who}，远离一切人烟',
+  'With {who}, in {place}: its song, as their own musicians would play it': '随{who}，在{place}：当地的歌，由他们自己的乐手演奏',
   'Humanity, in {place}': '人类，在{place}',
   'With {who}': '随{who}',
   '{vp} in {year}': '{vp}，{year}',

@@ -62,9 +62,13 @@ export interface Hearing {
   year?: number;
   /** Play the atlas's orchestra beneath the historical instruments (the Orchestral arrangement). */
   orchestral?: boolean;
+  /** Far from any people (the open sea, the ice): the music played softly. */
+  hush?: boolean;
 }
 
 const TONIC = 293.66; // D above middle C
+/** How loud the music is far from any people. */
+const HUSH = 0.55;
 const hzOf = (cents: number) => TONIC * 2 ** (cents / 1200);
 const mod = (a: number, n: number) => ((a % n) + n) % n;
 
@@ -518,6 +522,7 @@ export function createScore(ctx: BaseAudioContext, rand: () => number = Math.ran
   let pending: string | null = null;
   let pendingSince = 0;
   let droneFor = -1;
+  let hushed = false;
 
   const setDrone = (level: number, t: number) => {
     if (level === droneFor) return;
@@ -565,6 +570,10 @@ export function createScore(ctx: BaseAudioContext, rand: () => number = Math.ran
         }
       } else pending = null;
       setDrone(h.style.drone, t);
+      if (!!h.hush !== hushed) {
+        hushed = !!h.hush;
+        out.gain.setTargetAtTime(hushed ? HUSH : 1, t, 2.5);
+      }
       if (h.year !== undefined) colour(eraOf(h.year), t);
       droneTone.frequency.setTargetAtTime(brightness * (0.75 + 0.5 * Math.sqrt(h.known)), t, 2);
       // Under a piece the drone steps back; in the pauses and the handovers it comes forward.

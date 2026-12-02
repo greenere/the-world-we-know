@@ -1,0 +1,10 @@
+{
+ "id": "open-sea",
+ "name": "The open sea",
+ "source": "atlas-composed",
+ "meter": 6,
+ "pickup": 0,
+ "transpose": 0,
+ "about": "An air composed for this atlas for the open ocean, far from any people: a slow Dorian swell in six, rising on each wave and settling back, for every traveller's own instruments to play.",
+ "notes": "D4:2 F4:1 A4:2 G4:1 | F4:2 E4:1 D4:3 / A4:2 C5:1 D5:2 C5:1 | A4:2 G4:1 A4:3 / D5:2 C5:1 A4:2 G4:1 | F4:2 G4:1 A4:3 / G4:2 F4:1 E4:2 C4:1 | D4:6 /"
+}

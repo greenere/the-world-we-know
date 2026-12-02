@@ -1,0 +1,10 @@
+{
+ "id": "the-ice",
+ "name": "The ice",
+ "source": "atlas-composed",
+ "meter": 4,
+ "pickup": 0,
+ "transpose": 0,
+ "about": "An air composed for this atlas for the polar ice and the empty lands, where no one lived: long notes in open fourths and fifths, high and slow, for every traveller's own instruments to play.",
+ "notes": "A4:4 | D5:2 A4:2 | G4:4 | A4:4 / E5:4 | D5:2 A4:2 | B4:4 | A4:4 / D5:2 E5:2 | A4:4 | G4:2 E4:2 | D4:4 / A4:2 G4:2 | E4:4 | D4:2 A3:2 | D4:4 /"
+}

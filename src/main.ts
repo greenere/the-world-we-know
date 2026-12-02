@@ -15,7 +15,7 @@ import {type IControl, type Map as MlMap, type MapLayerMouseEvent, Marker} from 
 import type {AppData} from './data';
 import {bookShelf, homeAt, loadBooks, loadData, loadZh} from './data';
 import {getLang, initialLang, isZh, type Lang, rememberLang, setLang, t, tx} from './i18n';
-import {ensembleFor, fallbackOf, homeOf, landAt, styleFor, traditionFor, type Tradition} from './audio/choose';
+import {type Air, airOf, airTune, ensembleFor, fallbackOf, homeOf, landAt, styleFor, traditionFor, type Tradition} from './audio/choose';
 import {type Hearing, Music} from './audio/music';
 import {FogField, fogAmount} from './fog/field';
 import {buildGrid, cellAt, type Grid} from './fog/grid';
@@ -153,6 +153,9 @@ class App {
     let why: string;
     let year = s.year;
     let only: string | null = null;
+    // A region's air (or the empty sea's or ice's), played by the traveller's own tradition; hushed where empty.
+    let air: Air | null = null;
+    let hush = false;
     if (this.music.audition) {
       tradition = sc.traditions.find(x => x.id === this.music.audition) ?? fallbackOf(sc);
       vp = homeOf(sc, tradition.id);
@@ -172,13 +175,37 @@ class App {
         this.travellerAt = travelled(geo, s.progress).pos;
       }
       const pos = this.travellerAt;
-      const land = pos ? landAt(sc, this.data, this.grid, pos[0], pos[1], s.year) : null;
-      vp = land?.vp ?? geo.journey.viewpoint;
-      tradition = traditionFor(sc, vp, s.year);
       const j = geo.journey;
       const who = (j.traveler && tx.journey(j.id, 'traveler', j.traveler)) || tx.journey(j.id, 'name', j.name);
-      const region = land ? this.data.regionById.get(land.region) : undefined;
-      why = region ? t('With {who}, in {place}', {who, place: tx.region(region.id, region.name)}) : t('With {who}', {who});
+      // Far from anyone: the sea's or the ice's air. In a land with its own people's music: theirs. In a land
+      // whose music the atlas has no tradition for: its air. Each air is played by the traveller's own musicians.
+      const empty = pos ? this.emptyAt(pos[0], pos[1], s.year) : null;
+      let land = pos && !empty ? landAt(sc, this.data, this.grid, pos[0], pos[1], s.year) : null;
+      let at = pos ? this.regionAt(pos[0], pos[1]) : undefined;
+      const own = (j.music && sc.traditions.find(x => x.id === j.music)) || traditionFor(sc, j.viewpoint, s.year);
+      const ownVp = (j.music && homeOf(sc, j.music)) || j.viewpoint;
+      air = empty ? sc.airs?.find(a => a.empty === empty) ?? null : land ? null : airOf(sc, at);
+      if (pos && !empty && !land && !air) {
+        // Offshore, but near people: the music of the nearest land that has some.
+        const near = this.musicNear(pos[0], pos[1], s.year);
+        land = near?.land ?? null;
+        air = near?.air ?? null;
+        if (near?.region) at = near.region;
+      }
+      if (air && !own.tunes?.length) air = null;
+      if (air) {
+        vp = ownVp;
+        tradition = own;
+        hush = !!empty;
+        why = empty
+          ? t('With {who}, far from any people', {who})
+          : t('With {who}, in {place}: its song, as their own musicians would play it', {who, place: tx.region(at!.id, at!.name)});
+      } else {
+        vp = land?.vp ?? ownVp;
+        tradition = land ? traditionFor(sc, land.vp, s.year) : own;
+        const region = land ? this.data.regionById.get(land.region) : undefined;
+        why = region ? t('With {who}, in {place}', {who, place: tx.region(region.id, region.name)}) : t('With {who}', {who});
+      }
     } else if (s.vps[0] === 'humanity') {
       // Humanity has no music of its own: it hears the land at the centre of the map, or the nearest one.
       const land = this.landNearCentre(s.year);
@@ -195,9 +222,63 @@ class App {
     const {style, voices} = styleFor(tradition, this.data, vp, year);
     const ens = ensembleFor(tradition, this.data, vp, year);
     if (only) ens.tunes = (tradition.tunes ?? []).filter(x => x.id === only);
+    if (air) ens.tunes = [{...airTune(air, tradition, year), name: tx.tune(air.id, 'name', air.name), about: tx.tune(air.id, 'about', air.about)}];
     // A piece chosen to hear plays as if time were running, so it is heard whole.
     const moving = s.playing || this.travelTarget !== null || !!only;
-    return {known: only ? Math.max(0.6, this.knownShare()) : this.knownShare(), moving, style, voices, ...ens, year, prefer: only ? undefined : this.music.themeFor(tradition.id, tradition.themes), why};
+    const prefer = air ? air.id : only ? undefined : this.music.themeFor(tradition.id, tradition.themes);
+    return {known: only ? Math.max(0.6, this.knownShare()) : this.knownShare(), moving, style, voices, ...ens, year, prefer, why, hush};
+  }
+
+  /** Within about three hundred kilometres of a point, the nearest land whose people's music the atlas has, or
+   * whose air it has. */
+  private musicNear(lon: number, lat: number, year: number) {
+    const sc = this.data.soundscapes;
+    const k = Math.max(0.3, Math.cos((lat * Math.PI) / 180));
+    for (const r of [0.5, 1, 1.5, 2, 2.5, 3]) {
+      for (let i = 0; i < 12; i++) {
+        const x = lon + (r * Math.cos((i / 6) * Math.PI)) / k;
+        const y = lat + r * Math.sin((i / 6) * Math.PI);
+        if (Math.abs(y) > 85) continue;
+        const land = landAt(sc, this.data, this.grid, ((x + 540) % 360) - 180, y, year);
+        if (land) return {land, region: this.data.regionById.get(land.region)};
+        const region = this.regionAt(x, y);
+        const air = airOf(sc, region);
+        if (air) return {air, region};
+      }
+    }
+    return null;
+  }
+
+  /** The region a point lies in (a sea's, at sea). */
+  private regionAt(lon: number, lat: number) {
+    const c = cellAt(this.grid, Math.max(-85, Math.min(85, lat)), ((lon + 540) % 360) - 180);
+    return c < 0 ? undefined : this.data.regions[this.grid.region[c]];
+  }
+
+  private emptyKey = '';
+  private emptyWas: 'sea' | 'ice' | null = null;
+
+  /** Whether a point is far from anyone, as the Humanity view has it in that year: no one living on it or
+   * within about two hundred kilometres. Then it is the ice (polar seas, and empty lands beyond 50°) or the sea. */
+  private emptyAt(lon: number, lat: number, year: number): 'sea' | 'ice' | null {
+    const key = `${lon.toFixed(1)}|${lat.toFixed(1)}|${Math.floor(year)}`;
+    if (key === this.emptyKey) return this.emptyWas;
+    this.emptyKey = key;
+    const {grid} = this;
+    const {level} = this.field.levelsFor('humanity', year);
+    const peopled = (x: number, y: number) => {
+      if (Math.abs(y) > 85) return false;
+      const c = cellAt(grid, y, ((x + 540) % 360) - 180);
+      // Small islands lie in cells the grid counts as sea; the Humanity view still has them inhabited.
+      return c >= 0 && level[c] >= 5;
+    };
+    const k = Math.max(0.3, Math.cos((lat * Math.PI) / 180));
+    let near = peopled(lon, lat);
+    for (const r of [1, 2]) for (let i = 0; i < 8 && !near; i++) near = peopled(lon + (r * Math.cos((i / 4) * Math.PI)) / k, lat + r * Math.sin((i / 4) * Math.PI));
+    if (near) return (this.emptyWas = null);
+    const c = cellAt(grid, Math.max(-85, Math.min(85, lat)), ((lon + 540) % 360) - 180);
+    const onLand = c >= 0 && grid.land[c] === 1;
+    return (this.emptyWas = Math.abs(lat) >= (onLand ? 50 : 60) ? 'ice' : 'sea');
   }
   /** The last land the Humanity view heard, kept while the map looks at open sea. */
   private humanityLand: {vp: VpId; region: string} | null = null;
