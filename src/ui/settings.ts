@@ -74,6 +74,7 @@ export class Settings {
     this.mood = moodSwitch(music);
     this.moodNoteEl = h('p.sound-controls-note');
     const sc = data.soundscapes;
+    const byVp = new Set(sc.viewpoints.map(r => r.tradition));
     this.el = h(
       'div.modal-overlay',
       {onclick: (e: Event) => e.target === this.el && close()},
@@ -102,8 +103,12 @@ export class Settings {
         h('label.sound-volume', h('span', t('Volume')), this.volume),
         this.moodNoteEl,
         this.nowEl,
-        h('h3.card-h', t('The traditions')),
-        h('ul.sound-list', sc.traditions.map(x => this.row(x))),
+        // The viewpoints' own music, then the music of the peoples a traveller meets in their lands.
+        h('h3.card-h', t("The viewpoints' music")),
+        h('ul.sound-list', sc.traditions.filter(x => byVp.has(x.id)).map(x => this.row(x))),
+        h('h3.card-h', t('Heard along the way')),
+        h('p.sound-group-note', t('The music of peoples who are not viewpoints in this atlas, heard by a traveller passing through their lands.')),
+        h('ul.sound-list', sc.traditions.filter(x => !byVp.has(x.id)).map(x => this.row(x))),
         h('p.card-src.sound-credit', t('Instrument samples: the FluidR3 GM soundfont by Frank Wen, rendered by the MIDI.js soundfonts project, CC BY 3.0. Where a tradition has no samples yet, its instruments are synthesised.')),
       ),
     );
@@ -128,7 +133,11 @@ export class Settings {
     );
     // Who hears it, in the order the list names them.
     const vps = [...new Set(sc.viewpoints.filter(r => r.tradition === x.id).map(r => r.vp))] as VpId[];
-    const heard = vps.length ? vps.map(v => tx.viewpoint(v, 'name', this.data.vp[v].name)).join(t(', ')) : t('Everyone else, and the sea');
+    const heard = vps.length
+      ? vps.map(v => tx.viewpoint(v, 'name', this.data.vp[v].name)).join(t(', '))
+      : x.heard
+        ? tx.soundscape(x.id, 'heard', x.heard)
+        : t('Everyone else');
     const names = (ms: {id: string}[]) => [...new Set(ms.map(m => t(MEMBER_NAMES[m.id] ?? m.id)))].join(t(', '));
     const modern = x.ensemble?.members.filter(m => m.modern) ?? [];
     const arranged = modern.length ? h('span.sound-arranged', ` · ${t('Arranged for')} ${names(modern)}`) : null;

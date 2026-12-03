@@ -13,7 +13,7 @@ export interface ZhContent {
   regions: Record<string, string>;
   journeys: Record<string, {name?: string; traveler?: string; years?: string; summary?: string; stops?: Record<string, {place?: string; note?: string; date?: string}>}>;
   inventions: Record<string, {name?: string; place?: string; culture?: string; summary?: string; changed?: string}>;
-  soundscapes?: Record<string, {name?: string; summary?: string}>;
+  soundscapes?: Record<string, {name?: string; heard?: string; summary?: string}>;
   tunes?: Record<string, {name?: string; about?: string}>;
   living: Record<string, {name?: string; place?: string; culture?: string; summary?: string; extinct?: string; spread?: Record<string, {place?: string; note?: string}>}>;
   viewpoints: Record<string, {name?: string; longName?: string; adjective?: string; tagline?: string; startNote?: string}>;
@@ -108,8 +108,8 @@ export const tx = {
   living(id: string, field: 'name' | 'place' | 'culture' | 'summary' | 'extinct', en: string): string {
     return (lang === 'zh' && zh?.living?.[id]?.[field]) || en;
   },
-  /** A musical tradition: its name or what it is. */
-  soundscape(id: string, field: 'name' | 'summary', en: string): string {
+  /** A musical tradition: its name, who hears it, or what it is. */
+  soundscape(id: string, field: 'name' | 'heard' | 'summary', en: string): string {
     return (lang === 'zh' && zh?.soundscapes?.[id]?.[field]) || en;
   },
   /** A piece of music: its name or what it is. */

@@ -12417,6 +12417,7 @@
   {
    "id": "australia",
    "name": "Song and clapsticks",
+   "heard": "Aboriginal Australia",
    "summary": "The music of Aboriginal Australia, heard through two themes composed for this atlas in its manner, borrowing only the manner of public song: a Central Australian song that comes down by steps from high to low over the clapsticks, and an Arnhem Land clan song over the yidaki's drone. While the years run one carries on, and when time stands still they take turns. Each is played as its age would: voices and clapsticks over the long millennia, the hymns the Hermannsburg mission choirs sang in Arrernte from the 1870s, the guitar of the twentieth century, and a film orchestra.",
    "scales": [
     {
@@ -12772,6 +12773,7 @@
   {
    "id": "siberia",
    "name": "Drum and jaw harp",
+   "heard": "Siberia's peoples",
    "summary": "The music of Siberia's peoples, the Sakha, Evenki, Khanty, Tuvans, Chukchi and others, heard through two themes composed for this atlas in their manner: a shaman's song over the frame drum, quickening, and a long-held song with the jaw harp's twang beneath. While the years run one carries on, and when time stands still they take turns. Each is played as its age would: voices, drum and jaw harp, the Russian accordion of the nineteenth century, and a film orchestra.",
    "scales": [
     {
@@ -13109,6 +13111,7 @@
   {
    "id": "sahara",
    "name": "Imzad and tende",
+   "heard": "The Tuareg of the Sahara",
    "summary": "The music of the Tuareg of the Sahara, heard through two themes composed for this atlas in their manner: an imzad song, a man's sung poem over the one-string fiddle a woman plays, and a women's tende song, call and answer over the mortar drum. While the years run one carries on, and when time stands still they take turns. Each is played as its age would: voices, imzad and drum, the three-string tehardent lute, the desert guitar of the late twentieth century, and a film orchestra.",
    "scales": [
     {
@@ -13471,6 +13474,7 @@
   {
    "id": "amazonia",
    "name": "Maraca and panpipe",
+   "heard": "Amazonia and the Tupi coast",
    "summary": "The music of the Tupi coast and the Amazon's peoples, heard through two themes composed for this atlas in their manner: a Tupinambá song sung in chorus with maracas, as Jean de Léry heard and wrote such songs down in 1557–58, and a panpipe dance over the rattles. While the years run one carries on, and when time stands still they take turns. Each is played as its age would: voices, maracas and pipes, the Jesuit mission choirs, the fiddle and the guitar, and a film orchestra.",
    "scales": [
     {
@@ -13836,6 +13840,7 @@
   {
    "id": "taino",
    "name": "Areíto and log drum",
+   "heard": "The Caribbean islands",
    "summary": "The music of the Caribbean islands, heard through two themes composed for this atlas: a Taíno areíto, the guide's line sung back by the dancers over the hollow log drum (the mayohuacán) and maracas, as Oviedo described it, and a dance for the batey, the plaza, on the cane flute with maracas and the scraped güiro. While the years run one carries on, and when time stands still they take turns. Each is played as its age would: voices, log drum and maracas, the Spanish guitar and Africa's drums of the creole islands, and a film orchestra.",
    "scales": [
     {
@@ -14206,6 +14211,7 @@
   {
    "id": "pueblo",
    "name": "Drum and flute of the Pueblos",
+   "heard": "The Rio Grande and the Colorado Plateau",
    "summary": "The music of the Pueblos of the Rio Grande and the Colorado Plateau, heard through two themes composed for this atlas in the manner of their public dances, borrowing nothing from the sacred ones: a corn dance song, the men in one deep unison over the drum and the dancers' gourd rattles, and a corn-grinding song, the women singing as they grind while a man plays the flute at the door, as Castañeda saw in 1540. While the years run one carries on, and when time stands still they take turns. Each is played as its age would: voices, drum, rattles and flute, the fiddle and guitar of the Spanish missions, and a film orchestra.",
    "scales": [
     {
@@ -14569,6 +14575,7 @@
   {
    "id": "northwest",
    "name": "Box drum and carved rattle",
+   "heard": "The Pacific coast and the Columbia",
    "summary": "The music of the Pacific coast of North America, from California to the Alaskan panhandle and up the Columbia, heard through two themes composed for this atlas in the manner of the Northwest Coast: a welcome song, the men singing together in their canoes with carved rattles and the box drum, as Cook's crews heard at Nootka Sound in 1778, and a steersman's song, his line answered by the crew as the paddles strike the gunwales. While the years run one carries on, and when time stands still they take turns. Each is played as its age would: voices, box drum, rattles and whistles, the fur traders' fiddles, the village brass bands of the 1870s, and a film orchestra.",
    "scales": [
     {
@@ -14940,6 +14947,7 @@
   {
    "id": "khoikhoi",
    "name": "Reed pipe and ramkie",
+   "heard": "The Khoikhoi of the Cape",
    "summary": "The music of the Khoikhoi of the Cape, heard through two themes composed for this atlas in their manner: a reed-pipe dance, each pipe giving its one note in turn, high and low, as da Gama's men heard at Mossel Bay in 1497, and a herding song in a lilting three, the women answering. While the years run one carries on, and when time stands still they take turns. Each is played as its age would: voices, pipes and clapping, the ramkie and the fiddle of the eighteenth century, the ghoema drum, and a film orchestra.",
    "scales": [
     {
@@ -15311,6 +15319,7 @@
   {
    "id": "americana",
    "name": "Hymn and fiddle",
+   "heard": "The United States and English Canada",
    "summary": "The music of the United States and English Canada, heard where their towns had spread, through two tunes from their own past: the hymn Amazing Grace, to the tune New Britain as The Southern Harmony printed it in 1835, and Simple Gifts, the Shakers' dance song of 1848. While the years run one carries on, and when time stands still they take turns. Each is played as its age would: psalm singing, fiddle, fife and drum in the colonies; the banjo, the parlour piano, the reed organ and the brass bands of the nineteenth century; and an orchestra in the manner of Copland's Appalachian Spring.",
    "scales": [
     {
@@ -15694,7 +15703,8 @@
   {
    "id": "neutral",
    "name": "The atlas's own",
-   "summary": "A plucked string over a drone, in a mode that belongs to no one viewpoint: for peoples whose music this atlas does not yet try to evoke, and for the sea.",
+   "heard": "Wherever no other music reaches",
+   "summary": "A plucked string over a drone, in a mode that belongs to no one viewpoint: for peoples whose music this atlas does not yet try to evoke.",
    "scales": [
     {
      "cents": [

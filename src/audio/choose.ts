@@ -23,6 +23,8 @@ export interface TraditionVoice {
 export interface Tradition {
   id: string;
   name: string;
+  /** Who hears it, for a tradition no viewpoint plays: the people and the lands it belongs to. */
+  heard?: string;
   summary: string;
   /** Its scale in cents above the tonic, changing from a year where it did. */
   scales: {from?: number; cents: number[]}[];

@@ -4134,6 +4134,18 @@ kbd {
   list-style: none;
 }
 
+.sound-group-note {
+  margin: -2px 0 10px;
+  color: var(--ink-2);
+  font-style: italic;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.sound-list + .card-h {
+  margin-top: 28px;
+}
+
 .sound-item {
   border-top: 1px solid var(--rule);
 }

@@ -1540,6 +1540,9 @@ def load_translations(journeys, regions_by_id, inventions, vp_ids, viewpoints, c
     for k in sz:
         if k not in sids:
             fail(f"i18n/zh/soundscapes.json: unknown tradition {k!r}")
+    for x in straditions:
+        if x.get("heard") and x["id"] in sz and not sz[x["id"]].get("heard"):
+            fail(f"i18n/zh/soundscapes.json: {x['id']!r} needs `heard`, who hears it")
     for k in tz:
         if k not in tids:
             fail(f"i18n/zh/soundscapes.json: unknown tune {k!r}")
@@ -1847,6 +1850,11 @@ def load_soundscapes(sources, vp_ids, regions_by_id, music_ids, city_ids) -> dic
         if r.get("vp") not in vp_ids or r.get("tradition") not in ids:
             fail(f"soundscapes.json viewpoints[{k}]: unknown viewpoint or tradition")
         out["viewpoints"].append(r)
+    # A tradition no viewpoint plays is heard in lands: it says whose (the list in the settings names them).
+    played_by_vp = {v.get("tradition") for v in doc.get("viewpoints", [])}
+    for x in out["traditions"]:
+        if x["id"] not in played_by_vp and not x.get("heard"):
+            fail(f"soundscapes.json traditions {x['id']!r}: no viewpoint plays it, so it needs `heard`, the people and lands it belongs to")
     for k, r in enumerate(doc.get("lands", [])):
         # A land's music is a viewpoint's, or a tradition named directly for a people who are not a viewpoint.
         if bool(r.get("vp")) == bool(r.get("tradition")):
