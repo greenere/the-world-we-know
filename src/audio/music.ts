@@ -64,11 +64,18 @@ export interface Hearing {
   orchestral?: boolean;
   /** Far from any people (the open sea, the ice): the music played softly. */
   hush?: boolean;
+  /** A stop's scene: solemn (softer, no drums) or tense (a little louder and faster). */
+  mood?: 'solemn' | 'tense';
+  /** How fast a MIDI piece is played, 1 as written. */
+  tempo?: number;
 }
 
 const TONIC = 293.66; // D above middle C
 /** How loud the music is far from any people. */
 const HUSH = 0.55;
+/** A solemn stop, about 2.5 dB softer; a tense one, about 1.5 dB louder. */
+const SOLEMN = 0.75;
+const TENSE = 1.19;
 const hzOf = (cents: number) => TONIC * 2 ** (cents / 1200);
 const mod = (a: number, n: number) => ((a % n) + n) % n;
 
@@ -522,7 +529,7 @@ export function createScore(ctx: BaseAudioContext, rand: () => number = Math.ran
   let pending: string | null = null;
   let pendingSince = 0;
   let droneFor = -1;
-  let hushed = false;
+  let levelNow = 1;
 
   const setDrone = (level: number, t: number) => {
     if (level === droneFor) return;
@@ -570,9 +577,11 @@ export function createScore(ctx: BaseAudioContext, rand: () => number = Math.ran
         }
       } else pending = null;
       setDrone(h.style.drone, t);
-      if (!!h.hush !== hushed) {
-        hushed = !!h.hush;
-        out.gain.setTargetAtTime(hushed ? HUSH : 1, t, 2.5);
+      const level = (h.hush ? HUSH : 1) * (h.mood === 'solemn' ? SOLEMN : h.mood === 'tense' ? TENSE : 1);
+      if (level !== levelNow) {
+        levelNow = level;
+        // Eased over several seconds: the music settles or swells, it is never turned up or down.
+        out.gain.setTargetAtTime(level, t, 3);
       }
       if (h.year !== undefined) colour(eraOf(h.year), t);
       droneTone.frequency.setTargetAtTime(brightness * (0.75 + 0.5 * Math.sqrt(h.known)), t, 2);

@@ -243,7 +243,9 @@ export function createComposer(
   /** The theme the piece now playing belongs to, where it began (as if from its start), and where its
    * phrases end; and the phrase to carry on from in the next age's arrangement. */
   let nowTheme: string | null = null;
-  let nowStart = 0;
+  /** Where in its piece the verse now playing began, and how fast it is played. */
+  let nowFrom = 0;
+  let nowRate = 1;
   let nowBegan = 0;
   let nowCadences: number[] = [];
   let resumePhrase: number | null = null;
@@ -596,7 +598,9 @@ export function createComposer(
    * when it ends. */
   const playMidi = (h: Hearing, piece: MidiPiece, t0: number, enter: boolean, from = 0, to = piece.length, arrive = 0): number => {
     const members = new Map((h.ensemble ?? []).map(m => [m.id, m]));
-    const begin = t0 - from;
+    // A tense scene plays a verse a little faster; the verse keeps its tempo to its end.
+    const rate = h.tempo ?? 1;
+    const real = (x: number) => t0 + (x - from) / rate;
     for (const tr of piece.tracks) {
       const m = members.get(tr.name);
       if (!m) continue;
@@ -606,19 +610,20 @@ export function createComposer(
         // in softly and grow.
         const arriving = n.time < arrive - 0.01;
         if (arriving && percussive(m)) continue;
-        const time = begin + n.time;
+        const time = real(n.time);
         const cents = (n.pitch - TONIC_MIDI) * 100 - 1200 * (m.octave ?? 0);
         const grow = arriving ? 0.25 + (0.75 * (n.time - from)) / Math.max(0.1, arrive - from) : 1;
         const s = (n.velocity / 127) * grow * (enter ? Math.min(1, 0.35 + (0.65 * (n.time - from)) / 9) : 1);
-        at(time, () => sound(m, cents, time, n.dur, s));
+        at(time, () => sound(m, cents, time, n.dur / rate, s));
       }
     }
     nowPlaying = {piece, h};
-    for (const mk of piece.markers) if (mk.time > from + 0.01 && mk.time <= to + 0.01) at(begin + mk.time, () => {}, true);
-    nowStart = begin;
+    for (const mk of piece.markers) if (mk.time > from + 0.01 && mk.time <= to + 0.01) at(real(mk.time), () => {}, true);
+    nowFrom = from;
+    nowRate = rate;
     nowBegan = t0;
     nowCadences = piece.markers.filter(m => m.text === 'cadence').map(m => m.time);
-    return begin + to + (to >= piece.length ? 1 : 0.1);
+    return real(to) + (to >= piece.length ? 1 : 0.1);
   };
   let midiStep = 0;
   /** The piece now playing and how it was heard, so its players can fade out under the next age's. */
@@ -845,7 +850,7 @@ export function createComposer(
           themeNow = next.theme ?? null;
           // The same theme in the next age's arrangement: at the end of this phrase the new players take up
           // the following one, the melody unbroken.
-          resumePhrase = nowCadences.filter(c => c <= cut.time - nowStart + 0.01).length;
+          resumePhrase = nowCadences.filter(c => c <= nowFrom + (cut.time - nowBegan) * nowRate + 0.01).length;
           leaving = nowPlaying ? {...nowPlaying, phrase: resumePhrase} : null;
           sectionEnd = cut.time;
         } else {

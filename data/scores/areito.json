@@ -1,0 +1,10 @@
+{
+ "id": "areito",
+ "name": "An areíto",
+ "source": "atlas-composed",
+ "meter": 4,
+ "pickup": 0,
+ "transpose": 0,
+ "about": "A song composed for this atlas in the manner of the Taíno areíto as Oviedo described it (1535): a guide sings each line and the dancers sing it back to him, over the hollow log drum and the maracas.",
+ "notes": "D4:1 F4:1 G4:1 A4:1 | G4:1 F4:1 D4:2 / D4:1 F4:1 G4:1 A4:1 | G4:1 F4:1 D4:2 / A4:1 C5:1 A4:1 G4:1 | A4:1 G4:1 F4:2 / A4:1 C5:1 A4:1 G4:1 | A4:1 G4:1 F4:2 / G4:1 F4:1 D4:1 C4:1 | D4:2 F4:2 / G4:1 F4:1 D4:1 C4:1 | D4:4 /"
+}

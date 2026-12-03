@@ -1,0 +1,10 @@
+{
+ "id": "welcome-song",
+ "name": "A welcome song",
+ "source": "atlas-composed",
+ "meter": 4,
+ "pickup": 0,
+ "transpose": 0,
+ "about": "A song composed for this atlas in the manner of the songs Cook's crews heard at Nootka Sound in 1778, sung by the men standing in their canoes, slow and together, with the carved rattles and the box drum.",
+ "notes": "D4:1 D4:1 F4:1 G4:1 | A4:2 A4:2 / G4:1 A4:1 G4:1 F4:1 | D4:2 D4:2 / A4:1 A4:1 C5:1 A4:1 | G4:1 F4:1 G4:2 / F4:1 D4:1 C4:1 D4:1 | D4:4 /"
+}

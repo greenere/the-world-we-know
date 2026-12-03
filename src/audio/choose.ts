@@ -63,7 +63,9 @@ export interface Soundscapes {
   /** Which tradition a viewpoint hears, in which years. */
   viewpoints: (Span & {vp: VpId; tradition: string})[];
   /** Whose music is heard in a region, in which years. */
-  lands: (Span & {regions: string[]; vp: VpId})[];
+  /** `vp`: the viewpoint whose tradition it is; `tradition`: one named directly, for peoples who are not a
+   * viewpoint here (their instruments are their own, always known). */
+  lands: (Span & {regions: string[]; vp?: VpId; tradition?: string})[];
   /** Tunes of regions with no tradition of their own here, and of the empty sea and ice: a traveller's own
    * tradition plays them. */
   airs?: Air[];
@@ -128,20 +130,34 @@ export function homeOf(sc: Soundscapes, id: string): VpId | null {
   return sc.viewpoints.find(r => r.tradition === id)?.vp ?? null;
 }
 
+/** Whose music a land has: a viewpoint's, or a tradition named for a people who are not a viewpoint. */
+export interface Land {
+  vp: VpId | null;
+  tradition?: string;
+  region: string;
+}
+
+/** The tradition a land's people play in a year. */
+export function landTradition(sc: Soundscapes, land: Land, year: number): Tradition {
+  return (land.tradition && sc.traditions.find(t => t.id === land.tradition)) || traditionFor(sc, land.vp ?? ('' as VpId), year);
+}
+
 /** Whose music is heard at a point in a year, and the region it lies in; null at sea or beyond the lands named. */
-export function landAt(sc: Soundscapes, data: AppData, grid: Grid, lon: number, lat: number, year: number): {vp: VpId; region: string} | null {
+export function landAt(sc: Soundscapes, data: AppData, grid: Grid, lon: number, lat: number, year: number): Land | null {
   const cell = cellAt(grid, lat, lon);
   if (cell < 0) return null;
   const region = data.regions[grid.region[cell]];
   if (!region) return null;
   const ids = [region.id, ...(region.within ?? [])];
   const rule = sc.lands.find(r => within(r, year) && r.regions.some(id => ids.includes(id)));
-  return rule ? {vp: rule.vp, region: region.id} : null;
+  return rule ? {vp: rule.vp ?? null, tradition: rule.tradition, region: region.id} : null;
 }
 
 /** Whether a viewpoint knows an instrument on the Music shelf by a year. */
 function knows(data: AppData, instrument: string | undefined, vp: VpId | null, year: number): boolean {
   if (!instrument) return true;
+  // A people who are not a viewpoint play their own instruments.
+  if (!vp) return true;
   const x = data.livingById.get(instrument);
   const known = x && vp ? x.known[vp] : undefined;
   return known !== undefined && known <= year;

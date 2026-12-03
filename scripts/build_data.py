@@ -1102,6 +1102,8 @@ def load_journeys(sources: dict, vp_ids: set[str]) -> list[dict]:
                 if s.get("body") is None:
                     fail(f"{w}: an Earth stop needs lat and lon")
             check_ref(w, s.get("source", j.get("source")), s.get("confidence", j.get("confidence")), sources)
+            if s.get("mood") not in (None, "solemn", "tense"):
+                fail(f"{w}: mood must be solemn or tense")
             if s.get("year", 0) < last_year:
                 fail(f"{w}: stops must be in time order")
             last_year = s.get("year", last_year)
@@ -1737,7 +1739,7 @@ def load_living(sources, viewpoints, journey_ids):
 SOUND_VOICES = ("pluck", "lute", "bow", "flute", "reed", "pipe", "voice", "bell", "stone", "metal", "tine", "keys", "gong")
 SOUND_PATTERNS = ("wander", "alap", "ostinato")
 SOUND_ROLES = ("melody", "accompany", "both", "accent", "part")
-NOT_INSTRUMENTS = {"voices", "cantores", "psaltes", "khoomei", "sygyt", "sindhen", "clap", "hooves", "katajjaq", "stomp", "men", "himene"}
+NOT_INSTRUMENTS = {"voices", "cantores", "psaltes", "khoomei", "sygyt", "sindhen", "clap", "hooves", "katajjaq", "stomp", "men", "himene", "choir", "women"}
 NOTE_RE = re.compile(r"^([A-G][#b]?-?\d|r):[\d.]+/?$")
 
 
@@ -1757,6 +1759,9 @@ def load_soundscapes(sources, vp_ids, regions_by_id, music_ids, city_ids) -> dic
     samples = json.loads(manifest.read_text(encoding="utf-8"))["instruments"] if manifest.exists() else {}
     ids = set()
     fallbacks = 0
+    # Tune ids and MIDI files are shared by every tradition: the translations and the player look tunes up by id.
+    every_tune: dict[str, str] = {}
+    every_midi: dict[str, str] = {}
     for k, x in enumerate(doc.get("traditions", [])):
         where = f"soundscapes.json traditions[{k}] {x.get('id')!r}"
         for key in ("id", "name", "summary", "scales", "voices", "pattern", "beat", "places"):
@@ -1799,6 +1804,9 @@ def load_soundscapes(sources, vp_ids, regions_by_id, music_ids, city_ids) -> dic
                 if mem.get("shelf"):
                     if mem["shelf"] not in music_ids:
                         fail(f"{w}: shelf {mem['shelf']!r} is not on the Music shelf")
+                # An instrument whose family the shelf does not have yet (the jaw harp, clapsticks) says so.
+                elif mem.get("unshelved"):
+                    pass
                 elif mem.get("id") not in NOT_INSTRUMENTS:
                     fail(f"{w}: needs `shelf`, its instrument's family on the Music shelf (data/music.json)")
             for i, m in enumerate(ens.get("motifs", [])):
@@ -1816,6 +1824,10 @@ def load_soundscapes(sources, vp_ids, regions_by_id, music_ids, city_ids) -> dic
             if tune.get("id") in tune_ids:
                 fail(f"{w}: duplicate id")
             tune_ids.add(tune.get("id"))
+            if every_tune.setdefault(tune.get("id"), x.get("id")) != x.get("id"):
+                fail(f"{w}: the tradition {every_tune[tune.get('id')]!r} has a tune with this id too")
+            if "midi" in tune and every_midi.setdefault(tune["midi"], x.get("id")) != x.get("id"):
+                fail(f"{w}: the tradition {every_midi[tune['midi']]!r} plays {tune['midi']} too")
             if "notes" in tune:
                 check_notes(w, tune["notes"])
             check_ref(w, tune.get("source"), tune.get("confidence"), sources)
@@ -1836,8 +1848,13 @@ def load_soundscapes(sources, vp_ids, regions_by_id, music_ids, city_ids) -> dic
             fail(f"soundscapes.json viewpoints[{k}]: unknown viewpoint or tradition")
         out["viewpoints"].append(r)
     for k, r in enumerate(doc.get("lands", [])):
-        if r.get("vp") not in vp_ids:
+        # A land's music is a viewpoint's, or a tradition named directly for a people who are not a viewpoint.
+        if bool(r.get("vp")) == bool(r.get("tradition")):
+            fail(f"soundscapes.json lands[{k}]: needs a viewpoint or a tradition, not both")
+        if r.get("vp") and r["vp"] not in vp_ids:
             fail(f"soundscapes.json lands[{k}]: unknown viewpoint {r.get('vp')!r}")
+        if r.get("tradition") and r["tradition"] not in ids:
+            fail(f"soundscapes.json lands[{k}]: unknown tradition {r.get('tradition')!r}")
         for rid in r.get("regions", []):
             if rid not in regions_by_id:
                 fail(f"soundscapes.json lands[{k}]: unknown region {rid!r}")

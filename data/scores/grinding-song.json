@@ -1,0 +1,10 @@
+{
+ "id": "grinding-song",
+ "name": "A corn-grinding song",
+ "source": "atlas-composed",
+ "meter": 4,
+ "pickup": 0,
+ "transpose": 0,
+ "about": "A song composed for this atlas after the scene Castañeda saw at the pueblos in 1540: the women grinding corn in time, singing together, while a man at the door plays the flute.",
+ "notes": "D5:2 C5:1 A4:1 | C5:1 A4:1 G4:2 / A4:2 G4:1 E4:1 | G4:1 E4:1 D4:2 / E4:1 G4:1 A4:1 C5:1 | A4:2 G4:2 / G4:1 E4:1 D4:1 C4:1 | D4:4 /"
+}

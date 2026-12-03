@@ -12298,7 +12298,7 @@
     {
      "id": "mele-steam",
      "name": "A Chant to the Pahu · Steam and telegraph",
-     "about": "Polynesia's ceremonial theme in the age of the missions: the chant, then the himene choirs, the pahu beneath.",
+     "about": "Polynesia's ceremonial theme in the age of the missions: the chant over the pahu, the himene choirs joining from 1820.",
      "midi": "midi/mele-steam.mid",
      "score": "mele-pahu",
      "beat": 0.45,
@@ -12386,7 +12386,7 @@
     {
      "id": "canoe-steam",
      "name": "Paddling Song · Steam and telegraph",
-     "about": "Polynesia's folk theme with the guitar and ukulele of the later nineteenth century, the himene choir answering.",
+     "about": "Polynesia's folk theme in the nineteenth century: the paddlers' song and the men's answer over the gourd drum, the himene choir joining from 1820 and the guitar from 1830.",
      "midi": "midi/canoe-steam.mid",
      "score": "canoe-song",
      "beat": 0.33,
@@ -12410,6 +12410,2900 @@
      "confidence": "low",
      "theme": "canoe-song",
      "credit": "Composed for this atlas (data/scores/canoe-song.json).",
+     "from": 1900
+    }
+   ]
+  },
+  {
+   "id": "australia",
+   "name": "Song and clapsticks",
+   "summary": "The music of Aboriginal Australia, heard through two themes composed for this atlas in its manner, borrowing only the manner of public song: a Central Australian song that comes down by steps from high to low over the clapsticks, and an Arnhem Land clan song over the yidaki's drone. While the years run one carries on, and when time stands still they take turns. Each is played as its age would: voices and clapsticks over the long millennia, the hymns the Hermannsburg mission choirs sang in Arrernte from the 1870s, the guitar of the twentieth century, and a film orchestra.",
+   "scales": [
+    {
+     "cents": [
+      0,
+      300,
+      500,
+      700,
+      1000
+     ]
+    }
+   ],
+   "voices": [
+    {
+     "voice": "voice"
+    }
+   ],
+   "pattern": "wander",
+   "beat": 0.5,
+   "leaps": 0.2,
+   "ornament": 0.15,
+   "drone": 0.4,
+   "places": [],
+   "source": "ellis-aboriginal-music",
+   "confidence": "medium",
+   "ensemble": {
+    "members": [
+     {
+      "id": "voices",
+      "sample": "choir",
+      "voice": "voice",
+      "role": "part",
+      "gain": 1.3
+     },
+     {
+      "id": "choir",
+      "sample": "choir",
+      "voice": "voice",
+      "role": "part",
+      "gain": 1.1,
+      "from": 1877
+     },
+     {
+      "id": "clapsticks",
+      "voice": "pluck",
+      "role": "part",
+      "drum": "b",
+      "unshelved": true
+     },
+     {
+      "id": "yidaki",
+      "voice": "reed",
+      "role": "part",
+      "gain": 0.9,
+      "shelf": "horn"
+     },
+     {
+      "id": "harmonium",
+      "sample": "organ",
+      "voice": "keys",
+      "role": "part",
+      "gain": 0.8,
+      "shelf": "organ",
+      "from": 1877
+     },
+     {
+      "id": "guitar",
+      "sample": "guitar",
+      "voice": "pluck",
+      "role": "part",
+      "gain": 0.9,
+      "shelf": "guitar",
+      "from": 1900
+     },
+     {
+      "id": "strings",
+      "sample": "strings",
+      "voice": "bow",
+      "role": "part",
+      "modern": true,
+      "swell": true,
+      "seat": 0.0,
+      "gain": 0.8,
+      "shelf": "violin"
+     },
+     {
+      "id": "cello",
+      "sample": "cello",
+      "voice": "bow",
+      "role": "part",
+      "modern": true,
+      "swell": true,
+      "seat": 0.35,
+      "gain": 0.75,
+      "shelf": "violin"
+     },
+     {
+      "id": "contrabass",
+      "sample": "contrabass",
+      "voice": "bow",
+      "role": "part",
+      "modern": true,
+      "swell": true,
+      "seat": 0.5,
+      "gain": 0.7,
+      "shelf": "violin"
+     },
+     {
+      "id": "harp",
+      "sample": "harp",
+      "voice": "pluck",
+      "role": "part",
+      "modern": true,
+      "seat": -0.45,
+      "gain": 0.55,
+      "shelf": "harp"
+     },
+     {
+      "id": "horn",
+      "sample": "horn",
+      "voice": "pipe",
+      "role": "part",
+      "modern": true,
+      "swell": true,
+      "seat": -0.25,
+      "gain": 0.7,
+      "shelf": "horn"
+     },
+     {
+      "id": "timpani",
+      "sample": "timpani",
+      "voice": "pluck",
+      "role": "part",
+      "modern": true,
+      "seat": 0.15,
+      "gain": 0.8,
+      "shelf": "kettledrum"
+     },
+     {
+      "id": "taiko",
+      "sample": "taiko",
+      "voice": "pluck",
+      "role": "part",
+      "modern": true,
+      "seat": -0.1,
+      "gain": 0.8,
+      "shelf": "drum"
+     }
+    ],
+    "motifs": [
+     "G4:1 E4:1 D4:2"
+    ]
+   },
+   "themes": [
+    {
+     "id": "songline",
+     "name": "A Song of the Country",
+     "mood": "ceremonial",
+     "about": "A song composed for this atlas in the manner of the public songs of Central Australia, its lines coming down by steps from high to low over the clapsticks: Aboriginal Australia's ceremonial theme.",
+     "source": "atlas-composed",
+     "confidence": "low",
+     "credit": "Composed for this atlas (data/scores/songline.json)."
+    },
+    {
+     "id": "manikay",
+     "name": "A Clan Song",
+     "mood": "folk",
+     "about": "A song composed for this atlas in the manner of the public clan songs (manikay) of Arnhem Land, short lines falling to the tonic, each held over the yidaki's drone and the clapsticks' steady beat: Aboriginal Australia's folk theme.",
+     "source": "atlas-composed",
+     "confidence": "low",
+     "credit": "Composed for this atlas (data/scores/manikay.json)."
+    }
+   ],
+   "tunes": [
+    {
+     "id": "songline-early",
+     "name": "A Song of the Country · Early kingdoms",
+     "about": "Aboriginal Australia's ceremonial theme, a song falling from high to low, a second voice joining an octave below, over the clapsticks.",
+     "midi": "midi/songline-early.mid",
+     "score": "songline",
+     "beat": 0.5,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "songline",
+     "credit": "Composed for this atlas (data/scores/songline.json).",
+     "until": -500
+    },
+    {
+     "id": "songline-classical",
+     "name": "A Song of the Country · Classical empires",
+     "about": "Aboriginal Australia's ceremonial theme: the song falling from high to low, sung with a second voice an octave below throughout, over the clapsticks.",
+     "midi": "midi/songline-classical.mid",
+     "score": "songline",
+     "beat": 0.48,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "songline",
+     "credit": "Composed for this atlas (data/scores/songline.json).",
+     "from": -500,
+     "until": 500
+    },
+    {
+     "id": "songline-caravans",
+     "name": "A Song of the Country · Caravans and monsoons",
+     "about": "Aboriginal Australia's ceremonial theme: the lead singer and the group an octave below, the song falling from high to low over the clapsticks.",
+     "midi": "midi/songline-caravans.mid",
+     "score": "songline",
+     "beat": 0.47,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "songline",
+     "credit": "Composed for this atlas (data/scores/songline.json).",
+     "from": 500,
+     "until": 1400
+    },
+    {
+     "id": "songline-crossings",
+     "name": "A Song of the Country · Ocean crossings",
+     "about": "Aboriginal Australia's ceremonial theme as the Macassan trepang fleets reach the north coast: the singers an octave apart over the clapsticks.",
+     "midi": "midi/songline-crossings.mid",
+     "score": "songline",
+     "beat": 0.46,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "songline",
+     "credit": "Composed for this atlas (data/scores/songline.json).",
+     "from": 1400,
+     "until": 1800
+    },
+    {
+     "id": "songline-steam",
+     "name": "A Song of the Country · Steam and telegraph",
+     "about": "Aboriginal Australia's ceremonial theme in the nineteenth century: the singers over slower clapsticks, joined from 1877 by the Hermannsburg mission choir and its harmonium.",
+     "midi": "midi/songline-steam.mid",
+     "score": "songline",
+     "beat": 0.45,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "songline",
+     "credit": "Composed for this atlas (data/scores/songline.json).",
+     "from": 1800,
+     "until": 1900
+    },
+    {
+     "id": "songline-shared",
+     "name": "A Song of the Country · One shared map",
+     "about": "Aboriginal Australia's ceremonial theme for singers and a film orchestra: the song, then strings, then the voices again, over the clapsticks.",
+     "midi": "midi/songline-shared.mid",
+     "score": "songline",
+     "beat": 0.44,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "songline",
+     "credit": "Composed for this atlas (data/scores/songline.json).",
+     "from": 1900
+    },
+    {
+     "id": "manikay-early",
+     "name": "A Clan Song · Early kingdoms",
+     "about": "Aboriginal Australia's folk theme, a clan song of Arnhem Land: one singer over the yidaki's drone and the clapsticks.",
+     "midi": "midi/manikay-early.mid",
+     "score": "manikay",
+     "beat": 0.36,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "manikay",
+     "credit": "Composed for this atlas (data/scores/manikay.json).",
+     "until": -500
+    },
+    {
+     "id": "manikay-classical",
+     "name": "A Clan Song · Classical empires",
+     "about": "Aboriginal Australia's folk theme, a clan song: one singer, the yidaki's drone beneath and the clapsticks' steady beat.",
+     "midi": "midi/manikay-classical.mid",
+     "score": "manikay",
+     "beat": 0.35,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "manikay",
+     "credit": "Composed for this atlas (data/scores/manikay.json).",
+     "from": -500,
+     "until": 500
+    },
+    {
+     "id": "manikay-caravans",
+     "name": "A Clan Song · Caravans and monsoons",
+     "about": "Aboriginal Australia's folk theme: the singer, a second voice an octave below in the last verse, over the yidaki and clapsticks.",
+     "midi": "midi/manikay-caravans.mid",
+     "score": "manikay",
+     "beat": 0.34,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "manikay",
+     "credit": "Composed for this atlas (data/scores/manikay.json).",
+     "from": 500,
+     "until": 1400
+    },
+    {
+     "id": "manikay-crossings",
+     "name": "A Clan Song · Ocean crossings",
+     "about": "Aboriginal Australia's folk theme in the years of the Macassan trepangers: the singer and a second voice below from the second verse, over the yidaki and clapsticks.",
+     "midi": "midi/manikay-crossings.mid",
+     "score": "manikay",
+     "beat": 0.34,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "manikay",
+     "credit": "Composed for this atlas (data/scores/manikay.json).",
+     "from": 1400,
+     "until": 1800
+    },
+    {
+     "id": "manikay-steam",
+     "name": "A Clan Song · Steam and telegraph",
+     "about": "Aboriginal Australia's folk theme in the nineteenth century: the singer and a second voice below, over the yidaki and clapsticks.",
+     "midi": "midi/manikay-steam.mid",
+     "score": "manikay",
+     "beat": 0.33,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "manikay",
+     "credit": "Composed for this atlas (data/scores/manikay.json).",
+     "from": 1800,
+     "until": 1900
+    },
+    {
+     "id": "manikay-shared",
+     "name": "A Clan Song · One shared map",
+     "about": "Aboriginal Australia's folk theme in the twentieth century: the singer, then a guitar, the yidaki and clapsticks unchanged.",
+     "midi": "midi/manikay-shared.mid",
+     "score": "manikay",
+     "beat": 0.32,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "manikay",
+     "credit": "Composed for this atlas (data/scores/manikay.json).",
+     "from": 1900
+    }
+   ]
+  },
+  {
+   "id": "siberia",
+   "name": "Drum and jaw harp",
+   "summary": "The music of Siberia's peoples, the Sakha, Evenki, Khanty, Tuvans, Chukchi and others, heard through two themes composed for this atlas in their manner: a shaman's song over the frame drum, quickening, and a long-held song with the jaw harp's twang beneath. While the years run one carries on, and when time stands still they take turns. Each is played as its age would: voices, drum and jaw harp, the Russian accordion of the nineteenth century, and a film orchestra.",
+   "scales": [
+    {
+     "cents": [
+      0,
+      200,
+      500,
+      700,
+      900
+     ]
+    }
+   ],
+   "voices": [
+    {
+     "voice": "voice"
+    }
+   ],
+   "pattern": "wander",
+   "beat": 0.42,
+   "leaps": 0.2,
+   "ornament": 0.15,
+   "drone": 0.4,
+   "places": [],
+   "source": "levin-tuva",
+   "confidence": "medium",
+   "ensemble": {
+    "members": [
+     {
+      "id": "voices",
+      "sample": "choir",
+      "voice": "voice",
+      "role": "part",
+      "gain": 1.3
+     },
+     {
+      "id": "khomus",
+      "voice": "reed",
+      "role": "part",
+      "gain": 0.7,
+      "unshelved": true
+     },
+     {
+      "id": "drum",
+      "voice": "pluck",
+      "role": "part",
+      "drum": "D",
+      "shelf": "frame-drum"
+     },
+     {
+      "id": "accordion",
+      "sample": "accordion",
+      "voice": "reed",
+      "role": "part",
+      "shelf": "free-reed",
+      "from": 1850
+     },
+     {
+      "id": "strings",
+      "sample": "strings",
+      "voice": "bow",
+      "role": "part",
+      "modern": true,
+      "swell": true,
+      "seat": 0.0,
+      "gain": 0.8,
+      "shelf": "violin"
+     },
+     {
+      "id": "cello",
+      "sample": "cello",
+      "voice": "bow",
+      "role": "part",
+      "modern": true,
+      "swell": true,
+      "seat": 0.35,
+      "gain": 0.75,
+      "shelf": "violin"
+     },
+     {
+      "id": "contrabass",
+      "sample": "contrabass",
+      "voice": "bow",
+      "role": "part",
+      "modern": true,
+      "swell": true,
+      "seat": 0.5,
+      "gain": 0.7,
+      "shelf": "violin"
+     },
+     {
+      "id": "harp",
+      "sample": "harp",
+      "voice": "pluck",
+      "role": "part",
+      "modern": true,
+      "seat": -0.45,
+      "gain": 0.55,
+      "shelf": "harp"
+     },
+     {
+      "id": "horn",
+      "sample": "horn",
+      "voice": "pipe",
+      "role": "part",
+      "modern": true,
+      "swell": true,
+      "seat": -0.25,
+      "gain": 0.7,
+      "shelf": "horn"
+     },
+     {
+      "id": "timpani",
+      "sample": "timpani",
+      "voice": "pluck",
+      "role": "part",
+      "modern": true,
+      "seat": 0.15,
+      "gain": 0.8,
+      "shelf": "kettledrum"
+     },
+     {
+      "id": "taiko",
+      "sample": "taiko",
+      "voice": "pluck",
+      "role": "part",
+      "modern": true,
+      "seat": -0.1,
+      "gain": 0.8,
+      "shelf": "drum"
+     }
+    ],
+    "motifs": [
+     "G4:1 E4:1 D4:2"
+    ]
+   },
+   "themes": [
+    {
+     "id": "algys",
+     "name": "A Shaman's Song",
+     "mood": "ceremonial",
+     "about": "A song composed for this atlas in the manner of a Siberian shaman's song, a voice over the frame drum, quickening as it goes: Siberia's ceremonial theme.",
+     "source": "atlas-composed",
+     "confidence": "low",
+     "credit": "Composed for this atlas (data/scores/algys.json)."
+    },
+    {
+     "id": "long-song-north",
+     "name": "A Song of the Taiga",
+     "mood": "folk",
+     "about": "A song composed for this atlas in the manner of the long-held songs of Siberia's peoples, the jaw harp's twang beneath: Siberia's folk theme.",
+     "source": "atlas-composed",
+     "confidence": "low",
+     "credit": "Composed for this atlas (data/scores/long-song-north.json)."
+    }
+   ],
+   "tunes": [
+    {
+     "id": "algys-early",
+     "name": "A Shaman's Song · Early kingdoms",
+     "about": "Siberia's ceremonial theme, a shaman's song: one voice over the frame drum.",
+     "midi": "midi/algys-early.mid",
+     "score": "algys",
+     "beat": 0.42,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "algys",
+     "credit": "Composed for this atlas (data/scores/algys.json).",
+     "until": -500
+    },
+    {
+     "id": "algys-classical",
+     "name": "A Shaman's Song · Classical empires",
+     "about": "Siberia's ceremonial theme: the shaman's voice, others joining an octave below in the last verse, over the frame drum.",
+     "midi": "midi/algys-classical.mid",
+     "score": "algys",
+     "beat": 0.41,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "algys",
+     "credit": "Composed for this atlas (data/scores/algys.json).",
+     "from": -500,
+     "until": 500
+    },
+    {
+     "id": "algys-caravans",
+     "name": "A Shaman's Song · Caravans and monsoons",
+     "about": "Siberia's ceremonial theme: the shaman's voice and others an octave below, the jaw harp twanging in the last verse, over the frame drum.",
+     "midi": "midi/algys-caravans.mid",
+     "score": "algys",
+     "beat": 0.4,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "algys",
+     "credit": "Composed for this atlas (data/scores/algys.json).",
+     "from": 500,
+     "until": 1400
+    },
+    {
+     "id": "algys-crossings",
+     "name": "A Shaman's Song · Ocean crossings",
+     "about": "Siberia's ceremonial theme as the Cossacks reach the Siberian rivers: the shaman's voice and the others below, over the frame drum.",
+     "midi": "midi/algys-crossings.mid",
+     "score": "algys",
+     "beat": 0.39,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "algys",
+     "credit": "Composed for this atlas (data/scores/algys.json).",
+     "from": 1400,
+     "until": 1800
+    },
+    {
+     "id": "algys-steam",
+     "name": "A Shaman's Song · Steam and telegraph",
+     "about": "Siberia's ceremonial theme in the nineteenth century: the shaman's voice and the others below over the frame drum, a Russian accordion joining from 1850.",
+     "midi": "midi/algys-steam.mid",
+     "score": "algys",
+     "beat": 0.38,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "algys",
+     "credit": "Composed for this atlas (data/scores/algys.json).",
+     "from": 1800,
+     "until": 1900
+    },
+    {
+     "id": "algys-shared",
+     "name": "A Shaman's Song · One shared map",
+     "about": "Siberia's ceremonial theme for a singer and a film orchestra: the voice, then strings, then horns, over the frame drum.",
+     "midi": "midi/algys-shared.mid",
+     "score": "algys",
+     "beat": 0.38,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "algys",
+     "credit": "Composed for this atlas (data/scores/algys.json).",
+     "from": 1900
+    },
+    {
+     "id": "long-early",
+     "name": "A Song of the Taiga · Early kingdoms",
+     "about": "Siberia's folk theme, a long song: one voice drawn out over the jaw harp.",
+     "midi": "midi/long-early.mid",
+     "score": "long-song-north",
+     "beat": 0.62,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "long-song-north",
+     "credit": "Composed for this atlas (data/scores/long-song-north.json).",
+     "until": -500
+    },
+    {
+     "id": "long-classical",
+     "name": "A Song of the Taiga · Classical empires",
+     "about": "Siberia's folk theme: one voice drawn out over the jaw harp's twang.",
+     "midi": "midi/long-classical.mid",
+     "score": "long-song-north",
+     "beat": 0.6,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "long-song-north",
+     "credit": "Composed for this atlas (data/scores/long-song-north.json).",
+     "from": -500,
+     "until": 500
+    },
+    {
+     "id": "long-caravans",
+     "name": "A Song of the Taiga · Caravans and monsoons",
+     "about": "Siberia's folk theme: the voice over the jaw harp, a second voice below in the last verse.",
+     "midi": "midi/long-caravans.mid",
+     "score": "long-song-north",
+     "beat": 0.58,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "long-song-north",
+     "credit": "Composed for this atlas (data/scores/long-song-north.json).",
+     "from": 500,
+     "until": 1400
+    },
+    {
+     "id": "long-crossings",
+     "name": "A Song of the Taiga · Ocean crossings",
+     "about": "Siberia's folk theme as the fur traders come: the voice over the jaw harp, a soft drumbeat at each bar from the second verse.",
+     "midi": "midi/long-crossings.mid",
+     "score": "long-song-north",
+     "beat": 0.56,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "long-song-north",
+     "credit": "Composed for this atlas (data/scores/long-song-north.json).",
+     "from": 1400,
+     "until": 1800
+    },
+    {
+     "id": "long-steam",
+     "name": "A Song of the Taiga · Steam and telegraph",
+     "about": "Siberia's folk theme in the nineteenth century: the voice over the jaw harp, and from 1850 a Russian accordion with its bass.",
+     "midi": "midi/long-steam.mid",
+     "score": "long-song-north",
+     "beat": 0.55,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "long-song-north",
+     "credit": "Composed for this atlas (data/scores/long-song-north.json).",
+     "from": 1800,
+     "until": 1900
+    },
+    {
+     "id": "long-shared",
+     "name": "A Song of the Taiga · One shared map",
+     "about": "Siberia's folk theme in the twentieth century: the voice, then strings, then the accordion, over the jaw harp.",
+     "midi": "midi/long-shared.mid",
+     "score": "long-song-north",
+     "beat": 0.54,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "long-song-north",
+     "credit": "Composed for this atlas (data/scores/long-song-north.json).",
+     "from": 1900
+    }
+   ]
+  },
+  {
+   "id": "sahara",
+   "name": "Imzad and tende",
+   "summary": "The music of the Tuareg of the Sahara, heard through two themes composed for this atlas in their manner: an imzad song, a man's sung poem over the one-string fiddle a woman plays, and a women's tende song, call and answer over the mortar drum. While the years run one carries on, and when time stands still they take turns. Each is played as its age would: voices, imzad and drum, the three-string tehardent lute, the desert guitar of the late twentieth century, and a film orchestra.",
+   "scales": [
+    {
+     "cents": [
+      0,
+      200,
+      300,
+      500,
+      700,
+      900,
+      1000
+     ]
+    }
+   ],
+   "voices": [
+    {
+     "voice": "voice"
+    }
+   ],
+   "pattern": "wander",
+   "beat": 0.62,
+   "leaps": 0.2,
+   "ornament": 0.15,
+   "drone": 0.4,
+   "places": [],
+   "source": "wendt-tuareg",
+   "confidence": "medium",
+   "ensemble": {
+    "members": [
+     {
+      "id": "voices",
+      "sample": "choir",
+      "voice": "voice",
+      "role": "part",
+      "gain": 1.3
+     },
+     {
+      "id": "women",
+      "sample": "choir",
+      "voice": "voice",
+      "role": "part",
+      "gain": 1.0
+     },
+     {
+      "id": "imzad",
+      "sample": "fiddle",
+      "voice": "bow",
+      "role": "part",
+      "gain": 0.8,
+      "shelf": "bowed-strings"
+     },
+     {
+      "id": "tehardent",
+      "sample": "banjo",
+      "voice": "pluck",
+      "role": "part",
+      "gain": 0.8,
+      "shelf": "long-lute"
+     },
+     {
+      "id": "tende",
+      "voice": "pluck",
+      "role": "part",
+      "drum": "D",
+      "shelf": "drum"
+     },
+     {
+      "id": "clap",
+      "voice": "pluck",
+      "role": "part",
+      "drum": "k"
+     },
+     {
+      "id": "guitar",
+      "sample": "guitar",
+      "voice": "pluck",
+      "role": "part",
+      "gain": 0.9,
+      "shelf": "guitar",
+      "from": 1970
+     },
+     {
+      "id": "strings",
+      "sample": "strings",
+      "voice": "bow",
+      "role": "part",
+      "modern": true,
+      "swell": true,
+      "seat": 0.0,
+      "gain": 0.8,
+      "shelf": "violin"
+     },
+     {
+      "id": "cello",
+      "sample": "cello",
+      "voice": "bow",
+      "role": "part",
+      "modern": true,
+      "swell": true,
+      "seat": 0.35,
+      "gain": 0.75,
+      "shelf": "violin"
+     },
+     {
+      "id": "contrabass",
+      "sample": "contrabass",
+      "voice": "bow",
+      "role": "part",
+      "modern": true,
+      "swell": true,
+      "seat": 0.5,
+      "gain": 0.7,
+      "shelf": "violin"
+     },
+     {
+      "id": "harp",
+      "sample": "harp",
+      "voice": "pluck",
+      "role": "part",
+      "modern": true,
+      "seat": -0.45,
+      "gain": 0.55,
+      "shelf": "harp"
+     },
+     {
+      "id": "horn",
+      "sample": "horn",
+      "voice": "pipe",
+      "role": "part",
+      "modern": true,
+      "swell": true,
+      "seat": -0.25,
+      "gain": 0.7,
+      "shelf": "horn"
+     },
+     {
+      "id": "timpani",
+      "sample": "timpani",
+      "voice": "pluck",
+      "role": "part",
+      "modern": true,
+      "seat": 0.15,
+      "gain": 0.8,
+      "shelf": "kettledrum"
+     },
+     {
+      "id": "taiko",
+      "sample": "taiko",
+      "voice": "pluck",
+      "role": "part",
+      "modern": true,
+      "seat": -0.1,
+      "gain": 0.8,
+      "shelf": "drum"
+     }
+    ],
+    "motifs": [
+     "G4:1 E4:1 D4:2"
+    ]
+   },
+   "themes": [
+    {
+     "id": "imzad",
+     "name": "An Imzad Song",
+     "mood": "ceremonial",
+     "about": "A song composed for this atlas in the manner of the Tuareg imzad songs, a man's sung poem over the one-string fiddle a woman plays: the Tuareg Sahara's ceremonial theme.",
+     "source": "atlas-composed",
+     "confidence": "low",
+     "credit": "Composed for this atlas (data/scores/imzad.json)."
+    },
+    {
+     "id": "tende",
+     "name": "A Tende Song",
+     "mood": "folk",
+     "about": "A song composed for this atlas in the manner of the Tuareg women's tende songs, a short pentatonic call and the chorus's answer, over the tende mortar drum in a lilting six: the Tuareg Sahara's folk theme.",
+     "source": "atlas-composed",
+     "confidence": "low",
+     "credit": "Composed for this atlas (data/scores/tende.json)."
+    }
+   ],
+   "tunes": [
+    {
+     "id": "imzad-early",
+     "name": "An Imzad Song · Early kingdoms",
+     "about": "The Tuareg Sahara's ceremonial theme, a sung poem: the voice, the imzad's one string following beneath.",
+     "midi": "midi/imzad-early.mid",
+     "score": "imzad",
+     "beat": 0.62,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "imzad",
+     "credit": "Composed for this atlas (data/scores/imzad.json).",
+     "until": -500
+    },
+    {
+     "id": "imzad-classical",
+     "name": "An Imzad Song · Classical empires",
+     "about": "The Tuareg Sahara's ceremonial theme: the voice and the imzad, which takes the second verse alone.",
+     "midi": "midi/imzad-classical.mid",
+     "score": "imzad",
+     "beat": 0.6,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "imzad",
+     "credit": "Composed for this atlas (data/scores/imzad.json).",
+     "from": -500,
+     "until": 500
+    },
+    {
+     "id": "imzad-caravans",
+     "name": "An Imzad Song · Caravans and monsoons",
+     "about": "The Tuareg Sahara's ceremonial theme as the caravans cross to the Sahel: the voice and the imzad, which takes the second verse alone.",
+     "midi": "midi/imzad-caravans.mid",
+     "score": "imzad",
+     "beat": 0.58,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "imzad",
+     "credit": "Composed for this atlas (data/scores/imzad.json).",
+     "from": 500,
+     "until": 1400
+    },
+    {
+     "id": "imzad-crossings",
+     "name": "An Imzad Song · Ocean crossings",
+     "about": "The Tuareg Sahara's ceremonial theme: the voice and the imzad, the tehardent lute joining in the last verse.",
+     "midi": "midi/imzad-crossings.mid",
+     "score": "imzad",
+     "beat": 0.56,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "imzad",
+     "credit": "Composed for this atlas (data/scores/imzad.json).",
+     "from": 1400,
+     "until": 1800
+    },
+    {
+     "id": "imzad-steam",
+     "name": "An Imzad Song · Steam and telegraph",
+     "about": "The Tuareg Sahara's ceremonial theme in the nineteenth century: the voice and the imzad, the tehardent lute from the second verse.",
+     "midi": "midi/imzad-steam.mid",
+     "score": "imzad",
+     "beat": 0.55,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "imzad",
+     "credit": "Composed for this atlas (data/scores/imzad.json).",
+     "from": 1800,
+     "until": 1900
+    },
+    {
+     "id": "imzad-shared",
+     "name": "An Imzad Song · One shared map",
+     "about": "The Tuareg Sahara's ceremonial theme for voice, imzad and a film orchestra: the poem, the imzad, then strings.",
+     "midi": "midi/imzad-shared.mid",
+     "score": "imzad",
+     "beat": 0.54,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "imzad",
+     "credit": "Composed for this atlas (data/scores/imzad.json).",
+     "from": 1900
+    },
+    {
+     "id": "tende-early",
+     "name": "A Tende Song · Early kingdoms",
+     "about": "The Tuareg Sahara's folk theme, a tende song: the leader's call and the women's answer, over the mortar drum and clapping.",
+     "midi": "midi/tende-early.mid",
+     "score": "tende",
+     "beat": 0.32,
+     "meter": 6,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "tende",
+     "credit": "Composed for this atlas (data/scores/tende.json).",
+     "until": -500
+    },
+    {
+     "id": "tende-classical",
+     "name": "A Tende Song · Classical empires",
+     "about": "The Tuareg Sahara's folk theme: the leader's call and the women's answer, over the mortar drum and clapping.",
+     "midi": "midi/tende-classical.mid",
+     "score": "tende",
+     "beat": 0.31,
+     "meter": 6,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "tende",
+     "credit": "Composed for this atlas (data/scores/tende.json).",
+     "from": -500,
+     "until": 500
+    },
+    {
+     "id": "tende-caravans",
+     "name": "A Tende Song · Caravans and monsoons",
+     "about": "The Tuareg Sahara's folk theme in the caravan towns: the leader's call and the women's answer, over the mortar drum and clapping.",
+     "midi": "midi/tende-caravans.mid",
+     "score": "tende",
+     "beat": 0.3,
+     "meter": 6,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "tende",
+     "credit": "Composed for this atlas (data/scores/tende.json).",
+     "from": 500,
+     "until": 1400
+    },
+    {
+     "id": "tende-crossings",
+     "name": "A Tende Song · Ocean crossings",
+     "about": "The Tuareg Sahara's folk theme: the call and answer over the tende, the tehardent lute taking the second verse.",
+     "midi": "midi/tende-crossings.mid",
+     "score": "tende",
+     "beat": 0.3,
+     "meter": 6,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "tende",
+     "credit": "Composed for this atlas (data/scores/tende.json).",
+     "from": 1400,
+     "until": 1800
+    },
+    {
+     "id": "tende-steam",
+     "name": "A Tende Song · Steam and telegraph",
+     "about": "The Tuareg Sahara's folk theme in the nineteenth century: the call and answer over the tende, the tehardent lute taking the second verse.",
+     "midi": "midi/tende-steam.mid",
+     "score": "tende",
+     "beat": 0.29,
+     "meter": 6,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "tende",
+     "credit": "Composed for this atlas (data/scores/tende.json).",
+     "from": 1800,
+     "until": 1900
+    },
+    {
+     "id": "tende-shared",
+     "name": "A Tende Song · One shared map",
+     "about": "The Tuareg Sahara's folk theme in the twentieth century: the call and answer over the tende, the desert guitar's riff joining from 1970.",
+     "midi": "midi/tende-shared.mid",
+     "score": "tende",
+     "beat": 0.29,
+     "meter": 6,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "tende",
+     "credit": "Composed for this atlas (data/scores/tende.json).",
+     "from": 1900
+    }
+   ]
+  },
+  {
+   "id": "amazonia",
+   "name": "Maraca and panpipe",
+   "summary": "The music of the Tupi coast and the Amazon's peoples, heard through two themes composed for this atlas in their manner: a Tupinambá song sung in chorus with maracas, as Jean de Léry heard and wrote such songs down in 1557–58, and a panpipe dance over the rattles. While the years run one carries on, and when time stands still they take turns. Each is played as its age would: voices, maracas and pipes, the Jesuit mission choirs, the fiddle and the guitar, and a film orchestra.",
+   "scales": [
+    {
+     "cents": [
+      0,
+      200,
+      300,
+      500,
+      700,
+      900,
+      1000
+     ]
+    }
+   ],
+   "voices": [
+    {
+     "voice": "voice"
+    }
+   ],
+   "pattern": "wander",
+   "beat": 0.42,
+   "leaps": 0.2,
+   "ornament": 0.15,
+   "drone": 0.4,
+   "places": [],
+   "source": "lery-1578",
+   "confidence": "medium",
+   "ensemble": {
+    "members": [
+     {
+      "id": "voices",
+      "sample": "choir",
+      "voice": "voice",
+      "role": "part",
+      "gain": 1.3
+     },
+     {
+      "id": "men",
+      "sample": "choir",
+      "voice": "voice",
+      "role": "part",
+      "gain": 1.0
+     },
+     {
+      "id": "maraca",
+      "voice": "pluck",
+      "role": "part",
+      "drum": "k",
+      "shelf": "rattle"
+     },
+     {
+      "id": "panpipes",
+      "sample": "panpipe",
+      "voice": "flute",
+      "role": "part",
+      "gain": 0.85,
+      "shelf": "panpipes"
+     },
+     {
+      "id": "choir",
+      "sample": "choir",
+      "voice": "voice",
+      "role": "part",
+      "gain": 1.0,
+      "from": 1550
+     },
+     {
+      "id": "fiddle",
+      "sample": "fiddle",
+      "voice": "bow",
+      "role": "part",
+      "gain": 0.85,
+      "shelf": "violin",
+      "from": 1600
+     },
+     {
+      "id": "guitar",
+      "sample": "guitar",
+      "voice": "pluck",
+      "role": "part",
+      "gain": 0.9,
+      "shelf": "guitar",
+      "from": 1700
+     },
+     {
+      "id": "strings",
+      "sample": "strings",
+      "voice": "bow",
+      "role": "part",
+      "modern": true,
+      "swell": true,
+      "seat": 0.0,
+      "gain": 0.8,
+      "shelf": "violin"
+     },
+     {
+      "id": "cello",
+      "sample": "cello",
+      "voice": "bow",
+      "role": "part",
+      "modern": true,
+      "swell": true,
+      "seat": 0.35,
+      "gain": 0.75,
+      "shelf": "violin"
+     },
+     {
+      "id": "contrabass",
+      "sample": "contrabass",
+      "voice": "bow",
+      "role": "part",
+      "modern": true,
+      "swell": true,
+      "seat": 0.5,
+      "gain": 0.7,
+      "shelf": "violin"
+     },
+     {
+      "id": "harp",
+      "sample": "harp",
+      "voice": "pluck",
+      "role": "part",
+      "modern": true,
+      "seat": -0.45,
+      "gain": 0.55,
+      "shelf": "harp"
+     },
+     {
+      "id": "horn",
+      "sample": "horn",
+      "voice": "pipe",
+      "role": "part",
+      "modern": true,
+      "swell": true,
+      "seat": -0.25,
+      "gain": 0.7,
+      "shelf": "horn"
+     },
+     {
+      "id": "timpani",
+      "sample": "timpani",
+      "voice": "pluck",
+      "role": "part",
+      "modern": true,
+      "seat": 0.15,
+      "gain": 0.8,
+      "shelf": "kettledrum"
+     },
+     {
+      "id": "taiko",
+      "sample": "taiko",
+      "voice": "pluck",
+      "role": "part",
+      "modern": true,
+      "seat": -0.1,
+      "gain": 0.8,
+      "shelf": "drum"
+     }
+    ],
+    "motifs": [
+     "G4:1 E4:1 D4:2"
+    ]
+   },
+   "themes": [
+    {
+     "id": "tupi-song",
+     "name": "A Tupinambá Song",
+     "mood": "ceremonial",
+     "about": "A song composed for this atlas in the manner of the Tupinambá songs Jean de Léry heard and wrote down on the coast of Brazil in 1557–58, short phrases sung in chorus, over and over, with the maracas' rattle: Amazonia's ceremonial theme.",
+     "source": "atlas-composed",
+     "confidence": "low",
+     "credit": "Composed for this atlas (data/scores/tupi-song.json)."
+    },
+    {
+     "id": "maraca-dance",
+     "name": "A Panpipe Dance",
+     "mood": "folk",
+     "about": "A dance composed for this atlas in the manner of the panpipe dances of the Amazon's peoples, over the rattle of maracas: Amazonia's folk theme.",
+     "source": "atlas-composed",
+     "confidence": "low",
+     "credit": "Composed for this atlas (data/scores/maraca-dance.json)."
+    }
+   ],
+   "tunes": [
+    {
+     "id": "tupi-early",
+     "name": "A Tupinambá Song · Early kingdoms",
+     "about": "Amazonia's ceremonial theme, a Tupinambá song: the singers' line and the men's answer, over the maracas.",
+     "midi": "midi/tupi-early.mid",
+     "score": "tupi-song",
+     "beat": 0.42,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "tupi-song",
+     "credit": "Composed for this atlas (data/scores/tupi-song.json).",
+     "until": -500
+    },
+    {
+     "id": "tupi-classical",
+     "name": "A Tupinambá Song · Classical empires",
+     "about": "Amazonia's ceremonial theme: the singers' line and the men's answer, over the maracas.",
+     "midi": "midi/tupi-classical.mid",
+     "score": "tupi-song",
+     "beat": 0.41,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "tupi-song",
+     "credit": "Composed for this atlas (data/scores/tupi-song.json).",
+     "from": -500,
+     "until": 500
+    },
+    {
+     "id": "tupi-caravans",
+     "name": "A Tupinambá Song · Caravans and monsoons",
+     "about": "Amazonia's ceremonial theme: the singers' line and the men's answer, over the maracas.",
+     "midi": "midi/tupi-caravans.mid",
+     "score": "tupi-song",
+     "beat": 0.4,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "tupi-song",
+     "credit": "Composed for this atlas (data/scores/tupi-song.json).",
+     "from": 500,
+     "until": 1400
+    },
+    {
+     "id": "tupi-crossings",
+     "name": "A Tupinambá Song · Ocean crossings",
+     "about": "Amazonia's ceremonial theme as Léry heard it on the Brazilian coast: the singers and the men answering over the maracas, the Jesuit mission choirs joining from 1550.",
+     "midi": "midi/tupi-crossings.mid",
+     "score": "tupi-song",
+     "beat": 0.39,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "tupi-song",
+     "credit": "Composed for this atlas (data/scores/tupi-song.json).",
+     "from": 1400,
+     "until": 1800
+    },
+    {
+     "id": "tupi-steam",
+     "name": "A Tupinambá Song · Steam and telegraph",
+     "about": "Amazonia's ceremonial theme in the nineteenth century: the singers, then a fiddle, the men answering over the maracas.",
+     "midi": "midi/tupi-steam.mid",
+     "score": "tupi-song",
+     "beat": 0.38,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "tupi-song",
+     "credit": "Composed for this atlas (data/scores/tupi-song.json).",
+     "from": 1800,
+     "until": 1900
+    },
+    {
+     "id": "tupi-shared",
+     "name": "A Tupinambá Song · One shared map",
+     "about": "Amazonia's ceremonial theme for singers and a film orchestra: the song, then strings, then horns, the men answering.",
+     "midi": "midi/tupi-shared.mid",
+     "score": "tupi-song",
+     "beat": 0.38,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "tupi-song",
+     "credit": "Composed for this atlas (data/scores/tupi-song.json).",
+     "from": 1900
+    },
+    {
+     "id": "maraca-early",
+     "name": "A Panpipe Dance · Early kingdoms",
+     "about": "Amazonia's folk theme, a panpipe dance: the panpipes, then a voice, over the maracas.",
+     "midi": "midi/maraca-early.mid",
+     "score": "maraca-dance",
+     "beat": 0.3,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "maraca-dance",
+     "credit": "Composed for this atlas (data/scores/maraca-dance.json).",
+     "until": -500
+    },
+    {
+     "id": "maraca-classical",
+     "name": "A Panpipe Dance · Classical empires",
+     "about": "Amazonia's folk theme: the panpipes twice, then a voice with a lower pipe beneath, over the maracas.",
+     "midi": "midi/maraca-classical.mid",
+     "score": "maraca-dance",
+     "beat": 0.29,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "maraca-dance",
+     "credit": "Composed for this atlas (data/scores/maraca-dance.json).",
+     "from": -500,
+     "until": 500
+    },
+    {
+     "id": "maraca-caravans",
+     "name": "A Panpipe Dance · Caravans and monsoons",
+     "about": "Amazonia's folk theme: the panpipes, then a voice, a lower pipe beneath from the second verse, over the maracas.",
+     "midi": "midi/maraca-caravans.mid",
+     "score": "maraca-dance",
+     "beat": 0.29,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "maraca-dance",
+     "credit": "Composed for this atlas (data/scores/maraca-dance.json).",
+     "from": 500,
+     "until": 1400
+    },
+    {
+     "id": "maraca-crossings",
+     "name": "A Panpipe Dance · Ocean crossings",
+     "about": "Amazonia's folk theme as the Portuguese arrive: the panpipes, then a voice, a lower pipe beneath from the second verse, over the maracas.",
+     "midi": "midi/maraca-crossings.mid",
+     "score": "maraca-dance",
+     "beat": 0.28,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "maraca-dance",
+     "credit": "Composed for this atlas (data/scores/maraca-dance.json).",
+     "from": 1400,
+     "until": 1800
+    },
+    {
+     "id": "maraca-steam",
+     "name": "A Panpipe Dance · Steam and telegraph",
+     "about": "Amazonia's folk theme in the nineteenth century: a fiddle, the panpipes, then a guitar, over the maracas.",
+     "midi": "midi/maraca-steam.mid",
+     "score": "maraca-dance",
+     "beat": 0.28,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "maraca-dance",
+     "credit": "Composed for this atlas (data/scores/maraca-dance.json).",
+     "from": 1800,
+     "until": 1900
+    },
+    {
+     "id": "maraca-shared",
+     "name": "A Panpipe Dance · One shared map",
+     "about": "Amazonia's folk theme for panpipes, strings and guitar, over the maracas.",
+     "midi": "midi/maraca-shared.mid",
+     "score": "maraca-dance",
+     "beat": 0.27,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "maraca-dance",
+     "credit": "Composed for this atlas (data/scores/maraca-dance.json).",
+     "from": 1900
+    }
+   ]
+  },
+  {
+   "id": "taino",
+   "name": "Areíto and log drum",
+   "summary": "The music of the Caribbean islands, heard through two themes composed for this atlas: a Taíno areíto, the guide's line sung back by the dancers over the hollow log drum (the mayohuacán) and maracas, as Oviedo described it, and a dance for the batey, the plaza, on the cane flute with maracas and the scraped güiro. While the years run one carries on, and when time stands still they take turns. Each is played as its age would: voices, log drum and maracas, the Spanish guitar and Africa's drums of the creole islands, and a film orchestra.",
+   "scales": [
+    {
+     "cents": [
+      0,
+      200,
+      300,
+      500,
+      700,
+      900,
+      1000
+     ]
+    }
+   ],
+   "voices": [
+    {
+     "voice": "voice"
+    }
+   ],
+   "pattern": "wander",
+   "beat": 0.46,
+   "leaps": 0.2,
+   "ornament": 0.15,
+   "drone": 0.4,
+   "places": [],
+   "source": "oviedo",
+   "confidence": "medium",
+   "ensemble": {
+    "members": [
+     {
+      "id": "voices",
+      "sample": "choir",
+      "voice": "voice",
+      "role": "part",
+      "gain": 1.3
+     },
+     {
+      "id": "men",
+      "sample": "choir",
+      "voice": "voice",
+      "role": "part",
+      "gain": 1.0
+     },
+     {
+      "id": "mayohuacan",
+      "voice": "pluck",
+      "role": "part",
+      "drum": "b",
+      "shelf": "slit-drum"
+     },
+     {
+      "id": "maracas",
+      "voice": "pluck",
+      "role": "part",
+      "drum": "r",
+      "shelf": "rattle"
+     },
+     {
+      "id": "guiro",
+      "voice": "pluck",
+      "role": "part",
+      "drum": "j",
+      "unshelved": true
+     },
+     {
+      "id": "flute",
+      "sample": "shakuhachi",
+      "voice": "flute",
+      "role": "part",
+      "gain": 0.8,
+      "shelf": "flute"
+     },
+     {
+      "id": "guitar",
+      "sample": "guitar",
+      "voice": "pluck",
+      "role": "part",
+      "gain": 0.9,
+      "shelf": "guitar",
+      "from": 1510
+     },
+     {
+      "id": "drum",
+      "voice": "pluck",
+      "role": "part",
+      "drum": "D",
+      "shelf": "drum",
+      "from": 1550
+     },
+     {
+      "id": "strings",
+      "sample": "strings",
+      "voice": "bow",
+      "role": "part",
+      "modern": true,
+      "swell": true,
+      "seat": 0.0,
+      "gain": 0.8,
+      "shelf": "violin"
+     },
+     {
+      "id": "cello",
+      "sample": "cello",
+      "voice": "bow",
+      "role": "part",
+      "modern": true,
+      "swell": true,
+      "seat": 0.35,
+      "gain": 0.75,
+      "shelf": "violin"
+     },
+     {
+      "id": "contrabass",
+      "sample": "contrabass",
+      "voice": "bow",
+      "role": "part",
+      "modern": true,
+      "swell": true,
+      "seat": 0.5,
+      "gain": 0.7,
+      "shelf": "violin"
+     },
+     {
+      "id": "harp",
+      "sample": "harp",
+      "voice": "pluck",
+      "role": "part",
+      "modern": true,
+      "seat": -0.45,
+      "gain": 0.55,
+      "shelf": "harp"
+     },
+     {
+      "id": "horn",
+      "sample": "horn",
+      "voice": "pipe",
+      "role": "part",
+      "modern": true,
+      "swell": true,
+      "seat": -0.25,
+      "gain": 0.7,
+      "shelf": "horn"
+     },
+     {
+      "id": "timpani",
+      "sample": "timpani",
+      "voice": "pluck",
+      "role": "part",
+      "modern": true,
+      "seat": 0.15,
+      "gain": 0.8,
+      "shelf": "kettledrum"
+     },
+     {
+      "id": "taiko",
+      "sample": "taiko",
+      "voice": "pluck",
+      "role": "part",
+      "modern": true,
+      "seat": -0.1,
+      "gain": 0.8,
+      "shelf": "drum"
+     }
+    ],
+    "motifs": [
+     "A4:1 G4:1 F4:2"
+    ]
+   },
+   "themes": [
+    {
+     "id": "areito",
+     "name": "An Areíto",
+     "mood": "ceremonial",
+     "about": "A song composed for this atlas in the manner of the Taíno areíto as Oviedo described it, a guide sings each line and the dancers sing it back, over the hollow log drum and the maracas: the Caribbean's ceremonial theme.",
+     "source": "atlas-composed",
+     "confidence": "low",
+     "credit": "Composed for this atlas (data/scores/areito.json)."
+    },
+    {
+     "id": "batey-dance",
+     "name": "A Batey Dance",
+     "mood": "folk",
+     "about": "A dance composed for this atlas for the Taíno plaza, the batey, where the areítos were danced and the ball game played, a cane flute's tune over maracas and the scraped güiro: the Caribbean's folk theme.",
+     "source": "atlas-composed",
+     "confidence": "low",
+     "credit": "Composed for this atlas (data/scores/batey-dance.json)."
+    }
+   ],
+   "tunes": [
+    {
+     "id": "areito-early",
+     "name": "An Areíto · Early kingdoms",
+     "about": "The Caribbean's ceremonial theme, an areíto: the guide's line and the dancers singing it back, over the log drum and maracas.",
+     "midi": "midi/areito-early.mid",
+     "score": "areito",
+     "beat": 0.48,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "areito",
+     "credit": "Composed for this atlas (data/scores/areito.json).",
+     "until": -500
+    },
+    {
+     "id": "areito-classical",
+     "name": "An Areíto · Classical empires",
+     "about": "The Caribbean's ceremonial theme among the first Arawak settlers of the islands: the guide's line and the dancers' answer, over the log drum and maracas.",
+     "midi": "midi/areito-classical.mid",
+     "score": "areito",
+     "beat": 0.47,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "areito",
+     "credit": "Composed for this atlas (data/scores/areito.json).",
+     "from": -500,
+     "until": 500
+    },
+    {
+     "id": "areito-caravans",
+     "name": "An Areíto · Caravans and monsoons",
+     "about": "The Caribbean's ceremonial theme in the Taíno chiefdoms: the guide and the dancers' answer over the log drum and maracas, a cane flute high above in the last verse.",
+     "midi": "midi/areito-caravans.mid",
+     "score": "areito",
+     "beat": 0.46,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "areito",
+     "credit": "Composed for this atlas (data/scores/areito.json).",
+     "from": 500,
+     "until": 1400
+    },
+    {
+     "id": "areito-crossings",
+     "name": "An Areíto · Ocean crossings",
+     "about": "The Caribbean's ceremonial theme as Columbus found it in 1492: the guide and the dancers' answer over the log drum and maracas; a Spanish guitar joins from 1510, Africa's drums from 1550.",
+     "midi": "midi/areito-crossings.mid",
+     "score": "areito",
+     "beat": 0.45,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "areito",
+     "credit": "Composed for this atlas (data/scores/areito.json).",
+     "from": 1400,
+     "until": 1800
+    },
+    {
+     "id": "areito-steam",
+     "name": "An Areíto · Steam and telegraph",
+     "about": "The Caribbean's ceremonial theme in the creole islands of the nineteenth century: a singer, then a guitar, the chorus answering over the drum and maracas.",
+     "midi": "midi/areito-steam.mid",
+     "score": "areito",
+     "beat": 0.44,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "areito",
+     "credit": "Composed for this atlas (data/scores/areito.json).",
+     "from": 1800,
+     "until": 1900
+    },
+    {
+     "id": "areito-shared",
+     "name": "An Areíto · One shared map",
+     "about": "The Caribbean's ceremonial theme for singers and a film orchestra: the song, then strings, then horns, the chorus answering.",
+     "midi": "midi/areito-shared.mid",
+     "score": "areito",
+     "beat": 0.43,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "areito",
+     "credit": "Composed for this atlas (data/scores/areito.json).",
+     "from": 1900
+    },
+    {
+     "id": "batey-early",
+     "name": "A Batey Dance · Early kingdoms",
+     "about": "The Caribbean's folk theme, a batey dance: the cane flute, then a voice, over the log drum, maracas and güiro.",
+     "midi": "midi/batey-early.mid",
+     "score": "batey-dance",
+     "beat": 0.3,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "batey-dance",
+     "credit": "Composed for this atlas (data/scores/batey-dance.json).",
+     "until": -500
+    },
+    {
+     "id": "batey-classical",
+     "name": "A Batey Dance · Classical empires",
+     "about": "The Caribbean's folk theme among the first Arawak settlers: the cane flute and a voice, a lower voice in the last verse, over the log drum, maracas and güiro.",
+     "midi": "midi/batey-classical.mid",
+     "score": "batey-dance",
+     "beat": 0.29,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "batey-dance",
+     "credit": "Composed for this atlas (data/scores/batey-dance.json).",
+     "from": -500,
+     "until": 500
+    },
+    {
+     "id": "batey-caravans",
+     "name": "A Batey Dance · Caravans and monsoons",
+     "about": "The Caribbean's folk theme in the Taíno chiefdoms: the cane flute and a voice, a lower voice beneath, over the log drum, maracas and güiro.",
+     "midi": "midi/batey-caravans.mid",
+     "score": "batey-dance",
+     "beat": 0.29,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "batey-dance",
+     "credit": "Composed for this atlas (data/scores/batey-dance.json).",
+     "from": 500,
+     "until": 1400
+    },
+    {
+     "id": "batey-crossings",
+     "name": "A Batey Dance · Ocean crossings",
+     "about": "The Caribbean's folk theme as the Spanish arrive: the cane flute and a voice over the log drum, maracas and güiro, a guitar joining from 1510.",
+     "midi": "midi/batey-crossings.mid",
+     "score": "batey-dance",
+     "beat": 0.28,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "batey-dance",
+     "credit": "Composed for this atlas (data/scores/batey-dance.json).",
+     "from": 1400,
+     "until": 1800
+    },
+    {
+     "id": "batey-steam",
+     "name": "A Batey Dance · Steam and telegraph",
+     "about": "The Caribbean's folk theme in the nineteenth century: a guitar, the cane flute, the guitar again, over the drum and güiro.",
+     "midi": "midi/batey-steam.mid",
+     "score": "batey-dance",
+     "beat": 0.28,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "batey-dance",
+     "credit": "Composed for this atlas (data/scores/batey-dance.json).",
+     "from": 1800,
+     "until": 1900
+    },
+    {
+     "id": "batey-shared",
+     "name": "A Batey Dance · One shared map",
+     "about": "The Caribbean's folk theme for guitar, strings and the cane flute, over maracas and güiro.",
+     "midi": "midi/batey-shared.mid",
+     "score": "batey-dance",
+     "beat": 0.27,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "batey-dance",
+     "credit": "Composed for this atlas (data/scores/batey-dance.json).",
+     "from": 1900
+    }
+   ]
+  },
+  {
+   "id": "pueblo",
+   "name": "Drum and flute of the Pueblos",
+   "summary": "The music of the Pueblos of the Rio Grande and the Colorado Plateau, heard through two themes composed for this atlas in the manner of their public dances, borrowing nothing from the sacred ones: a corn dance song, the men in one deep unison over the drum and the dancers' gourd rattles, and a corn-grinding song, the women singing as they grind while a man plays the flute at the door, as Castañeda saw in 1540. While the years run one carries on, and when time stands still they take turns. Each is played as its age would: voices, drum, rattles and flute, the fiddle and guitar of the Spanish missions, and a film orchestra.",
+   "scales": [
+    {
+     "cents": [
+      0,
+      200,
+      300,
+      500,
+      700,
+      1000
+     ]
+    }
+   ],
+   "voices": [
+    {
+     "voice": "voice"
+    }
+   ],
+   "pattern": "wander",
+   "beat": 0.46,
+   "leaps": 0.2,
+   "ornament": 0.15,
+   "drone": 0.4,
+   "places": [],
+   "source": "castaneda",
+   "confidence": "medium",
+   "ensemble": {
+    "members": [
+     {
+      "id": "men",
+      "sample": "choir",
+      "voice": "voice",
+      "role": "part",
+      "gain": 1.4
+     },
+     {
+      "id": "women",
+      "sample": "choir",
+      "voice": "voice",
+      "role": "part",
+      "gain": 1.1
+     },
+     {
+      "id": "drum",
+      "voice": "pluck",
+      "role": "part",
+      "drum": "D",
+      "shelf": "drum"
+     },
+     {
+      "id": "rattles",
+      "voice": "pluck",
+      "role": "part",
+      "drum": "r",
+      "shelf": "rattle"
+     },
+     {
+      "id": "flute",
+      "sample": "shakuhachi",
+      "voice": "flute",
+      "role": "part",
+      "gain": 0.85,
+      "shelf": "flute"
+     },
+     {
+      "id": "fiddle",
+      "sample": "fiddle",
+      "voice": "bow",
+      "role": "part",
+      "gain": 0.85,
+      "shelf": "violin",
+      "from": 1600
+     },
+     {
+      "id": "guitar",
+      "sample": "guitar",
+      "voice": "pluck",
+      "role": "part",
+      "gain": 0.9,
+      "shelf": "guitar",
+      "from": 1600
+     },
+     {
+      "id": "strings",
+      "sample": "strings",
+      "voice": "bow",
+      "role": "part",
+      "modern": true,
+      "swell": true,
+      "seat": 0.0,
+      "gain": 0.8,
+      "shelf": "violin"
+     },
+     {
+      "id": "cello",
+      "sample": "cello",
+      "voice": "bow",
+      "role": "part",
+      "modern": true,
+      "swell": true,
+      "seat": 0.35,
+      "gain": 0.75,
+      "shelf": "violin"
+     },
+     {
+      "id": "contrabass",
+      "sample": "contrabass",
+      "voice": "bow",
+      "role": "part",
+      "modern": true,
+      "swell": true,
+      "seat": 0.5,
+      "gain": 0.7,
+      "shelf": "violin"
+     },
+     {
+      "id": "harp",
+      "sample": "harp",
+      "voice": "pluck",
+      "role": "part",
+      "modern": true,
+      "seat": -0.45,
+      "gain": 0.55,
+      "shelf": "harp"
+     },
+     {
+      "id": "horn",
+      "sample": "horn",
+      "voice": "pipe",
+      "role": "part",
+      "modern": true,
+      "swell": true,
+      "seat": -0.25,
+      "gain": 0.7,
+      "shelf": "horn"
+     },
+     {
+      "id": "timpani",
+      "sample": "timpani",
+      "voice": "pluck",
+      "role": "part",
+      "modern": true,
+      "seat": 0.15,
+      "gain": 0.8,
+      "shelf": "kettledrum"
+     },
+     {
+      "id": "taiko",
+      "sample": "taiko",
+      "voice": "pluck",
+      "role": "part",
+      "modern": true,
+      "seat": -0.1,
+      "gain": 0.8,
+      "shelf": "drum"
+     }
+    ],
+    "motifs": [
+     "A4:1 G4:1 E4:2"
+    ]
+   },
+   "themes": [
+    {
+     "id": "corn-dance",
+     "name": "A Corn Dance Song",
+     "mood": "ceremonial",
+     "about": "A song composed for this atlas in the manner of the public corn dances of the Rio Grande pueblos, sung in the plaza by the men in one deep unison over the big drum and the dancers' gourd rattles: the Pueblos' ceremonial theme.",
+     "source": "atlas-composed",
+     "confidence": "low",
+     "credit": "Composed for this atlas (data/scores/corn-dance.json)."
+    },
+    {
+     "id": "grinding-song",
+     "name": "A Corn-Grinding Song",
+     "mood": "folk",
+     "about": "A song composed for this atlas after the scene Castañeda saw at the pueblos in 1540, the women grinding corn in time, singing together, while a man at the door plays the flute: the Pueblos' folk theme.",
+     "source": "atlas-composed",
+     "confidence": "low",
+     "credit": "Composed for this atlas (data/scores/grinding-song.json)."
+    }
+   ],
+   "tunes": [
+    {
+     "id": "corn-early",
+     "name": "A Corn Dance Song · Early kingdoms",
+     "about": "The Pueblos' ceremonial theme, a corn dance song: the men in one deep unison over the drum, the gourd rattles from the second verse.",
+     "midi": "midi/corn-early.mid",
+     "score": "corn-dance",
+     "beat": 0.46,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "corn-dance",
+     "credit": "Composed for this atlas (data/scores/corn-dance.json).",
+     "until": -500
+    },
+    {
+     "id": "corn-classical",
+     "name": "A Corn Dance Song · Classical empires",
+     "about": "The Pueblos' ceremonial theme in the Basketmaker villages: the men in unison, an octave below in the last verse, over the drum and rattles.",
+     "midi": "midi/corn-classical.mid",
+     "score": "corn-dance",
+     "beat": 0.45,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "corn-dance",
+     "credit": "Composed for this atlas (data/scores/corn-dance.json).",
+     "from": -500,
+     "until": 500
+    },
+    {
+     "id": "corn-caravans",
+     "name": "A Corn Dance Song · Caravans and monsoons",
+     "about": "The Pueblos' ceremonial theme at Chaco Canyon and Mesa Verde: the men in unison and an octave below, over the drum and rattles.",
+     "midi": "midi/corn-caravans.mid",
+     "score": "corn-dance",
+     "beat": 0.44,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "corn-dance",
+     "credit": "Composed for this atlas (data/scores/corn-dance.json).",
+     "from": 500,
+     "until": 1400
+    },
+    {
+     "id": "corn-crossings",
+     "name": "A Corn Dance Song · Ocean crossings",
+     "about": "The Pueblos' ceremonial theme as Coronado's men saw the pueblos in 1540: the men's unison over the drum and rattles, a mission fiddle joining from 1600.",
+     "midi": "midi/corn-crossings.mid",
+     "score": "corn-dance",
+     "beat": 0.44,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "corn-dance",
+     "credit": "Composed for this atlas (data/scores/corn-dance.json).",
+     "from": 1400,
+     "until": 1800
+    },
+    {
+     "id": "corn-steam",
+     "name": "A Corn Dance Song · Steam and telegraph",
+     "about": "The Pueblos' ceremonial theme in the nineteenth century: the men, then a fiddle, then the men again, over the drum and rattles.",
+     "midi": "midi/corn-steam.mid",
+     "score": "corn-dance",
+     "beat": 0.43,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "corn-dance",
+     "credit": "Composed for this atlas (data/scores/corn-dance.json).",
+     "from": 1800,
+     "until": 1900
+    },
+    {
+     "id": "corn-shared",
+     "name": "A Corn Dance Song · One shared map",
+     "about": "The Pueblos' ceremonial theme for the men's chorus and a film orchestra: the song, then strings, then horns, over the drum.",
+     "midi": "midi/corn-shared.mid",
+     "score": "corn-dance",
+     "beat": 0.42,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "corn-dance",
+     "credit": "Composed for this atlas (data/scores/corn-dance.json).",
+     "from": 1900
+    },
+    {
+     "id": "grinding-early",
+     "name": "A Corn-Grinding Song · Early kingdoms",
+     "about": "The Pueblos' folk theme, a corn-grinding song: the flute, then the women singing, the flute joining them in the last verse.",
+     "midi": "midi/grinding-early.mid",
+     "score": "grinding-song",
+     "beat": 0.56,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "grinding-song",
+     "credit": "Composed for this atlas (data/scores/grinding-song.json).",
+     "until": -500
+    },
+    {
+     "id": "grinding-classical",
+     "name": "A Corn-Grinding Song · Classical empires",
+     "about": "The Pueblos' folk theme in the Basketmaker villages: the flute, then the women singing, the flute joining them in the last verse, a soft drum.",
+     "midi": "midi/grinding-classical.mid",
+     "score": "grinding-song",
+     "beat": 0.55,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "grinding-song",
+     "credit": "Composed for this atlas (data/scores/grinding-song.json).",
+     "from": -500,
+     "until": 500
+    },
+    {
+     "id": "grinding-caravans",
+     "name": "A Corn-Grinding Song · Caravans and monsoons",
+     "about": "The Pueblos' folk theme at Chaco Canyon: the flute, the women singing, the flute again, a soft drum from the second verse.",
+     "midi": "midi/grinding-caravans.mid",
+     "score": "grinding-song",
+     "beat": 0.54,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "grinding-song",
+     "credit": "Composed for this atlas (data/scores/grinding-song.json).",
+     "from": 500,
+     "until": 1400
+    },
+    {
+     "id": "grinding-crossings",
+     "name": "A Corn-Grinding Song · Ocean crossings",
+     "about": "The Pueblos' folk theme as Castañeda saw it in 1540: a man's flute and the women singing as they grind, a guitar joining from 1600.",
+     "midi": "midi/grinding-crossings.mid",
+     "score": "grinding-song",
+     "beat": 0.53,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "grinding-song",
+     "credit": "Composed for this atlas (data/scores/grinding-song.json).",
+     "from": 1400,
+     "until": 1800
+    },
+    {
+     "id": "grinding-steam",
+     "name": "A Corn-Grinding Song · Steam and telegraph",
+     "about": "The Pueblos' folk theme in the nineteenth century: a fiddle, the women singing, then the flute, over a guitar.",
+     "midi": "midi/grinding-steam.mid",
+     "score": "grinding-song",
+     "beat": 0.52,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "grinding-song",
+     "credit": "Composed for this atlas (data/scores/grinding-song.json).",
+     "from": 1800,
+     "until": 1900
+    },
+    {
+     "id": "grinding-shared",
+     "name": "A Corn-Grinding Song · One shared map",
+     "about": "The Pueblos' folk theme for the flute, strings and the women's voices.",
+     "midi": "midi/grinding-shared.mid",
+     "score": "grinding-song",
+     "beat": 0.5,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "grinding-song",
+     "credit": "Composed for this atlas (data/scores/grinding-song.json).",
+     "from": 1900
+    }
+   ]
+  },
+  {
+   "id": "northwest",
+   "name": "Box drum and carved rattle",
+   "summary": "The music of the Pacific coast of North America, from California to the Alaskan panhandle and up the Columbia, heard through two themes composed for this atlas in the manner of the Northwest Coast: a welcome song, the men singing together in their canoes with carved rattles and the box drum, as Cook's crews heard at Nootka Sound in 1778, and a steersman's song, his line answered by the crew as the paddles strike the gunwales. While the years run one carries on, and when time stands still they take turns. Each is played as its age would: voices, box drum, rattles and whistles, the fur traders' fiddles, the village brass bands of the 1870s, and a film orchestra.",
+   "scales": [
+    {
+     "cents": [
+      0,
+      200,
+      300,
+      500,
+      700,
+      900,
+      1000
+     ]
+    }
+   ],
+   "voices": [
+    {
+     "voice": "voice"
+    }
+   ],
+   "pattern": "wander",
+   "beat": 0.55,
+   "leaps": 0.2,
+   "ornament": 0.15,
+   "drone": 0.4,
+   "places": [],
+   "source": "cook-journals",
+   "confidence": "medium",
+   "ensemble": {
+    "members": [
+     {
+      "id": "voices",
+      "sample": "choir",
+      "voice": "voice",
+      "role": "part",
+      "gain": 1.3
+     },
+     {
+      "id": "men",
+      "sample": "choir",
+      "voice": "voice",
+      "role": "part",
+      "gain": 1.0
+     },
+     {
+      "id": "boxdrum",
+      "voice": "pluck",
+      "role": "part",
+      "drum": "D",
+      "shelf": "drum"
+     },
+     {
+      "id": "rattle",
+      "voice": "pluck",
+      "role": "part",
+      "drum": "r",
+      "shelf": "rattle"
+     },
+     {
+      "id": "whistle",
+      "sample": "shakuhachi",
+      "voice": "flute",
+      "role": "part",
+      "gain": 0.7,
+      "shelf": "flute"
+     },
+     {
+      "id": "paddles",
+      "voice": "pluck",
+      "role": "part",
+      "drum": "b",
+      "unshelved": true
+     },
+     {
+      "id": "fiddle",
+      "sample": "fiddle",
+      "voice": "bow",
+      "role": "part",
+      "gain": 0.85,
+      "shelf": "violin",
+      "from": 1780
+     },
+     {
+      "id": "brass",
+      "sample": "trumpet",
+      "voice": "pipe",
+      "role": "part",
+      "gain": 0.75,
+      "shelf": "horn",
+      "from": 1870
+     },
+     {
+      "id": "strings",
+      "sample": "strings",
+      "voice": "bow",
+      "role": "part",
+      "modern": true,
+      "swell": true,
+      "seat": 0.0,
+      "gain": 0.8,
+      "shelf": "violin"
+     },
+     {
+      "id": "cello",
+      "sample": "cello",
+      "voice": "bow",
+      "role": "part",
+      "modern": true,
+      "swell": true,
+      "seat": 0.35,
+      "gain": 0.75,
+      "shelf": "violin"
+     },
+     {
+      "id": "contrabass",
+      "sample": "contrabass",
+      "voice": "bow",
+      "role": "part",
+      "modern": true,
+      "swell": true,
+      "seat": 0.5,
+      "gain": 0.7,
+      "shelf": "violin"
+     },
+     {
+      "id": "harp",
+      "sample": "harp",
+      "voice": "pluck",
+      "role": "part",
+      "modern": true,
+      "seat": -0.45,
+      "gain": 0.55,
+      "shelf": "harp"
+     },
+     {
+      "id": "horn",
+      "sample": "horn",
+      "voice": "pipe",
+      "role": "part",
+      "modern": true,
+      "swell": true,
+      "seat": -0.25,
+      "gain": 0.7,
+      "shelf": "horn"
+     },
+     {
+      "id": "timpani",
+      "sample": "timpani",
+      "voice": "pluck",
+      "role": "part",
+      "modern": true,
+      "seat": 0.15,
+      "gain": 0.8,
+      "shelf": "kettledrum"
+     },
+     {
+      "id": "taiko",
+      "sample": "taiko",
+      "voice": "pluck",
+      "role": "part",
+      "modern": true,
+      "seat": -0.1,
+      "gain": 0.8,
+      "shelf": "drum"
+     }
+    ],
+    "motifs": [
+     "A4:1 G4:1 D4:2"
+    ]
+   },
+   "themes": [
+    {
+     "id": "welcome-song",
+     "name": "A Welcome Song",
+     "mood": "ceremonial",
+     "about": "A song composed for this atlas in the manner of the songs Cook's crews heard at Nootka Sound in 1778, sung by the men standing in their canoes, slow and together, with the carved rattles and the box drum: the Northwest Coast's ceremonial theme.",
+     "source": "atlas-composed",
+     "confidence": "low",
+     "credit": "Composed for this atlas (data/scores/welcome-song.json)."
+    },
+    {
+     "id": "paddle-song",
+     "name": "A Steersman's Song",
+     "mood": "folk",
+     "about": "A song composed for this atlas for the long canoes of the Northwest Coast, the paddles striking the gunwales in time, the steersman's line answered by the crew: the Northwest Coast's folk theme.",
+     "source": "atlas-composed",
+     "confidence": "low",
+     "credit": "Composed for this atlas (data/scores/paddle-song.json)."
+    }
+   ],
+   "tunes": [
+    {
+     "id": "welcome-early",
+     "name": "A Welcome Song · Early kingdoms",
+     "about": "The Northwest Coast's ceremonial theme, a welcome song: the voices and the men an octave below, over the box drum, the carved rattles from the second verse.",
+     "midi": "midi/welcome-early.mid",
+     "score": "welcome-song",
+     "beat": 0.6,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "welcome-song",
+     "credit": "Composed for this atlas (data/scores/welcome-song.json).",
+     "until": -500
+    },
+    {
+     "id": "welcome-classical",
+     "name": "A Welcome Song · Classical empires",
+     "about": "The Northwest Coast's ceremonial theme in the shell-midden villages: the voices and the men an octave below, over the box drum and rattles.",
+     "midi": "midi/welcome-classical.mid",
+     "score": "welcome-song",
+     "beat": 0.58,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "welcome-song",
+     "credit": "Composed for this atlas (data/scores/welcome-song.json).",
+     "from": -500,
+     "until": 500
+    },
+    {
+     "id": "welcome-caravans",
+     "name": "A Welcome Song · Caravans and monsoons",
+     "about": "The Northwest Coast's ceremonial theme in the plank-house villages: the voices and the men below over the box drum and rattles, a whistle above in the last verse.",
+     "midi": "midi/welcome-caravans.mid",
+     "score": "welcome-song",
+     "beat": 0.57,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "welcome-song",
+     "credit": "Composed for this atlas (data/scores/welcome-song.json).",
+     "from": 500,
+     "until": 1400
+    },
+    {
+     "id": "welcome-crossings",
+     "name": "A Welcome Song · Ocean crossings",
+     "about": "The Northwest Coast's ceremonial theme as Cook's crews heard it at Nootka Sound in 1778: the singers in their canoes over the box drum and rattles, a whistle in the last verse.",
+     "midi": "midi/welcome-crossings.mid",
+     "score": "welcome-song",
+     "beat": 0.56,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "welcome-song",
+     "credit": "Composed for this atlas (data/scores/welcome-song.json).",
+     "from": 1400,
+     "until": 1800
+    },
+    {
+     "id": "welcome-steam",
+     "name": "A Welcome Song · Steam and telegraph",
+     "about": "The Northwest Coast's ceremonial theme in the nineteenth century: the singers over the box drum and rattles, and from 1870 a village brass band joining.",
+     "midi": "midi/welcome-steam.mid",
+     "score": "welcome-song",
+     "beat": 0.55,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "welcome-song",
+     "credit": "Composed for this atlas (data/scores/welcome-song.json).",
+     "from": 1800,
+     "until": 1900
+    },
+    {
+     "id": "welcome-shared",
+     "name": "A Welcome Song · One shared map",
+     "about": "The Northwest Coast's ceremonial theme for singers and a film orchestra: the song, then strings, then horns, over the box drum.",
+     "midi": "midi/welcome-shared.mid",
+     "score": "welcome-song",
+     "beat": 0.54,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "welcome-song",
+     "credit": "Composed for this atlas (data/scores/welcome-song.json).",
+     "from": 1900
+    },
+    {
+     "id": "paddle-early",
+     "name": "A Steersman's Song · Early kingdoms",
+     "about": "The Northwest Coast's folk theme, a steersman's song: the steersman's line and the crew's answer, the paddles striking the gunwales.",
+     "midi": "midi/paddle-early.mid",
+     "score": "paddle-song",
+     "beat": 0.4,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "paddle-song",
+     "credit": "Composed for this atlas (data/scores/paddle-song.json).",
+     "until": -500
+    },
+    {
+     "id": "paddle-classical",
+     "name": "A Steersman's Song · Classical empires",
+     "about": "The Northwest Coast's folk theme in the shell-midden villages: the steersman's line and the crew's answer over the paddles.",
+     "midi": "midi/paddle-classical.mid",
+     "score": "paddle-song",
+     "beat": 0.39,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "paddle-song",
+     "credit": "Composed for this atlas (data/scores/paddle-song.json).",
+     "from": -500,
+     "until": 500
+    },
+    {
+     "id": "paddle-caravans",
+     "name": "A Steersman's Song · Caravans and monsoons",
+     "about": "The Northwest Coast's folk theme in the plank-house villages: the steersman, a whistle in the second verse, the crew answering over the paddles and the box drum.",
+     "midi": "midi/paddle-caravans.mid",
+     "score": "paddle-song",
+     "beat": 0.38,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "paddle-song",
+     "credit": "Composed for this atlas (data/scores/paddle-song.json).",
+     "from": 500,
+     "until": 1400
+    },
+    {
+     "id": "paddle-crossings",
+     "name": "A Steersman's Song · Ocean crossings",
+     "about": "The Northwest Coast's folk theme as the fur traders' ships arrive: the steersman, a whistle in the second verse, the crew answering over the paddles and the box drum.",
+     "midi": "midi/paddle-crossings.mid",
+     "score": "paddle-song",
+     "beat": 0.38,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "paddle-song",
+     "credit": "Composed for this atlas (data/scores/paddle-song.json).",
+     "from": 1400,
+     "until": 1800
+    },
+    {
+     "id": "paddle-steam",
+     "name": "A Steersman's Song · Steam and telegraph",
+     "about": "The Northwest Coast's folk theme in the nineteenth century: the steersman, then a traders' fiddle, the crew answering over the paddles, a brass band from 1870.",
+     "midi": "midi/paddle-steam.mid",
+     "score": "paddle-song",
+     "beat": 0.37,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "paddle-song",
+     "credit": "Composed for this atlas (data/scores/paddle-song.json).",
+     "from": 1800,
+     "until": 1900
+    },
+    {
+     "id": "paddle-shared",
+     "name": "A Steersman's Song · One shared map",
+     "about": "The Northwest Coast's folk theme for singers and a film orchestra: the song, then strings, then a fiddle, the crew answering over the paddles.",
+     "midi": "midi/paddle-shared.mid",
+     "score": "paddle-song",
+     "beat": 0.36,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "paddle-song",
+     "credit": "Composed for this atlas (data/scores/paddle-song.json).",
+     "from": 1900
+    }
+   ]
+  },
+  {
+   "id": "khoikhoi",
+   "name": "Reed pipe and ramkie",
+   "summary": "The music of the Khoikhoi of the Cape, heard through two themes composed for this atlas in their manner: a reed-pipe dance, each pipe giving its one note in turn, high and low, as da Gama's men heard at Mossel Bay in 1497, and a herding song in a lilting three, the women answering. While the years run one carries on, and when time stands still they take turns. Each is played as its age would: voices, pipes and clapping, the ramkie and the fiddle of the eighteenth century, the ghoema drum, and a film orchestra.",
+   "scales": [
+    {
+     "cents": [
+      0,
+      200,
+      300,
+      500,
+      700,
+      1000
+     ]
+    }
+   ],
+   "voices": [
+    {
+     "voice": "voice"
+    }
+   ],
+   "pattern": "wander",
+   "beat": 0.35,
+   "leaps": 0.2,
+   "ornament": 0.15,
+   "drone": 0.4,
+   "places": [],
+   "source": "velho-roteiro",
+   "confidence": "medium",
+   "ensemble": {
+    "members": [
+     {
+      "id": "voices",
+      "sample": "choir",
+      "voice": "voice",
+      "role": "part",
+      "gain": 1.3
+     },
+     {
+      "id": "women",
+      "sample": "choir",
+      "voice": "voice",
+      "role": "part",
+      "gain": 1.0
+     },
+     {
+      "id": "pipes",
+      "sample": "panpipe",
+      "voice": "flute",
+      "role": "part",
+      "gain": 0.85,
+      "shelf": "panpipes"
+     },
+     {
+      "id": "lowpipes",
+      "sample": "panpipe",
+      "voice": "flute",
+      "role": "part",
+      "gain": 0.7,
+      "shelf": "panpipes"
+     },
+     {
+      "id": "clap",
+      "voice": "pluck",
+      "role": "part",
+      "drum": "k"
+     },
+     {
+      "id": "ramkie",
+      "sample": "banjo",
+      "voice": "pluck",
+      "role": "part",
+      "gain": 0.8,
+      "shelf": "guitar",
+      "from": 1700
+     },
+     {
+      "id": "fiddle",
+      "sample": "fiddle",
+      "voice": "bow",
+      "role": "part",
+      "gain": 0.85,
+      "shelf": "violin",
+      "from": 1700
+     },
+     {
+      "id": "ghoema",
+      "voice": "pluck",
+      "role": "part",
+      "drum": "D",
+      "shelf": "drum",
+      "from": 1800
+     },
+     {
+      "id": "strings",
+      "sample": "strings",
+      "voice": "bow",
+      "role": "part",
+      "modern": true,
+      "swell": true,
+      "seat": 0.0,
+      "gain": 0.8,
+      "shelf": "violin"
+     },
+     {
+      "id": "cello",
+      "sample": "cello",
+      "voice": "bow",
+      "role": "part",
+      "modern": true,
+      "swell": true,
+      "seat": 0.35,
+      "gain": 0.75,
+      "shelf": "violin"
+     },
+     {
+      "id": "contrabass",
+      "sample": "contrabass",
+      "voice": "bow",
+      "role": "part",
+      "modern": true,
+      "swell": true,
+      "seat": 0.5,
+      "gain": 0.7,
+      "shelf": "violin"
+     },
+     {
+      "id": "harp",
+      "sample": "harp",
+      "voice": "pluck",
+      "role": "part",
+      "modern": true,
+      "seat": -0.45,
+      "gain": 0.55,
+      "shelf": "harp"
+     },
+     {
+      "id": "horn",
+      "sample": "horn",
+      "voice": "pipe",
+      "role": "part",
+      "modern": true,
+      "swell": true,
+      "seat": -0.25,
+      "gain": 0.7,
+      "shelf": "horn"
+     },
+     {
+      "id": "timpani",
+      "sample": "timpani",
+      "voice": "pluck",
+      "role": "part",
+      "modern": true,
+      "seat": 0.15,
+      "gain": 0.8,
+      "shelf": "kettledrum"
+     },
+     {
+      "id": "taiko",
+      "sample": "taiko",
+      "voice": "pluck",
+      "role": "part",
+      "modern": true,
+      "seat": -0.1,
+      "gain": 0.8,
+      "shelf": "drum"
+     }
+    ],
+    "motifs": [
+     "F4:0.5 A4:0.5 G4:1 D4:2"
+    ]
+   },
+   "themes": [
+    {
+     "id": "reed-dance",
+     "name": "A Reed-Pipe Dance",
+     "mood": "ceremonial",
+     "about": "A dance composed for this atlas after the music da Gama's men heard at Mossel Bay in 1497, when the Khoikhoi played four or five flutes together, some high and some low, \"making a pretty harmony\", and danced: the Cape's ceremonial theme.",
+     "source": "atlas-composed",
+     "confidence": "low",
+     "credit": "Composed for this atlas (data/scores/reed-dance.json)."
+    },
+    {
+     "id": "herding-song",
+     "name": "A Herding Song",
+     "mood": "folk",
+     "about": "A song composed for this atlas in the manner of the Khoikhoi cattle herders' songs of the Cape, a lilting three, the women answering, later sung to the ramkie, the herders' own guitar: the Cape's folk theme.",
+     "source": "atlas-composed",
+     "confidence": "low",
+     "credit": "Composed for this atlas (data/scores/herding-song.json)."
+    }
+   ],
+   "tunes": [
+    {
+     "id": "reed-early",
+     "name": "A Reed-Pipe Dance · Early kingdoms",
+     "about": "The Cape's ceremonial theme, a reed-pipe dance: the high pipes and the low each giving their note in turn, clapping from the second verse.",
+     "midi": "midi/reed-early.mid",
+     "score": "reed-dance",
+     "beat": 0.36,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "reed-dance",
+     "credit": "Composed for this atlas (data/scores/reed-dance.json).",
+     "until": -500
+    },
+    {
+     "id": "reed-classical",
+     "name": "A Reed-Pipe Dance · Classical empires",
+     "about": "The Cape's ceremonial theme in the herders' camps: the high and low pipes, a third below from the second verse, over clapping.",
+     "midi": "midi/reed-classical.mid",
+     "score": "reed-dance",
+     "beat": 0.35,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "reed-dance",
+     "credit": "Composed for this atlas (data/scores/reed-dance.json).",
+     "from": -500,
+     "until": 500
+    },
+    {
+     "id": "reed-caravans",
+     "name": "A Reed-Pipe Dance · Caravans and monsoons",
+     "about": "The Cape's ceremonial theme in the herders' camps: the high and low pipes in harmony over clapping on every beat.",
+     "midi": "midi/reed-caravans.mid",
+     "score": "reed-dance",
+     "beat": 0.35,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "reed-dance",
+     "credit": "Composed for this atlas (data/scores/reed-dance.json).",
+     "from": 500,
+     "until": 1400
+    },
+    {
+     "id": "reed-crossings",
+     "name": "A Reed-Pipe Dance · Ocean crossings",
+     "about": "The Cape's ceremonial theme as da Gama's men heard it at Mossel Bay in 1497: the high and low pipes in harmony over clapping, a fiddle joining from 1700.",
+     "midi": "midi/reed-crossings.mid",
+     "score": "reed-dance",
+     "beat": 0.34,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "reed-dance",
+     "credit": "Composed for this atlas (data/scores/reed-dance.json).",
+     "from": 1400,
+     "until": 1800
+    },
+    {
+     "id": "reed-steam",
+     "name": "A Reed-Pipe Dance · Steam and telegraph",
+     "about": "The Cape's ceremonial theme in the nineteenth century: the pipes, then a fiddle, then the pipes, over the ghoema drum.",
+     "midi": "midi/reed-steam.mid",
+     "score": "reed-dance",
+     "beat": 0.34,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "reed-dance",
+     "credit": "Composed for this atlas (data/scores/reed-dance.json).",
+     "from": 1800,
+     "until": 1900
+    },
+    {
+     "id": "reed-shared",
+     "name": "A Reed-Pipe Dance · One shared map",
+     "about": "The Cape's ceremonial theme for the pipes and a film orchestra: the pipes, then strings, then horns.",
+     "midi": "midi/reed-shared.mid",
+     "score": "reed-dance",
+     "beat": 0.33,
+     "meter": 4,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "reed-dance",
+     "credit": "Composed for this atlas (data/scores/reed-dance.json).",
+     "from": 1900
+    },
+    {
+     "id": "herding-early",
+     "name": "A Herding Song · Early kingdoms",
+     "about": "The Cape's folk theme, a herding song: a singer's line and the women's answer, clapping from the second verse.",
+     "midi": "midi/herding-early.mid",
+     "score": "herding-song",
+     "beat": 0.34,
+     "meter": 3,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "herding-song",
+     "credit": "Composed for this atlas (data/scores/herding-song.json).",
+     "until": -500
+    },
+    {
+     "id": "herding-classical",
+     "name": "A Herding Song · Classical empires",
+     "about": "The Cape's folk theme in the herders' camps: a singer's line and the women's answer, clapping from the second verse.",
+     "midi": "midi/herding-classical.mid",
+     "score": "herding-song",
+     "beat": 0.33,
+     "meter": 3,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "herding-song",
+     "credit": "Composed for this atlas (data/scores/herding-song.json).",
+     "from": -500,
+     "until": 500
+    },
+    {
+     "id": "herding-caravans",
+     "name": "A Herding Song · Caravans and monsoons",
+     "about": "The Cape's folk theme in the herders' camps: the singer and the women's answer over clapping, a reed pipe joining in the last verse.",
+     "midi": "midi/herding-caravans.mid",
+     "score": "herding-song",
+     "beat": 0.33,
+     "meter": 3,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "herding-song",
+     "credit": "Composed for this atlas (data/scores/herding-song.json).",
+     "from": 500,
+     "until": 1400
+    },
+    {
+     "id": "herding-crossings",
+     "name": "A Herding Song · Ocean crossings",
+     "about": "The Cape's folk theme as the Dutch settle the Cape: the singer and the women's answer over clapping, the ramkie joining from 1700.",
+     "midi": "midi/herding-crossings.mid",
+     "score": "herding-song",
+     "beat": 0.32,
+     "meter": 3,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "herding-song",
+     "credit": "Composed for this atlas (data/scores/herding-song.json).",
+     "from": 1400,
+     "until": 1800
+    },
+    {
+     "id": "herding-steam",
+     "name": "A Herding Song · Steam and telegraph",
+     "about": "The Cape's folk theme in the nineteenth century: the ramkie, a voice, then a fiddle, the women answering over the ghoema drum.",
+     "midi": "midi/herding-steam.mid",
+     "score": "herding-song",
+     "beat": 0.32,
+     "meter": 3,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "herding-song",
+     "credit": "Composed for this atlas (data/scores/herding-song.json).",
+     "from": 1800,
+     "until": 1900
+    },
+    {
+     "id": "herding-shared",
+     "name": "A Herding Song · One shared map",
+     "about": "The Cape's folk theme for singers and a film orchestra: the song, then strings, then the ramkie, the women answering.",
+     "midi": "midi/herding-shared.mid",
+     "score": "herding-song",
+     "beat": 0.31,
+     "meter": 3,
+     "source": "atlas-composed",
+     "confidence": "low",
+     "theme": "herding-song",
+     "credit": "Composed for this atlas (data/scores/herding-song.json).",
      "from": 1900
     }
    ]
@@ -12885,6 +15779,305 @@
     "kermadecs"
    ],
    "vp": "polynesia"
+  },
+  {
+   "regions": [
+    "pontic-steppe"
+   ],
+   "vp": "steppe",
+   "until": 1783
+  },
+  {
+   "regions": [
+    "pontic-steppe"
+   ],
+   "vp": "russia",
+   "from": 1783
+  },
+  {
+   "regions": [
+    "lower-volga"
+   ],
+   "vp": "steppe",
+   "until": 1556
+  },
+  {
+   "regions": [
+    "lower-volga"
+   ],
+   "vp": "russia",
+   "from": 1556
+  },
+  {
+   "regions": [
+    "zhetysu"
+   ],
+   "vp": "steppe"
+  },
+  {
+   "regions": [
+    "alaska",
+    "helluland-markland",
+    "barren-grounds",
+    "hudson-bay"
+   ],
+   "vp": "inuit"
+  },
+  {
+   "regions": [
+    "moluccas",
+    "khmer"
+   ],
+   "vp": "nusantara"
+  },
+  {
+   "regions": [
+    "philippines"
+   ],
+   "vp": "nusantara",
+   "until": 1565
+  },
+  {
+   "regions": [
+    "philippines"
+   ],
+   "vp": "iberia",
+   "from": 1565
+  },
+  {
+   "regions": [
+    "horn"
+   ],
+   "vp": "ethiopia"
+  },
+  {
+   "regions": [
+    "madeira"
+   ],
+   "vp": "iberia",
+   "from": 1420
+  },
+  {
+   "regions": [
+    "azores"
+   ],
+   "vp": "iberia",
+   "from": 1432
+  },
+  {
+   "regions": [
+    "cape-verde"
+   ],
+   "vp": "iberia",
+   "from": 1462
+  },
+  {
+   "regions": [
+    "canaries"
+   ],
+   "vp": "iberia",
+   "from": 1496
+  },
+  {
+   "regions": [
+    "florida"
+   ],
+   "vp": "mississippian",
+   "until": 1565
+  },
+  {
+   "regions": [
+    "florida"
+   ],
+   "vp": "iberia",
+   "from": 1565,
+   "until": 1821
+  },
+  {
+   "regions": [
+    "mascarenes"
+   ],
+   "vp": "france",
+   "from": 1665
+  },
+  {
+   "regions": [
+    "australia",
+    "australia-north",
+    "australia-west",
+    "australia-inland",
+    "australia-east",
+    "australia-south",
+    "australia-desert",
+    "tasmania"
+   ],
+   "tradition": "australia"
+  },
+  {
+   "regions": [
+    "siberia-west",
+    "ob-irtysh",
+    "yenisei",
+    "siberia-east",
+    "siberia-lena",
+    "siberia-baikal",
+    "chukotka",
+    "kamchatka",
+    "sakhalin",
+    "taymyr"
+   ],
+   "tradition": "siberia"
+  },
+  {
+   "regions": [
+    "sahara",
+    "sahara-west",
+    "sahara-central",
+    "sahara-east",
+    "atlantic-sahara"
+   ],
+   "tradition": "sahara"
+  },
+  {
+   "regions": [
+    "amazon-forest",
+    "amazon-river",
+    "rondonia",
+    "orinoco",
+    "brazil-interior"
+   ],
+   "tradition": "amazonia"
+  },
+  {
+   "regions": [
+    "brazil-coast"
+   ],
+   "tradition": "amazonia",
+   "until": 1600
+  },
+  {
+   "regions": [
+    "brazil-coast"
+   ],
+   "vp": "iberia",
+   "from": 1600
+  },
+  {
+   "regions": [
+    "caribbean"
+   ],
+   "tradition": "taino"
+  },
+  {
+   "regions": [
+    "spanish-main"
+   ],
+   "vp": "iberia",
+   "from": 1500
+  },
+  {
+   "regions": [
+    "rio-grande-pueblos",
+    "colorado-plateau"
+   ],
+   "tradition": "pueblo"
+  },
+  {
+   "regions": [
+    "mexico-north"
+   ],
+   "tradition": "pueblo",
+   "until": 1600
+  },
+  {
+   "regions": [
+    "mexico-north"
+   ],
+   "vp": "mexica",
+   "from": 1600
+  },
+  {
+   "regions": [
+    "pacific-northwest",
+    "columbia-plateau"
+   ],
+   "tradition": "northwest"
+  },
+  {
+   "regions": [
+    "california"
+   ],
+   "tradition": "northwest",
+   "until": 1769
+  },
+  {
+   "regions": [
+    "california"
+   ],
+   "vp": "iberia",
+   "from": 1769,
+   "until": 1848
+  },
+  {
+   "regions": [
+    "cape"
+   ],
+   "tradition": "khoikhoi"
+  },
+  {
+   "regions": [
+    "tarim"
+   ],
+   "vp": "persia",
+   "until": 840
+  },
+  {
+   "regions": [
+    "tarim"
+   ],
+   "vp": "turks",
+   "from": 840,
+   "until": 1500
+  },
+  {
+   "regions": [
+    "tarim"
+   ],
+   "vp": "islam",
+   "from": 1500
+  },
+  {
+   "regions": [
+    "caucasus"
+   ],
+   "vp": "persia"
+  },
+  {
+   "regions": [
+    "maldives"
+   ],
+   "vp": "india"
+  },
+  {
+   "regions": [
+    "vinland"
+   ],
+   "vp": "haudenosaunee",
+   "until": 1610
+  },
+  {
+   "regions": [
+    "vinland"
+   ],
+   "vp": "britain",
+   "from": 1610
+  },
+  {
+   "regions": [
+    "pampas"
+   ],
+   "vp": "iberia",
+   "from": 1580
   }
  ],
  "airs": [
@@ -12909,68 +16102,6 @@
    "confidence": "low",
    "beat": 0.85,
    "meter": 4
-  },
-  {
-   "id": "songline",
-   "name": "A Song of the Country",
-   "score": "songline",
-   "regions": [
-    "australia",
-    "australia-north",
-    "australia-west",
-    "australia-inland",
-    "australia-east",
-    "australia-south",
-    "australia-desert",
-    "tasmania"
-   ],
-   "about": "A song composed for this atlas in the manner of Central Australian songs, coming down by steps from high to the low tonic over clapsticks (after Ellis 1985), borrowing only the manner of public song. A traveller's own musicians play it, as they would have heard it.",
-   "source": "atlas-composed",
-   "after": "ellis-aboriginal-music",
-   "confidence": "low",
-   "beat": 0.42,
-   "meter": 4
-  },
-  {
-   "id": "long-song-north",
-   "name": "A Song of the Taiga",
-   "score": "long-song-north",
-   "regions": [
-    "siberia-west",
-    "ob-irtysh",
-    "yenisei",
-    "siberia-east",
-    "siberia-lena",
-    "siberia-baikal",
-    "chukotka",
-    "kamchatka",
-    "sakhalin",
-    "taymyr"
-   ],
-   "about": "A song composed for this atlas in the manner of the long-held songs of Siberia, such as the Sakha toyuk and the Tuvan uzun yryt (after Levin 2006): long notes broken by quick turns. A traveller's own musicians play it, as they would have heard it.",
-   "source": "atlas-composed",
-   "after": "levin-tuva",
-   "confidence": "low",
-   "beat": 0.6,
-   "meter": 4
-  },
-  {
-   "id": "tende",
-   "name": "A Tende Song",
-   "score": "tende",
-   "regions": [
-    "sahara",
-    "sahara-west",
-    "sahara-central",
-    "sahara-east",
-    "atlantic-sahara"
-   ],
-   "about": "A song composed for this atlas in the manner of the Tuareg women's tende songs, call and answer in a lilting six (after Wendt 1998). A traveller's own musicians play it, as they would have heard it.",
-   "source": "atlas-composed",
-   "after": "wendt-tuareg",
-   "confidence": "low",
-   "beat": 0.32,
-   "meter": 6
   }
  ]
 }

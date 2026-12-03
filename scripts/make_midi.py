@@ -482,7 +482,7 @@ def mama_hao_mingbai(score: dict) -> list[Track]:
 
 # Tunes too short to make a verse alone go round this many times in each verse (the same in every age, so
 # that a change of age still finds the matching phrase).
-PASSES = {"huayno": 3, "mbira-cycle": 3, "gallop": 3, "son": 2, "doos-ya-lellee": 2, "seikilos": 2, "call-response": 2, "dolanan": 2, "bilahari": 2, "calliope": 2, "lamban": 2, "riu-riu-chiu": 2, "claire-fontaine": 3, "stomp-dance": 2, "katajjaq": 2, "shuffle-dance": 2, "ahidus": 2, "canoe-song": 2, "tende": 2}
+PASSES = {"huayno": 3, "mbira-cycle": 3, "gallop": 3, "son": 2, "doos-ya-lellee": 2, "seikilos": 2, "call-response": 2, "dolanan": 2, "bilahari": 2, "calliope": 2, "lamban": 2, "riu-riu-chiu": 2, "claire-fontaine": 3, "stomp-dance": 2, "katajjaq": 2, "shuffle-dance": 2, "ahidus": 2, "canoe-song": 2, "tende": 2, "manikay": 2, "maraca-dance": 2, "batey-dance": 2, "paddle-song": 2}
 
 
 def theme(name: str, members: list[str], beat: float, levels: list[float], play, top: int = 66, taiko: bool = False, transpose: int = 2, bars: int = 0, bed=None):
@@ -1695,7 +1695,7 @@ POLYNESIA = {
         "classical": {"lead": [("voices", 0), ("voices", 0), ("voices", 0)], "join": [(1, "voices", -1, 48)], "drums": [PAHU, ("ipu", 60, [1, 3], 1, 44)]},
         "caravans": {"lead": [("voices", 0), ("voices", 0), ("voices", 0)], "join": [(0, "voices", -1, 50)], "drums": [PAHU, IPU, ("pahu", 45, [1.5], 2, 44)]},
         "crossings": {"lead": [("voices", 0), ("ihu", 0), ("voices", 0)], "join": [(0, "voices", -1, 50)], "drums": [PAHU, IPU]},
-        "steam": {"lead": [("voices", 0), ("himene", 0), ("himene", 0)], "join": [(1, "voices", -1, 48)], "hold": ("himene", -1, 1), "drums": [("pahu", 45, [0, 2], 0, 52)]},
+        "steam": {"lead": [("voices", 0), ("voices", 0), ("voices", 0)], "join": [(1, "himene", 0, 46), (1, "voices", -1, 48)], "hold": ("himene", -1, 1), "drums": [("pahu", 45, [0, 2], 0, 52)]},
         "shared": {"lead": [("voices", 0), ("strings", 0), ("horn", 0)], "join": [(0, "voices", -1, 48), (2, "voices", 0, 52)], "drums": [PAHU, ("ipu", 60, [1, 3], 1, 40)]},
     },
     "canoe": {
@@ -1703,8 +1703,98 @@ POLYNESIA = {
         "classical": {"lead": [("voices", 0), ("voices", 0), ("ihu", 0)], "respond": [("men", -1, 76)], "drums": [TOERE]},
         "caravans": {"lead": [("voices", 0), ("voices", 0), ("voices", 0)], "respond": [("men", -1, 78)], "join": [(2, "ihu", 1, 36)], "drums": [TOERE, ("pahu", 45, [0], 1, 52)]},
         "crossings": {"lead": [("ihu", 0), ("voices", 0), ("voices", 0)], "respond": [("men", -1, 78)], "drums": [TOERE, ("pahu", 45, [0], 1, 52)]},
-        "steam": {"lead": [("guitar", 0), ("voices", 0), ("guitar", 0)], "respond": [("himene", -1, 70)], "pulse": [("guitar", 1, 40, 0.5, [-12, -5])], "drums": [("ipu", 60, [0, 1.5, 2, 3], 0, 40)]},
+        "steam": {"lead": [("voices", 0), ("voices", 0), ("voices", 0)], "respond": [("men", -1, 74)], "join": [(0, "guitar", 0, 44), (1, "himene", -1, 40)], "pulse": [("guitar", 1, 40, 0.5, [-12, -5])], "drums": [("ipu", 60, [0, 1.5, 2, 3], 0, 40)]},
         "shared": {"lead": [("guitar", 0), ("strings", 0), ("voices", 0)], "respond": [("himene", -1, 70)], "pulse": [("guitar", 0, 38, 0.5, [-12, -5])], "drums": [("toere", 76, [0, 1, 2, 3], 0, 42)]},
+    },
+}
+
+# Four peoples who are not viewpoints here, each with two themes composed for the atlas in their manner.
+# Aboriginal Australia: a Central Australian song falling from high to low over clapsticks (the ceremonial
+# one), and an Arnhem Land clan song over the yidaki's drone (the folk one); from the 1870s the mission
+# choirs of Hermannsburg, and later the guitar.
+STICKS = ("clapsticks", 76, [0, 1, 2, 3], 0, 52)
+YIDAKI = ("yidaki", 38, 0, 70)
+AUSTRALIA = {
+    "songline": {
+        "early": {"lead": [("voices", 0), ("voices", 0), ("voices", 0)], "join": [(1, "voices", -1, 46)], "drums": [STICKS]},
+        "classical": {"lead": [("voices", 0), ("voices", 0), ("voices", 0)], "join": [(0, "voices", -1, 48)], "drums": [STICKS]},
+        "caravans": {"lead": [("voices", 0), ("voices", 0), ("voices", 0)], "join": [(0, "voices", -1, 48)], "drums": [STICKS]},
+        "crossings": {"lead": [("voices", 0), ("voices", 0), ("voices", 0)], "join": [(0, "voices", -1, 50)], "drums": [STICKS]},
+        "steam": {"lead": [("voices", 0), ("voices", 0), ("voices", 0)], "join": [(1, "choir", 0, 46), (1, "voices", -1, 46)], "hold": ("harmonium", -1, 1), "drums": [("clapsticks", 76, [0, 2], 0, 44)]},
+        "shared": {"lead": [("voices", 0), ("strings", 0), ("voices", 0)], "join": [(0, "voices", -1, 46), (2, "strings", -1, 44)], "drums": [STICKS]},
+    },
+    "manikay": {
+        "early": {"lead": [("voices", 0), ("voices", 0), ("voices", 0)], "drone": [YIDAKI], "drums": [STICKS]},
+        "classical": {"lead": [("voices", 0), ("voices", 0), ("voices", 0)], "drone": [YIDAKI], "drums": [STICKS]},
+        "caravans": {"lead": [("voices", 0), ("voices", 0), ("voices", 0)], "join": [(2, "voices", -1, 44)], "drone": [YIDAKI], "drums": [STICKS]},
+        "crossings": {"lead": [("voices", 0), ("voices", 0), ("voices", 0)], "join": [(1, "voices", -1, 44)], "drone": [YIDAKI], "drums": [STICKS]},
+        "steam": {"lead": [("voices", 0), ("voices", 0), ("voices", 0)], "join": [(1, "voices", -1, 46)], "drone": [YIDAKI], "drums": [STICKS]},
+        "shared": {"lead": [("voices", 0), ("guitar", 0), ("voices", 0)], "join": [(1, "guitar", -1, 40)], "drone": [YIDAKI], "drums": [STICKS]},
+    },
+}
+# Siberia's peoples: a shaman's song over the frame drum, quickening (the ceremonial one), and a long song with
+# the jaw harp's twang beneath (the folk one); the Russian accordion from the nineteenth century.
+SHAMAN = [("drum", 45, [0, 2], 0, 58), ("drum", 45, [1, 3], 2, 48)]
+KHOMUS = ("khomus", 0, 44, 0.5, [-12, -5, -12, 0])
+SIBERIA = {
+    "algys": {
+        "early": {"lead": [("voices", 0), ("voices", 0), ("voices", 0)], "drums": SHAMAN},
+        "classical": {"lead": [("voices", 0), ("voices", 0), ("voices", 0)], "join": [(2, "voices", -1, 44)], "drums": SHAMAN},
+        "caravans": {"lead": [("voices", 0), ("voices", 0), ("voices", 0)], "join": [(1, "voices", -1, 46)], "pulse": [("khomus", 2, 40, 0.5, [-12, -5])], "drums": SHAMAN},
+        "crossings": {"lead": [("voices", 0), ("voices", 0), ("voices", 0)], "join": [(1, "voices", -1, 46)], "drums": SHAMAN},
+        "steam": {"lead": [("voices", 0), ("voices", 0), ("voices", 0)], "join": [(1, "voices", -1, 46), (1, "accordion", 0, 40)], "drums": SHAMAN},
+        "shared": {"lead": [("voices", 0), ("strings", 0), ("horn", 0)], "join": [(0, "voices", -1, 46)], "drums": SHAMAN},
+    },
+    "long": {
+        "early": {"lead": [("voices", 0), ("voices", 0), ("voices", 0)], "pulse": [KHOMUS]},
+        "classical": {"lead": [("voices", 0), ("voices", 0), ("voices", 0)], "pulse": [KHOMUS]},
+        "caravans": {"lead": [("voices", 0), ("voices", 0), ("voices", 0)], "join": [(2, "voices", -1, 42)], "pulse": [KHOMUS]},
+        "crossings": {"lead": [("voices", 0), ("voices", 0), ("voices", 0)], "pulse": [KHOMUS], "drums": [("drum", 45, [0], 1, 44)]},
+        "steam": {"lead": [("voices", 0), ("voices", 0), ("voices", 0)], "join": [(0, "accordion", 0, 42)], "bass": ("accordion", -1, 0), "pulse": [("khomus", 1, 40, 0.5, [-12, -5])]},
+        "shared": {"lead": [("voices", 0), ("strings", 0), ("accordion", 0)], "join": [(1, "voices", -1, 44)], "pulse": [KHOMUS]},
+    },
+}
+# The Tuareg of the Sahara: an imzad song, the one-string fiddle beneath a sung poem (the ceremonial one), and
+# a women's tende song, call and answer over the mortar drum (the folk one); the desert guitar of the late
+# twentieth century.
+TENDE = [("tende", 45, [0, 3, 4], 0, 58), ("clap", 76, [1.5, 4.5], 1, 40)]
+SAHARA = {
+    "imzad": {
+        "early": {"lead": [("voices", 0), ("voices", 0), ("voices", 0)], "join": [(0, "imzad", 0, 46)]},
+        "classical": {"lead": [("voices", 0), ("imzad", 0), ("voices", 0)], "join": [(0, "imzad", 0, 44)]},
+        "caravans": {"lead": [("voices", 0), ("imzad", 0), ("voices", 0)], "join": [(0, "imzad", 0, 46)]},
+        "crossings": {"lead": [("voices", 0), ("imzad", 0), ("voices", 0)], "join": [(0, "imzad", 0, 46), (2, "tehardent", -1, 40)]},
+        "steam": {"lead": [("voices", 0), ("imzad", 0), ("voices", 0)], "join": [(0, "imzad", 0, 46), (1, "tehardent", -1, 40)]},
+        "shared": {"lead": [("voices", 0), ("imzad", 0), ("strings", 0)], "join": [(0, "imzad", 0, 44), (2, "voices", -1, 44)]},
+    },
+    "tende": {
+        "early": {"lead": [("voices", 0), ("voices", 0), ("voices", 0)], "respond": [("women", 0, 74)], "drums": TENDE},
+        "classical": {"lead": [("voices", 0), ("voices", 0), ("voices", 0)], "respond": [("women", 0, 74)], "drums": TENDE},
+        "caravans": {"lead": [("voices", 0), ("voices", 0), ("voices", 0)], "respond": [("women", 0, 76)], "drums": TENDE},
+        "crossings": {"lead": [("voices", 0), ("tehardent", 0), ("voices", 0)], "respond": [("women", 0, 76)], "drums": TENDE},
+        "steam": {"lead": [("voices", 0), ("tehardent", 0), ("voices", 0)], "respond": [("women", 0, 76)], "drums": TENDE},
+        "shared": {"lead": [("voices", 0), ("voices", 0), ("voices", 0)], "respond": [("women", 0, 74)], "join": [(0, "guitar", 0, 44)], "pulse": [("guitar", 0, 38, 0.5, [-12, -5])], "drums": TENDE},
+    },
+}
+# Amazonia and the Tupi coast: a Tupinambá song in chorus with maracas, as Léry heard them in 1557–58 (the
+# ceremonial one), and a panpipe dance (the folk one); the Jesuit mission choirs, then fiddle and guitar.
+MARACA = [("maraca", 76, [0, 1, 2, 3], 0, 50), ("maraca", 76, [0.5, 1.5, 2.5, 3.5], 1, 34)]
+AMAZONIA = {
+    "tupi": {
+        "early": {"lead": [("voices", 0), ("voices", 0), ("voices", 0)], "respond": [("men", -1, 76)], "drums": MARACA},
+        "classical": {"lead": [("voices", 0), ("voices", 0), ("voices", 0)], "respond": [("men", -1, 76)], "drums": MARACA},
+        "caravans": {"lead": [("voices", 0), ("voices", 0), ("voices", 0)], "respond": [("men", -1, 78)], "drums": MARACA},
+        "crossings": {"lead": [("voices", 0), ("voices", 0), ("voices", 0)], "respond": [("men", -1, 76)], "join": [(1, "choir", 0, 44)], "drums": MARACA},
+        "steam": {"lead": [("voices", 0), ("fiddle", 0), ("voices", 0)], "respond": [("men", -1, 76)], "drums": MARACA},
+        "shared": {"lead": [("voices", 0), ("strings", 0), ("horn", 0)], "respond": [("men", -1, 74)], "drums": MARACA},
+    },
+    "maraca": {
+        "early": {"lead": [("panpipes", 0), ("voices", 0), ("panpipes", 0)], "drums": MARACA},
+        "classical": {"lead": [("panpipes", 0), ("panpipes", 0), ("voices", 0)], "join": [(2, "panpipes", -1, 40)], "drums": MARACA},
+        "caravans": {"lead": [("panpipes", 0), ("voices", 0), ("panpipes", 0)], "join": [(1, "panpipes", -1, 40)], "drums": MARACA},
+        "crossings": {"lead": [("panpipes", 0), ("voices", 0), ("panpipes", 0)], "join": [(1, "panpipes", -1, 40)], "drums": MARACA},
+        "steam": {"lead": [("fiddle", 0), ("panpipes", 0), ("guitar", 0)], "join": [(0, "guitar", -1, 38)], "drums": MARACA},
+        "shared": {"lead": [("panpipes", 0), ("strings", 0), ("guitar", 0)], "join": [(1, "guitar", -1, 38)], "drums": MARACA},
     },
 }
 
@@ -1787,6 +1877,97 @@ MAGHREB = {
     },
 }
 EGYPT_BEAT = {"hymn": [0.8, 0.76, 0.75, 0.72, 0.7, 0.68], "nile": [0.46, 0.45, 0.44, 0.43, 0.42, 0.42]}
+# Four more: the Taíno of the Caribbean, an areíto, the guide's line sung back by the dancers over the hollow
+# log drum (the ceremonial one), and a batey dance on the cane flute with maracas and güiro (the folk one); the
+# Spanish guitar and Africa's drums join from the sixteenth century, as the islands' music became creole.
+MAYO = [("mayohuacan", 45, [0, 1.5, 2], 0, 56), ("maracas", 76, [0, 1, 2, 3], 0, 40)]
+GUIRO = ("guiro", 76, [0.5, 1.5, 2.5, 3.5], 1, 34)
+TAINO = {
+    "areito": {
+        "early": {"lead": [("voices", 0), ("voices", 0), ("voices", 0)], "respond": [("men", -1, 76)], "drums": MAYO},
+        "classical": {"lead": [("voices", 0), ("voices", 0), ("voices", 0)], "respond": [("men", -1, 76)], "drums": MAYO},
+        "caravans": {"lead": [("voices", 0), ("voices", 0), ("voices", 0)], "respond": [("men", -1, 78)], "join": [(2, "flute", 1, 34)], "drums": MAYO},
+        "crossings": {"lead": [("voices", 0), ("voices", 0), ("voices", 0)], "respond": [("men", -1, 78)], "join": [(1, "guitar", -1, 36)], "drums": MAYO + [("drum", 45, [0, 1.5, 3], 2, 46)]},
+        "steam": {"lead": [("voices", 0), ("guitar", 0), ("voices", 0)], "respond": [("men", -1, 76)], "pulse": [("guitar", 1, 38, 0.5, [-12, -5])], "drums": [("drum", 45, [0, 1.5, 3], 0, 52), ("maracas", 76, [0, 1, 2, 3], 0, 38)]},
+        "shared": {"lead": [("voices", 0), ("strings", 0), ("horn", 0)], "respond": [("men", -1, 74)], "drums": MAYO},
+    },
+    "batey": {
+        "early": {"lead": [("flute", 0), ("voices", 0), ("flute", 0)], "drums": MAYO + [GUIRO]},
+        "classical": {"lead": [("flute", 0), ("voices", 0), ("flute", 0)], "join": [(2, "voices", -1, 40)], "drums": MAYO + [GUIRO]},
+        "caravans": {"lead": [("flute", 0), ("voices", 0), ("flute", 0)], "join": [(1, "voices", -1, 40)], "drums": MAYO + [GUIRO]},
+        "crossings": {"lead": [("flute", 0), ("voices", 0), ("flute", 0)], "join": [(2, "guitar", -1, 36)], "drums": MAYO + [GUIRO]},
+        "steam": {"lead": [("guitar", 0), ("flute", 0), ("guitar", 0)], "pulse": [("guitar", 1, 38, 0.5, [-12, -5])], "drums": [("drum", 45, [0, 1.5, 3], 0, 50), GUIRO]},
+        "shared": {"lead": [("guitar", 0), ("strings", 0), ("flute", 0)], "join": [(1, "guitar", -1, 36)], "drums": [("maracas", 76, [0, 1, 2, 3], 0, 38), GUIRO]},
+    },
+}
+# The Pueblos of the Rio Grande and the Colorado Plateau: a corn dance song, the men in one deep unison over the
+# drum and gourd rattles (the ceremonial one), and a corn-grinding song, the women singing while a man plays
+# the flute, as Castañeda saw in 1540 (the folk one); the fiddle and guitar of the Spanish missions after 1600.
+PDRUM = [("drum", 45, [0, 1, 2, 3], 0, 56), ("rattles", 76, [0, 1, 2, 3], 1, 38)]
+PUEBLO = {
+    "corn": {
+        "early": {"lead": [("men", 0), ("men", 0), ("men", 0)], "drums": PDRUM},
+        "classical": {"lead": [("men", 0), ("men", 0), ("men", 0)], "join": [(2, "men", -1, 46)], "drums": PDRUM},
+        "caravans": {"lead": [("men", 0), ("men", 0), ("men", 0)], "join": [(1, "men", -1, 46)], "drums": PDRUM},
+        "crossings": {"lead": [("men", 0), ("men", 0), ("men", 0)], "join": [(1, "men", -1, 46), (2, "fiddle", 0, 36)], "drums": PDRUM},
+        "steam": {"lead": [("men", 0), ("fiddle", 0), ("men", 0)], "join": [(0, "men", -1, 46)], "drums": PDRUM},
+        "shared": {"lead": [("men", 0), ("strings", 0), ("horn", 0)], "join": [(0, "men", -1, 46)], "drums": PDRUM},
+    },
+    "grinding": {
+        "early": {"lead": [("flute", 0), ("women", 0), ("women", 0)], "join": [(2, "flute", 0, 38)], "drums": [("drum", 45, [0, 2], 1, 40)]},
+        "classical": {"lead": [("flute", 0), ("women", 0), ("women", 0)], "join": [(2, "flute", 0, 38)], "drums": [("drum", 45, [0, 2], 1, 40)]},
+        "caravans": {"lead": [("flute", 0), ("women", 0), ("flute", 0)], "join": [(1, "flute", 0, 38)], "drums": [("drum", 45, [0, 2], 1, 40)]},
+        "crossings": {"lead": [("flute", 0), ("women", 0), ("flute", 0)], "join": [(1, "flute", 0, 38), (2, "guitar", -1, 34)], "drums": [("drum", 45, [0, 2], 1, 40)]},
+        "steam": {"lead": [("fiddle", 0), ("women", 0), ("flute", 0)], "pulse": [("guitar", 0, 36, 1, [-12, -5])]},
+        "shared": {"lead": [("flute", 0), ("strings", 0), ("women", 0)], "join": [(1, "flute", 0, 36)]},
+    },
+}
+# The Northwest Coast and the Columbia: a welcome song, the men singing together in their canoes with carved
+# rattles and the box drum, as Cook's crews heard at Nootka Sound in 1778 (the ceremonial one), and a steersman's
+# song, the paddles striking the gunwales (the folk one); the traders' fiddles, and the brass bands of the
+# coast's villages from the 1870s.
+BOX = [("boxdrum", 45, [0, 1, 2, 3], 0, 54), ("rattle", 76, [0, 1, 2, 3], 1, 38)]
+PADDLES = ("paddles", 76, [0, 2], 0, 50)
+NORTHWEST = {
+    "welcome": {
+        "early": {"lead": [("voices", 0), ("voices", 0), ("voices", 0)], "join": [(0, "men", -1, 48)], "drums": BOX},
+        "classical": {"lead": [("voices", 0), ("voices", 0), ("voices", 0)], "join": [(0, "men", -1, 48)], "drums": BOX},
+        "caravans": {"lead": [("voices", 0), ("voices", 0), ("voices", 0)], "join": [(0, "men", -1, 50), (2, "whistle", 1, 30)], "drums": BOX},
+        "crossings": {"lead": [("voices", 0), ("voices", 0), ("voices", 0)], "join": [(0, "men", -1, 50), (2, "whistle", 1, 30)], "drums": BOX},
+        "steam": {"lead": [("voices", 0), ("voices", 0), ("voices", 0)], "join": [(0, "men", -1, 48), (1, "brass", -1, 40)], "drums": BOX},
+        "shared": {"lead": [("voices", 0), ("strings", 0), ("horn", 0)], "join": [(0, "men", -1, 46)], "drums": BOX},
+    },
+    "paddle": {
+        "early": {"lead": [("voices", 0), ("voices", 0), ("voices", 0)], "respond": [("men", -1, 76)], "drums": [PADDLES]},
+        "classical": {"lead": [("voices", 0), ("voices", 0), ("voices", 0)], "respond": [("men", -1, 76)], "drums": [PADDLES]},
+        "caravans": {"lead": [("voices", 0), ("whistle", 0), ("voices", 0)], "respond": [("men", -1, 78)], "drums": [PADDLES, ("boxdrum", 45, [0], 1, 44)]},
+        "crossings": {"lead": [("voices", 0), ("whistle", 0), ("voices", 0)], "respond": [("men", -1, 78)], "drums": [PADDLES, ("boxdrum", 45, [0], 1, 44)]},
+        "steam": {"lead": [("voices", 0), ("fiddle", 0), ("voices", 0)], "respond": [("men", -1, 76)], "join": [(2, "brass", -1, 38)], "drums": [PADDLES]},
+        "shared": {"lead": [("voices", 0), ("strings", 0), ("fiddle", 0)], "respond": [("men", -1, 74)], "drums": [PADDLES]},
+    },
+}
+# The Khoikhoi of the Cape: a reed-pipe dance, each pipe giving its one note in turn, high and low, as da Gama's
+# men heard at Mossel Bay in 1497 (the ceremonial one), and a herding song in a lilting three, the women
+# answering (the folk one); from the eighteenth century the ramkie and the fiddle, then the ghoema drum.
+KHOIKHOI = {
+    "reed": {
+        "early": {"lead": [("pipes", 0), ("pipes", 0), ("pipes", 0)], "join": [(0, "lowpipes", -1, 50)], "drums": [("clap", 76, [0, 2], 1, 36)]},
+        "classical": {"lead": [("pipes", 0), ("pipes", 0), ("pipes", 0)], "join": [(0, "lowpipes", -1, 50)], "thirds": ("lowpipes", 1, 42), "drums": [("clap", 76, [0, 2], 1, 36)]},
+        "caravans": {"lead": [("pipes", 0), ("pipes", 0), ("pipes", 0)], "join": [(0, "lowpipes", -1, 50)], "thirds": ("lowpipes", 1, 42), "drums": [("clap", 76, [0, 1, 2, 3], 1, 34)]},
+        "crossings": {"lead": [("pipes", 0), ("pipes", 0), ("pipes", 0)], "join": [(0, "lowpipes", -1, 50), (2, "fiddle", 0, 34)], "thirds": ("lowpipes", 1, 42), "drums": [("clap", 76, [0, 1, 2, 3], 1, 34)]},
+        "steam": {"lead": [("pipes", 0), ("fiddle", 0), ("pipes", 0)], "join": [(0, "lowpipes", -1, 48)], "drums": [("ghoema", 45, [0, 1.5, 2, 3], 0, 50)]},
+        "shared": {"lead": [("pipes", 0), ("strings", 0), ("horn", 0)], "join": [(0, "lowpipes", -1, 46)], "drums": [("clap", 76, [0, 2], 0, 34)]},
+    },
+    "herding": {
+        "early": {"lead": [("voices", 0), ("voices", 0), ("voices", 0)], "respond": [("women", 0, 74)], "drums": [("clap", 76, [0], 1, 38)]},
+        "classical": {"lead": [("voices", 0), ("voices", 0), ("voices", 0)], "respond": [("women", 0, 74)], "drums": [("clap", 76, [0], 1, 38)]},
+        "caravans": {"lead": [("voices", 0), ("voices", 0), ("voices", 0)], "respond": [("women", 0, 76)], "join": [(2, "pipes", 0, 34)], "drums": [("clap", 76, [0, 2], 1, 38)]},
+        "crossings": {"lead": [("voices", 0), ("voices", 0), ("voices", 0)], "respond": [("women", 0, 76)], "join": [(1, "ramkie", -1, 38)], "drums": [("clap", 76, [0, 2], 1, 38)]},
+        "steam": {"lead": [("ramkie", 0), ("voices", 0), ("fiddle", 0)], "respond": [("women", 0, 74)], "pulse": [("ramkie", 1, 38, 1, [-12, -5, 0])], "drums": [("ghoema", 45, [0, 1.5], 0, 48)]},
+        "shared": {"lead": [("voices", 0), ("strings", 0), ("ramkie", 0)], "respond": [("women", 0, 74)], "drums": [("clap", 76, [0], 0, 34)]},
+    },
+}
+
 PERSIA_BEAT = {"royal": [0.8, 0.76, 0.74, 0.72, 0.7, 0.68], "shesh": [0.34, 0.32, 0.31, 0.3, 0.29, 0.28]}
 TURKS_BEAT = {"mehter": [0.6, 0.58, 0.56, 0.55, 0.54, 0.54], "turku": [0.22, 0.21, 0.21, 0.2, 0.2, 0.2]}
 IBERIA_BEAT = {"cantiga": [0.55, 0.52, 0.5, 0.48, 0.46, 0.45], "riu": [0.5, 0.48, 0.46, 0.45, 0.44, 0.42]}
@@ -1797,6 +1978,14 @@ INUIT_BEAT = {"qilaut": [0.46, 0.44, 0.42, 0.42, 0.4, 0.4], "katajjaq": [0.3, 0.
 MISSISSIPPIAN_BEAT = {"stomp": [0.5, 0.48, 0.47, 0.46, 0.45, 0.45], "cane": [0.6, 0.58, 0.56, 0.55, 0.54, 0.52]}
 HAUDENOSAUNEE_BEAT = {"feather": [0.34, 0.33, 0.32, 0.31, 0.3, 0.3], "shuffle": [0.38, 0.37, 0.36, 0.35, 0.34, 0.34]}
 MAGHREB_BEAT = {"nuba": [0.46, 0.44, 0.42, 0.42, 0.4, 0.4], "ahidus": [0.28, 0.27, 0.26, 0.26, 0.25, 0.25]}
+AUSTRALIA_BEAT = {"songline": [0.5, 0.48, 0.47, 0.46, 0.45, 0.44], "manikay": [0.36, 0.35, 0.34, 0.34, 0.33, 0.32]}
+SIBERIA_BEAT = {"algys": [0.42, 0.41, 0.4, 0.39, 0.38, 0.38], "long": [0.62, 0.6, 0.58, 0.56, 0.55, 0.54]}
+SAHARA_BEAT = {"imzad": [0.62, 0.6, 0.58, 0.56, 0.55, 0.54], "tende": [0.32, 0.31, 0.3, 0.3, 0.29, 0.29]}
+AMAZONIA_BEAT = {"tupi": [0.42, 0.41, 0.4, 0.39, 0.38, 0.38], "maraca": [0.3, 0.29, 0.29, 0.28, 0.28, 0.27]}
+TAINO_BEAT = {"areito": [0.48, 0.47, 0.46, 0.45, 0.44, 0.43], "batey": [0.3, 0.29, 0.29, 0.28, 0.28, 0.27]}
+PUEBLO_BEAT = {"corn": [0.46, 0.45, 0.44, 0.44, 0.43, 0.42], "grinding": [0.56, 0.55, 0.54, 0.53, 0.52, 0.5]}
+NORTHWEST_BEAT = {"welcome": [0.6, 0.58, 0.57, 0.56, 0.55, 0.54], "paddle": [0.4, 0.39, 0.38, 0.38, 0.37, 0.36]}
+KHOIKHOI_BEAT = {"reed": [0.36, 0.35, 0.35, 0.34, 0.34, 0.33], "herding": [0.34, 0.33, 0.33, 0.32, 0.32, 0.31]}
 POLYNESIA_BEAT = {"mele": [0.5, 0.48, 0.46, 0.46, 0.45, 0.44], "canoe": [0.36, 0.35, 0.34, 0.34, 0.33, 0.32]}
 RUSSIA_BEAT = {"tsar": [0.8, 0.76, 0.75, 0.72, 0.7, 0.7], "uchnem": [0.75, 0.72, 0.7, 0.68, 0.66, 0.65]}
 
@@ -1818,7 +2007,11 @@ for table, beats, scores in ((EUROPE, EUROPE_BEAT, {"emmanuel": "veni-emmanuel",
                               (TURKS, TURKS_BEAT, {"mehter": "mehter-march", "turku": "turku"}),
                               (INUIT, INUIT_BEAT, {"qilaut": "qilaut-song", "katajjaq": "katajjaq"}), (MISSISSIPPIAN, MISSISSIPPIAN_BEAT, {"stomp": "stomp-dance", "cane": "cane-flute"}),
                               (HAUDENOSAUNEE, HAUDENOSAUNEE_BEAT, {"feather": "feather-dance", "shuffle": "shuffle-dance"}), (MAGHREB, MAGHREB_BEAT, {"nuba": "nuba", "ahidus": "ahidus"}),
-                              (POLYNESIA, POLYNESIA_BEAT, {"mele": "mele-pahu", "canoe": "canoe-song"})):
+                              (POLYNESIA, POLYNESIA_BEAT, {"mele": "mele-pahu", "canoe": "canoe-song"}),
+                              (AUSTRALIA, AUSTRALIA_BEAT, {"songline": "songline", "manikay": "manikay"}), (SIBERIA, SIBERIA_BEAT, {"algys": "algys", "long": "long-song-north"}),
+                              (SAHARA, SAHARA_BEAT, {"imzad": "imzad", "tende": "tende"}), (AMAZONIA, AMAZONIA_BEAT, {"tupi": "tupi-song", "maraca": "maraca-dance"}),
+                              (TAINO, TAINO_BEAT, {"areito": "areito", "batey": "batey-dance"}), (PUEBLO, PUEBLO_BEAT, {"corn": "corn-dance", "grinding": "grinding-song"}),
+                              (NORTHWEST, NORTHWEST_BEAT, {"welcome": "welcome-song", "paddle": "paddle-song"}), (KHOIKHOI, KHOIKHOI_BEAT, {"reed": "reed-dance", "herding": "herding-song"})):
     # A key is the theme's tune prefix; the Maya's son is "mayason" so its files don't meet the Mexica's.
     for th, eras in table.items():
         sc = json.loads((SCORES / f"{scores[th]}.json").read_text())
@@ -1826,6 +2019,7 @@ for table, beats, scores in ((EUROPE, EUROPE_BEAT, {"emmanuel": "veni-emmanuel",
         scale = {p % 12 for p, _, _ in parse_notes(sc["notes"], sc["transpose"]) if p is not None}
         for i, era in enumerate(ERA_KEYS):
             spec = eras[era]
+            assert f"{key}-{era}" not in LATER_THEME, f"two arrangements would both be {key}-{era}.mid"
             LATER_THEME[f"{key}-{era}"] = (scores[th], theme(f"{key}_{era}", members_of(spec), beats[th][i], LEVELS[era], arranged(spec, sc.get("meter", 4), scale), top=62, transpose=sc["transpose"], bars=1, taiko=era == "shared" and table is not PERSIA))
 # Gamelan and mbira: the orchestra stays light (a gamelan carries its own harmony), and their own arrangers.
 for th, score, cycle in (("gending", "gending-pelog", 32), ("dolanan", "dolanan", 16)):
@@ -1834,6 +2028,7 @@ for th, score, cycle in (("gending", "gending-pelog", 32), ("dolanan", "dolanan"
 for th, score in (("mbira", "mbira-cycle"), ("song", "call-response")):
     for i, era in enumerate(ERA_KEYS):
         key = "cycle" if th == "mbira" else "song"
+        assert f"{th}-{era}" not in LATER_THEME, f"two arrangements would both be {th}-{era}.mid"
         LATER_THEME[f"{th}-{era}"] = (score, theme(f"{th}_{era}", MBIRA_MEMBERS, MBIRA_BEAT[key][i], [min(x, 2.5) for x in LEVELS[era]], mbira(MBIRA[key][era]), top=60, transpose=0, bars=1))
 
 
@@ -1923,15 +2118,33 @@ def roman(levels: list[float]):
     return arrange
 
 
-# Airs: the music of a region with no tradition of its own in the atlas (Aboriginal Australia, Siberia, the
-# Sahara), and of the empty places (the open sea, the ice). The region gives the tune; whoever travels there
-# plays it, each tradition with its own players of the age and its own manner, the arrangement of its folk
-# theme. Over the sea and the ice there are no drums. Files: air-<air>-<tradition>-<era>.mid.
-AIRS = {"open-sea": (0.55, True), "the-ice": (0.85, True), "songline": (0.42, False), "long-song-north": (0.6, False), "tende": (0.32, False)}
+# Airs: the music of the empty places (the open sea, the ice), where no one lived to have music of their own.
+# Whoever travels there plays the air, each tradition with its own players of the age and its own manner, the
+# arrangement of its folk theme, and no drums. Files: air-<air>-<tradition>-<era>.mid.
+AIRS = {"open-sea": (0.55, True), "the-ice": (0.85, True)}
 TABLES = {"chant": EUROPE, "maqam": MAQAM, "greek": GREEK, "andes": ANDES, "steppe": STEPPE, "mexica": MEXICA, "maya": MAYA, "ethiopia": ETHIOPIA, "griot": GRIOT, "swahili": SWAHILI,
           "iberia": IBERIA, "france": FRANCE, "germany": GERMANY, "norse": NORSE, "russia": RUSSIA, "egypt": EGYPT, "persia": PERSIA, "turks": TURKS, "inuit": INUIT,
-          "mississippian": MISSISSIPPIAN, "haudenosaunee": HAUDENOSAUNEE, "maghreb": MAGHREB, "polynesia": POLYNESIA}
+          "mississippian": MISSISSIPPIAN, "haudenosaunee": HAUDENOSAUNEE, "maghreb": MAGHREB, "polynesia": POLYNESIA,
+          "australia": AUSTRALIA, "siberia": SIBERIA, "sahara": SAHARA, "amazonia": AMAZONIA,
+          "taino": TAINO, "pueblo": PUEBLO, "northwest": NORTHWEST, "khoikhoi": KHOIKHOI}
 
+
+# A verse led or answered by a player who has not yet arrived in some year of its era would be silence there: the
+# player's track is dropped. Leads and answers must come from players there from the era's first year.
+ERA_START = {"early": -10_000, "classical": -500, "caravans": 500, "crossings": 1400, "steam": 1800, "shared": 1900}
+_arrivals = {t["id"]: {m["id"]: m.get("from", -10_000) for m in t.get("ensemble", {}).get("members", [])}
+             for t in json.loads((ROOT / "data" / "soundscapes.json").read_text(encoding="utf-8"))["traditions"]}
+_late = []
+for _trad, _table in TABLES.items():
+    for _th, _eras in _table.items():
+        for _era, _spec in _eras.items():
+            for _who in dict.fromkeys([m for m, _ in _spec["lead"]] + [r[0] for r in _spec.get("respond", [])]):
+                _from = _arrivals.get(_trad, {}).get(_who)
+                if _from is None:
+                    _late.append(f"{_trad} {_th}-{_era}: {_who!r} is not in the ensemble")
+                elif _from > ERA_START[_era]:
+                    _late.append(f"{_trad} {_th}-{_era}: {_who!r} leads or answers a verse but only arrives in {_from}; let it join instead")
+assert not _late, "\n".join(_late)
 
 def air_players(trad: str, era: str, meter: int, scale: set[int], empty: bool):
     """Who plays an air for `trad` in `era`, and how: (members, play, keyword arguments for theme())."""

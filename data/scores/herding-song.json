@@ -1,0 +1,10 @@
+{
+ "id": "herding-song",
+ "name": "A herding song",
+ "source": "atlas-composed",
+ "meter": 3,
+ "pickup": 0,
+ "transpose": 0,
+ "about": "A song composed for this atlas in the manner of the Khoikhoi cattle herders' songs of the Cape: a lilting three, the women answering, later sung to the ramkie, the herders' own guitar.",
+ "notes": "A4:1 G4:1 E4:1 | D4:2 E4:1 | G4:2 A4:1 | G4:3 / A4:1 C5:1 A4:1 | G4:2 E4:1 | D4:2 E4:1 | D4:3 / E4:1 G4:1 A4:1 | C5:2 A4:1 | G4:1 A4:1 G4:1 | E4:3 / D4:1 E4:1 G4:1 | E4:2 C4:1 | D4:2 C4:1 | D4:3 /"
+}

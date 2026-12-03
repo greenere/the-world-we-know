@@ -1,0 +1,10 @@
+{
+ "id": "reed-dance",
+ "name": "A reed-pipe dance",
+ "source": "atlas-composed",
+ "meter": 4,
+ "pickup": 0,
+ "transpose": 0,
+ "about": "A dance composed for this atlas after the music da Gama's men heard at Mossel Bay in 1497, when the Khoikhoi played four or five flutes together, some high and some low, \"making a pretty harmony\", and danced: each pipe gives its one note in turn.",
+ "notes": "D4:0.5 F4:0.5 A4:0.5 F4:0.5 D4:0.5 F4:0.5 A4:1 | G4:0.5 E4:0.5 C4:0.5 E4:0.5 G4:2 / D4:0.5 F4:0.5 A4:0.5 F4:0.5 D4:0.5 F4:0.5 A4:1 | C5:0.5 A4:0.5 F4:0.5 A4:0.5 G4:2 / A4:0.5 C5:0.5 A4:0.5 G4:0.5 F4:0.5 G4:0.5 A4:1 | G4:0.5 F4:0.5 E4:0.5 C4:0.5 E4:2 / F4:0.5 A4:0.5 G4:0.5 E4:0.5 D4:0.5 E4:0.5 F4:1 | E4:0.5 C4:0.5 E4:0.5 C4:0.5 D4:2 /"
+}

@@ -1,0 +1,10 @@
+{
+ "id": "batey-dance",
+ "name": "A batey dance",
+ "source": "atlas-composed",
+ "meter": 4,
+ "pickup": 0,
+ "transpose": 0,
+ "about": "A dance composed for this atlas for the Taíno plaza, the batey, where the areítos were danced and the ball game played: a cane flute's tune over maracas and the scraped güiro.",
+ "notes": "A4:0.5 A4:0.5 G4:1 A4:1 C5:1 | A4:1 G4:1 E4:2 / G4:0.5 G4:0.5 E4:1 G4:1 A4:1 | G4:1 E4:1 D4:2 / A4:0.5 C5:0.5 D5:1 C5:1 A4:1 | G4:1 A4:1 G4:2 / E4:0.5 G4:0.5 E4:1 D4:1 C4:1 | D4:4 /"
+}

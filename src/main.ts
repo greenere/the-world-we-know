@@ -15,7 +15,7 @@ import {type IControl, type Map as MlMap, type MapLayerMouseEvent, Marker} from 
 import type {AppData} from './data';
 import {bookShelf, homeAt, loadBooks, loadData, loadZh} from './data';
 import {getLang, initialLang, isZh, type Lang, rememberLang, setLang, t, tx} from './i18n';
-import {type Air, airOf, airTune, ensembleFor, fallbackOf, homeOf, landAt, styleFor, traditionFor, type Tradition} from './audio/choose';
+import {type Air, airOf, airTune, ensembleFor, fallbackOf, homeOf, type Land, landAt, landTradition, styleFor, traditionFor, type Tradition} from './audio/choose';
 import {type Hearing, Music} from './audio/music';
 import {FogField, fogAmount} from './fog/field';
 import {buildGrid, cellAt, type Grid} from './fog/grid';
@@ -85,6 +85,24 @@ function placeAt(g: JourneyGeo, progress: number): string {
   const next = g.stops[k + 1]?.stop.place;
   return progress - k > 0.15 && next ? t('bound for {place}', {place: tx.stop(id, k + 1, 'place', next)}) : t('at {place}', {place: at});
 }
+
+/** How a journey's music follows the traveller: the source that has prevailed over the last MUSIC_WINDOW
+ * seconds (with at least MUSIC_SHARE of them) takes over once the playing one has had MUSIC_STAY seconds. */
+const MUSIC_WINDOW = 12;
+const MUSIC_SHARE = 0.6;
+const MUSIC_STAY = 20;
+
+/** Where a journey's music comes from, as `hearing` decides it. */
+interface MusicPick {
+  tradition: Tradition;
+  vp: VpId | null;
+  air: Air | null;
+  hush: boolean;
+  why: string;
+}
+
+/** How much faster a tense stop's music goes: slightly. */
+const TENSE_TEMPO = 1.05;
 
 class App {
   store: Store;
@@ -191,6 +209,8 @@ class App {
         land = near?.land ?? null;
         air = near?.air ?? null;
         if (near?.region) at = near.region;
+        // Still at sea with no one's music in reach: the sea's air, at its full voice.
+        if (!land && !air && this.regionAt(pos[0], pos[1])?.surface === 'sea') air = sc.airs?.find(a => a.empty === 'sea') ?? null;
       }
       if (air && !own.tunes?.length) air = null;
       if (air) {
@@ -199,20 +219,25 @@ class App {
         hush = !!empty;
         why = empty
           ? t('With {who}, far from any people', {who})
-          : t('With {who}, in {place}: its song, as their own musicians would play it', {who, place: tx.region(at!.id, at!.name)});
+          : air.empty
+            ? t('With {who}, at sea', {who})
+            : t('With {who}, in {place}: its song, as their own musicians would play it', {who, place: tx.region(at!.id, at!.name)});
       } else {
-        vp = land?.vp ?? ownVp;
-        tradition = land ? traditionFor(sc, land.vp, s.year) : own;
+        vp = land ? land.vp : ownVp;
+        tradition = land ? landTradition(sc, land, s.year) : own;
         const region = land ? this.data.regionById.get(land.region) : undefined;
         why = region ? t('With {who}, in {place}', {who, place: tx.region(region.id, region.name)}) : t('With {who}', {who});
       }
+      // The music follows the traveller slowly: a new source has to hold for a while before it is heard, and
+      // once heard it stays for about a verse, so a coast or an island passed in a moment does not interrupt.
+      ({tradition, vp, air, hush, why} = this.settle(j.id, {tradition, vp, air, hush, why}));
     } else if (s.vps[0] === 'humanity') {
       // Humanity has no music of its own: it hears the land at the centre of the map, or the nearest one.
       const land = this.landNearCentre(s.year);
       if (land) this.humanityLand = land;
       const heard = land ?? this.humanityLand;
-      vp = heard?.vp ?? 'greece';
-      tradition = traditionFor(sc, vp, s.year);
+      vp = heard ? heard.vp : 'greece';
+      tradition = heard ? landTradition(sc, heard, s.year) : traditionFor(sc, 'greece', s.year);
       const region = heard ? this.data.regionById.get(heard.region) : undefined;
       why = region ? t('Humanity, in {place}', {place: tx.region(region.id, region.name)}) : t('{vp} in {year}', {vp: tx.viewpoint(s.vps[0], 'name', this.data.vp[s.vps[0]].name), year: formatYear(yearOf(s.year))});
     } else {
@@ -222,11 +247,61 @@ class App {
     const {style, voices} = styleFor(tradition, this.data, vp, year);
     const ens = ensembleFor(tradition, this.data, vp, year);
     if (only) ens.tunes = (tradition.tunes ?? []).filter(x => x.id === only);
+    // A stop's scene colours the music while the traveller nears it, stays and sets out again.
+    const mood = geo && !this.music.audition ? this.moodAt(geo, s.progress) : undefined;
+    if (mood === 'solemn' && ens.ensemble) ens.ensemble = ens.ensemble.filter(m => !m.drum && m.sample !== 'timpani' && m.sample !== 'taiko');
     if (air) ens.tunes = [{...airTune(air, tradition, year), name: tx.tune(air.id, 'name', air.name), about: tx.tune(air.id, 'about', air.about)}];
     // A piece chosen to hear plays as if time were running, so it is heard whole.
     const moving = s.playing || this.travelTarget !== null || !!only;
     const prefer = air ? air.id : only ? undefined : this.music.themeFor(tradition.id, tradition.themes);
-    return {known: only ? Math.max(0.6, this.knownShare()) : this.knownShare(), moving, style, voices, ...ens, year, prefer, why, hush};
+    return {known: only ? Math.max(0.6, this.knownShare()) : this.knownShare(), moving, style, voices, ...ens, year, prefer, why, hush, mood, tempo: mood === 'tense' ? TENSE_TEMPO : undefined};
+  }
+
+  private settled: {journey: string; key: string; at: number; pick: MusicPick} | null = null;
+  /** What the traveller's place has called for lately: the source, from when, until the next sample. */
+  private lately: {key: string; t: number; pick: MusicPick}[] = [];
+
+  /**
+   * Where a journey's music comes from, changed only when a new source has prevailed over the last
+   * MUSIC_WINDOW seconds (at least MUSIC_SHARE of it) and the old one has played for MUSIC_STAY; sooner if the
+   * old one has not been called for at all in that time. Any journey, long or short: it is measured in
+   * seconds heard, not in stops or kilometres. Another journey changes it at once.
+   */
+  private settle(journey: string, pick: MusicPick): MusicPick {
+    const now = performance.now() / 1000;
+    const key = `${pick.tradition.id}|${pick.air?.id ?? ''}|${pick.hush}`;
+    const c = this.settled;
+    if (!c || c.journey !== journey || now < c.at) {
+      this.settled = {journey, key, at: now, pick};
+      this.lately = [{key, t: now, pick}];
+      return pick;
+    }
+    this.lately.push({key, t: now, pick});
+    while (this.lately.length > 1 && this.lately[1].t <= now - MUSIC_WINDOW) this.lately.shift();
+    if (key === c.key) c.pick = pick; // the same source; keep its newest wording
+    // Each source's share of the window: each sample lasts until the next.
+    const share = new Map<string, number>();
+    const span = Math.max(1e-3, now - Math.max(this.lately[0].t, now - MUSIC_WINDOW));
+    for (let i = 0; i < this.lately.length; i++) {
+      const a = Math.max(this.lately[i].t, now - MUSIC_WINDOW);
+      const b = i + 1 < this.lately.length ? this.lately[i + 1].t : now;
+      if (b > a) share.set(this.lately[i].key, (share.get(this.lately[i].key) ?? 0) + (b - a) / span);
+    }
+    let best = c.key;
+    for (const [k, v] of share) if (v > (share.get(best) ?? 0)) best = k;
+    const played = now - c.at;
+    const gone = !share.get(c.key) && played >= MUSIC_WINDOW;
+    if (best !== c.key && (gone || (played >= MUSIC_STAY && (share.get(best) ?? 0) >= MUSIC_SHARE))) {
+      const latest = [...this.lately].reverse().find(x => x.key === best)!;
+      this.settled = {journey, key: best, at: now, pick: latest.pick};
+    }
+    return this.settled!.pick;
+  }
+
+  /** The mood of the stop the traveller is at, or nearing, or has just left. */
+  private moodAt(geo: JourneyGeo, progress: number): 'solemn' | 'tense' | undefined {
+    const k = Math.round(progress);
+    return Math.abs(progress - k) <= 0.4 ? geo.stops[k]?.stop.mood : undefined;
   }
 
   /** Within about three hundred kilometres of a point, the nearest land whose people's music the atlas has, or
@@ -281,10 +356,10 @@ class App {
     return (this.emptyWas = Math.abs(lat) >= (onLand ? 50 : 60) ? 'ice' : 'sea');
   }
   /** The last land the Humanity view heard, kept while the map looks at open sea. */
-  private humanityLand: {vp: VpId; region: string} | null = null;
+  private humanityLand: Land | null = null;
 
   /** Whose music belongs to the land at the centre of the map, or else the nearest land that has some. */
-  private landNearCentre(year: number): {vp: VpId; region: string} | null {
+  private landNearCentre(year: number): Land | null {
     const sc = this.data.soundscapes;
     const c = this.map.getCenter();
     const at = (lon: number, lat: number) => (Math.abs(lat) > 85 ? null : landAt(sc, this.data, this.grid, ((lon + 540) % 360) - 180, lat, year));

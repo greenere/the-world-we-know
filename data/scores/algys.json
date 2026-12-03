@@ -1,0 +1,10 @@
+{
+ "id": "algys",
+ "name": "A shaman's song",
+ "source": "atlas-composed",
+ "meter": 4,
+ "pickup": 0,
+ "transpose": 0,
+ "about": "A song composed for this atlas in the manner of the shamans' songs of Siberia's peoples, sung to the frame drum (after Levin 2006): a short narrow phrase turned again and again, the drum quickening beneath.",
+ "notes": "D4:1 E4:1 G4:2 | E4:1 D4:1 E4:2 / G4:1 A4:1 G4:2 | E4:1 G4:1 E4:2 / D4:1 E4:1 G4:1 A4:1 | B4:2 A4:2 / G4:1 E4:1 D4:1 E4:1 | D4:4 /"
+}

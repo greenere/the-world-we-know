@@ -1,0 +1,10 @@
+{
+ "id": "paddle-song",
+ "name": "A steersman's song",
+ "source": "atlas-composed",
+ "meter": 4,
+ "pickup": 0,
+ "transpose": 0,
+ "about": "A song composed for this atlas for the long canoes of the Northwest Coast: the paddles striking the gunwales in time, the steersman's line answered by the crew.",
+ "notes": "A4:1 G4:1 A4:1 C5:1 | A4:2 G4:2 / E4:1 G4:1 A4:1 G4:1 | E4:2 D4:2 / A4:1 C5:1 D5:1 C5:1 | A4:1 G4:1 A4:2 / G4:1 E4:1 D4:1 E4:1 | D4:4 /"
+}

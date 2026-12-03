@@ -1,0 +1,10 @@
+{
+ "id": "maraca-dance",
+ "name": "A panpipe dance",
+ "source": "atlas-composed",
+ "meter": 4,
+ "pickup": 0,
+ "transpose": 0,
+ "about": "A dance composed for this atlas in the manner of the panpipe and rattle dances of the Amazon's peoples: a quick tune passed between pipes, over the maracas.",
+ "notes": "A4:0.5 G4:0.5 A4:1 C5:1 A4:1 | G4:1 E4:1 D4:2 / E4:0.5 G4:0.5 A4:1 G4:1 E4:1 | D4:1 E4:1 G4:2 / A4:0.5 C5:0.5 D5:1 C5:1 A4:1 | G4:1 A4:1 G4:2 / E4:0.5 D4:0.5 E4:1 G4:1 E4:1 | D4:4 /"
+}

@@ -1,0 +1,10 @@
+{
+ "id": "imzad",
+ "name": "An imzad song",
+ "source": "atlas-composed",
+ "meter": 4,
+ "pickup": 0,
+ "transpose": 0,
+ "about": "A song composed for this atlas in the manner of the Tuareg imzad, the one-string fiddle a woman plays while a man sings his poetry (after Wendt 1998): slow, close-set lines that turn around their notes.",
+ "notes": "D4:2 E4:1 F4:1 | E4:3 D4:1 / F4:2 G4:1 A4:1 | G4:2 F4:1 E4:1 | F4:4 / A4:2 G4:1 F4:1 | G4:1 F4:1 E4:2 | D4:2 E4:1 C4:1 | D4:4 /"
+}

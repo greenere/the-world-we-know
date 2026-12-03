@@ -193,6 +193,8 @@ export interface Stop {
   waypoint?: boolean;
   from?: string;
   by?: Mode;
+  /** The scene's mood for the music: solemn (softer, no drums) or tense (a little louder and faster). */
+  mood?: 'solemn' | 'tense';
   body?: Body;
   city?: string;
 }
