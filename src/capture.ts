@@ -99,6 +99,9 @@ class Fade {
   }
 }
 
+/** Seconds a new piece needs to settle in (as MUSIC_STAY in main.ts): less than this left at the end, none starts. */
+const CLOSING_SETTLE = 20;
+
 type Phase = 'intro' | 'play' | 'hold' | 'travel' | 'outro' | 'done';
 
 export class Capture {
@@ -140,6 +143,8 @@ export class Capture {
   private loading: Promise<unknown>;
   /** What the music should play, frame by frame, for the soundtrack rendered afterwards. */
   private heard: {t: number; h: Hearing}[] = [];
+  /** When the music stops changing: at the last stop, if what is left of the clip is shorter than a piece's settling. */
+  private closing = Infinity;
   private wav: Uint8Array | null = null;
   private musicCredit: HTMLElement | null = null;
   private musicFade: Fade | null = null;
@@ -272,7 +277,9 @@ export class Capture {
     }
     for (const f of [this.headFade, this.captionFade, this.plateFade, this.textFade, this.musicFade, this.noteFade, ...this.plateFades]) f?.step(dt);
     // Time runs throughout a video, so one theme carries on rather than the two taking turns.
-    if (this.opts.music) this.heard.push({t: this.clock, h: {...this.host.hearing(), moving: true}});
+    // From the last stop on, if the clip ends before a new piece could settle in, the music stays as it is:
+    // a change in the closing seconds would only be heard as a stumble.
+    if (this.opts.music) this.heard.push({t: this.clock, h: this.clock >= this.closing && this.heard.length ? this.heard[this.heard.length - 1].h : {...this.host.hearing(), moving: true}});
   }
 
   /**
@@ -409,6 +416,12 @@ export class Capture {
       this.nextNote = note;
       this.noteFade!.target = 0;
       if (note) this.holdLeft = this.holdText(note);
+    }
+    const geo = this.host.geo(this.host.store.state.journey);
+    const last = geo ? Math.min(stepCount(geo) - 1, this.opts.until ? this.opts.until - 1 : Infinity) : Infinity;
+    if (k >= last) {
+      const held = this.pages.length > 1 ? this.pages.reduce((sum, d) => sum + this.holdFor(d), 0) : this.holdLeft;
+      if (held + this.opts.outro < CLOSING_SETTLE) this.closing = this.clock;
     }
   }
 

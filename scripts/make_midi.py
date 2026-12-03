@@ -1968,6 +1968,29 @@ KHOIKHOI = {
     },
 }
 
+# The United States and English Canada, heard only from their colonies on: Amazing Grace, to the tune New
+# Britain as The Southern Harmony printed it (the ceremonial one), and the Shakers' Simple Gifts (the folk one).
+# Colonial psalm singing, fife, drum and fiddle; then the banjo, the parlour piano, the reed organ and the
+# brass bands of the nineteenth century; and an orchestra in the manner of Appalachian Spring.
+AMERICANA = {
+    "grace": {
+        "early": {"lead": [("voices", 0), ("choir", 0), ("voices", 0)]},
+        "classical": {"lead": [("voices", 0), ("choir", 0), ("voices", 0)]},
+        "caravans": {"lead": [("voices", 0), ("choir", 0), ("voices", 0)]},
+        "crossings": {"lead": [("voices", 0), ("choir", 0), ("voices", 0)], "join": [(1, "choir", -1, 44), (2, "fiddle", 0, 34)]},
+        "steam": {"lead": [("voices", 0), ("fiddle", 0), ("choir", 0)], "join": [(2, "choir", -1, 44), (2, "brass", -1, 36)], "hold": ("organ", -1, 0)},
+        "shared": {"lead": [("voices", 0), ("strings", 0), ("horn", 0)], "join": [(0, "choir", -1, 42)], "hold": ("organ", -1, 0)},
+    },
+    "gifts": {
+        "early": {"lead": [("voices", 0), ("voices", 0), ("voices", 0)]},
+        "classical": {"lead": [("voices", 0), ("voices", 0), ("voices", 0)]},
+        "caravans": {"lead": [("voices", 0), ("voices", 0), ("voices", 0)]},
+        "crossings": {"lead": [("fiddle", 0), ("fife", 0), ("fiddle", 0)], "join": [(2, "fife", 0, 34)], "drums": [("drum", 45, [0, 2], 1, 44), ("drum", 45, [1.5, 3.5], 2, 34)]},
+        "steam": {"lead": [("fiddle", 0), ("banjo", 0), ("voices", 0)], "join": [(2, "piano", -1, 36)], "pulse": [("banjo", 1, 38, 0.5, [-12, -5])]},
+        "shared": {"lead": [("strings", 0), ("fiddle", 0), ("horn", 0)], "join": [(1, "harp", -1, 34)]},
+    },
+}
+
 PERSIA_BEAT = {"royal": [0.8, 0.76, 0.74, 0.72, 0.7, 0.68], "shesh": [0.34, 0.32, 0.31, 0.3, 0.29, 0.28]}
 TURKS_BEAT = {"mehter": [0.6, 0.58, 0.56, 0.55, 0.54, 0.54], "turku": [0.22, 0.21, 0.21, 0.2, 0.2, 0.2]}
 IBERIA_BEAT = {"cantiga": [0.55, 0.52, 0.5, 0.48, 0.46, 0.45], "riu": [0.5, 0.48, 0.46, 0.45, 0.44, 0.42]}
@@ -1985,6 +2008,7 @@ AMAZONIA_BEAT = {"tupi": [0.42, 0.41, 0.4, 0.39, 0.38, 0.38], "maraca": [0.3, 0.
 TAINO_BEAT = {"areito": [0.48, 0.47, 0.46, 0.45, 0.44, 0.43], "batey": [0.3, 0.29, 0.29, 0.28, 0.28, 0.27]}
 PUEBLO_BEAT = {"corn": [0.46, 0.45, 0.44, 0.44, 0.43, 0.42], "grinding": [0.56, 0.55, 0.54, 0.53, 0.52, 0.5]}
 NORTHWEST_BEAT = {"welcome": [0.6, 0.58, 0.57, 0.56, 0.55, 0.54], "paddle": [0.4, 0.39, 0.38, 0.38, 0.37, 0.36]}
+AMERICANA_BEAT = {"grace": [0.62, 0.6, 0.6, 0.58, 0.56, 0.54], "gifts": [0.42, 0.41, 0.4, 0.4, 0.39, 0.38]}
 KHOIKHOI_BEAT = {"reed": [0.36, 0.35, 0.35, 0.34, 0.34, 0.33], "herding": [0.34, 0.33, 0.33, 0.32, 0.32, 0.31]}
 POLYNESIA_BEAT = {"mele": [0.5, 0.48, 0.46, 0.46, 0.45, 0.44], "canoe": [0.36, 0.35, 0.34, 0.34, 0.33, 0.32]}
 RUSSIA_BEAT = {"tsar": [0.8, 0.76, 0.75, 0.72, 0.7, 0.7], "uchnem": [0.75, 0.72, 0.7, 0.68, 0.66, 0.65]}
@@ -2011,7 +2035,8 @@ for table, beats, scores in ((EUROPE, EUROPE_BEAT, {"emmanuel": "veni-emmanuel",
                               (AUSTRALIA, AUSTRALIA_BEAT, {"songline": "songline", "manikay": "manikay"}), (SIBERIA, SIBERIA_BEAT, {"algys": "algys", "long": "long-song-north"}),
                               (SAHARA, SAHARA_BEAT, {"imzad": "imzad", "tende": "tende"}), (AMAZONIA, AMAZONIA_BEAT, {"tupi": "tupi-song", "maraca": "maraca-dance"}),
                               (TAINO, TAINO_BEAT, {"areito": "areito", "batey": "batey-dance"}), (PUEBLO, PUEBLO_BEAT, {"corn": "corn-dance", "grinding": "grinding-song"}),
-                              (NORTHWEST, NORTHWEST_BEAT, {"welcome": "welcome-song", "paddle": "paddle-song"}), (KHOIKHOI, KHOIKHOI_BEAT, {"reed": "reed-dance", "herding": "herding-song"})):
+                              (NORTHWEST, NORTHWEST_BEAT, {"welcome": "welcome-song", "paddle": "paddle-song"}), (KHOIKHOI, KHOIKHOI_BEAT, {"reed": "reed-dance", "herding": "herding-song"}),
+                              (AMERICANA, AMERICANA_BEAT, {"grace": "amazing-grace", "gifts": "simple-gifts"})):
     # A key is the theme's tune prefix; the Maya's son is "mayason" so its files don't meet the Mexica's.
     for th, eras in table.items():
         sc = json.loads((SCORES / f"{scores[th]}.json").read_text())
@@ -2126,7 +2151,7 @@ TABLES = {"chant": EUROPE, "maqam": MAQAM, "greek": GREEK, "andes": ANDES, "step
           "iberia": IBERIA, "france": FRANCE, "germany": GERMANY, "norse": NORSE, "russia": RUSSIA, "egypt": EGYPT, "persia": PERSIA, "turks": TURKS, "inuit": INUIT,
           "mississippian": MISSISSIPPIAN, "haudenosaunee": HAUDENOSAUNEE, "maghreb": MAGHREB, "polynesia": POLYNESIA,
           "australia": AUSTRALIA, "siberia": SIBERIA, "sahara": SAHARA, "amazonia": AMAZONIA,
-          "taino": TAINO, "pueblo": PUEBLO, "northwest": NORTHWEST, "khoikhoi": KHOIKHOI}
+          "taino": TAINO, "pueblo": PUEBLO, "northwest": NORTHWEST, "khoikhoi": KHOIKHOI, "americana": AMERICANA}
 
 
 # A verse led or answered by a player who has not yet arrived in some year of its era would be silence there: the

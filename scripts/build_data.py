@@ -1859,6 +1859,16 @@ def load_soundscapes(sources, vp_ids, regions_by_id, music_ids, city_ids) -> dic
             if rid not in regions_by_id:
                 fail(f"soundscapes.json lands[{k}]: unknown region {rid!r}")
         out["lands"].append(r)
+    # A region's music is the first rule that holds for the year, so two rules for one region must not overlap:
+    # the later one would never be heard.
+    spans: dict[str, list[tuple[float, float, int]]] = {}
+    for k, r in enumerate(doc.get("lands", [])):
+        a, b = r.get("from", float("-inf")), r.get("until", float("inf"))
+        for rid in r.get("regions", []):
+            for a2, b2, k2 in spans.get(rid, []):
+                if a < b2 and a2 < b:
+                    fail(f"soundscapes.json lands[{k}]: {rid!r} overlaps lands[{k2}] in time")
+            spans.setdefault(rid, []).append((a, b, k))
     # Airs: a region's tune, played by whichever tradition travels there (every tradition has its arrangement).
     played = [x["id"] for x in out["traditions"] if x.get("tunes")]
     empties = set()

@@ -15309,6 +15309,389 @@
    ]
   },
   {
+   "id": "americana",
+   "name": "Hymn and fiddle",
+   "summary": "The music of the United States and English Canada, heard where their towns had spread, through two tunes from their own past: the hymn Amazing Grace, to the tune New Britain as The Southern Harmony printed it in 1835, and Simple Gifts, the Shakers' dance song of 1848. While the years run one carries on, and when time stands still they take turns. Each is played as its age would: psalm singing, fiddle, fife and drum in the colonies; the banjo, the parlour piano, the reed organ and the brass bands of the nineteenth century; and an orchestra in the manner of Copland's Appalachian Spring.",
+   "scales": [
+    {
+     "cents": [
+      0,
+      200,
+      400,
+      500,
+      700,
+      900,
+      1100
+     ]
+    }
+   ],
+   "voices": [
+    {
+     "voice": "voice"
+    }
+   ],
+   "pattern": "wander",
+   "beat": 0.5,
+   "leaps": 0.2,
+   "ornament": 0.1,
+   "drone": 0.3,
+   "places": [],
+   "source": "amazing-grace-score",
+   "confidence": "high",
+   "ensemble": {
+    "members": [
+     {
+      "id": "voices",
+      "sample": "choir",
+      "voice": "voice",
+      "role": "part",
+      "gain": 1.2
+     },
+     {
+      "id": "choir",
+      "sample": "choir",
+      "voice": "voice",
+      "role": "part",
+      "gain": 1.0
+     },
+     {
+      "id": "fiddle",
+      "sample": "fiddle",
+      "voice": "bow",
+      "role": "part",
+      "gain": 0.85,
+      "shelf": "violin"
+     },
+     {
+      "id": "fife",
+      "sample": "dizi",
+      "voice": "flute",
+      "role": "part",
+      "gain": 0.7,
+      "shelf": "flute"
+     },
+     {
+      "id": "drum",
+      "voice": "pluck",
+      "role": "part",
+      "drum": "D",
+      "shelf": "drum"
+     },
+     {
+      "id": "banjo",
+      "sample": "banjo",
+      "voice": "pluck",
+      "role": "part",
+      "gain": 0.85,
+      "shelf": "long-lute",
+      "from": 1800
+     },
+     {
+      "id": "piano",
+      "sample": "piano",
+      "voice": "keys",
+      "role": "part",
+      "gain": 0.7,
+      "shelf": "piano",
+      "from": 1800
+     },
+     {
+      "id": "organ",
+      "sample": "organ",
+      "voice": "keys",
+      "role": "part",
+      "gain": 0.6,
+      "shelf": "organ",
+      "from": 1840
+     },
+     {
+      "id": "brass",
+      "sample": "trumpet",
+      "voice": "pipe",
+      "role": "part",
+      "gain": 0.7,
+      "shelf": "horn",
+      "from": 1850
+     },
+     {
+      "id": "strings",
+      "sample": "strings",
+      "voice": "bow",
+      "role": "part",
+      "modern": true,
+      "swell": true,
+      "seat": 0.0,
+      "gain": 0.8,
+      "shelf": "violin"
+     },
+     {
+      "id": "cello",
+      "sample": "cello",
+      "voice": "bow",
+      "role": "part",
+      "modern": true,
+      "swell": true,
+      "seat": 0.35,
+      "gain": 0.75,
+      "shelf": "violin"
+     },
+     {
+      "id": "contrabass",
+      "sample": "contrabass",
+      "voice": "bow",
+      "role": "part",
+      "modern": true,
+      "swell": true,
+      "seat": 0.5,
+      "gain": 0.7,
+      "shelf": "violin"
+     },
+     {
+      "id": "harp",
+      "sample": "harp",
+      "voice": "pluck",
+      "role": "part",
+      "modern": true,
+      "seat": -0.45,
+      "gain": 0.55,
+      "shelf": "harp"
+     },
+     {
+      "id": "horn",
+      "sample": "horn",
+      "voice": "pipe",
+      "role": "part",
+      "modern": true,
+      "swell": true,
+      "seat": -0.25,
+      "gain": 0.7,
+      "shelf": "horn"
+     },
+     {
+      "id": "timpani",
+      "sample": "timpani",
+      "voice": "pluck",
+      "role": "part",
+      "modern": true,
+      "seat": 0.15,
+      "gain": 0.8,
+      "shelf": "kettledrum"
+     },
+     {
+      "id": "taiko",
+      "sample": "taiko",
+      "voice": "pluck",
+      "role": "part",
+      "modern": true,
+      "seat": -0.1,
+      "gain": 0.8,
+      "shelf": "drum"
+     }
+    ],
+    "motifs": [
+     "A4:1 F#4:0.5 E4:0.5 D4:2"
+    ]
+   },
+   "themes": [
+    {
+     "id": "amazing-grace",
+     "name": "Amazing Grace",
+     "mood": "ceremonial",
+     "about": "John Newton's hymn of 1779 to the tune New Britain, as William Walker printed it in The Southern Harmony (1835): North America's ceremonial theme.",
+     "source": "amazing-grace-score",
+     "confidence": "high",
+     "credit": "From the LilyPond score in the English Wikipedia article \"Amazing Grace\" (CC BY-SA)."
+    },
+    {
+     "id": "simple-gifts",
+     "name": "Simple Gifts",
+     "mood": "folk",
+     "about": "Joseph Brackett's Shaker dance song of 1848, \"'Tis the gift to be simple\": North America's folk theme.",
+     "source": "simple-gifts-score",
+     "confidence": "high",
+     "credit": "From the score on Wikimedia Commons after Mary Hazzard's 1848 New Lebanon manuscript (public domain)."
+    }
+   ],
+   "tunes": [
+    {
+     "id": "grace-early",
+     "name": "Amazing Grace · Early kingdoms",
+     "about": "North America's ceremonial theme, an old hymn sung unaccompanied: a voice, the congregation, the voice again.",
+     "midi": "midi/grace-early.mid",
+     "score": "amazing-grace",
+     "beat": 0.62,
+     "meter": 3,
+     "source": "amazing-grace-score",
+     "confidence": "high",
+     "theme": "amazing-grace",
+     "credit": "From the LilyPond score in the English Wikipedia article \"Amazing Grace\" (CC BY-SA).",
+     "until": -500
+    },
+    {
+     "id": "grace-classical",
+     "name": "Amazing Grace · Classical empires",
+     "about": "North America's ceremonial theme, an old hymn sung unaccompanied: a voice, the congregation, the voice again.",
+     "midi": "midi/grace-classical.mid",
+     "score": "amazing-grace",
+     "beat": 0.6,
+     "meter": 3,
+     "source": "amazing-grace-score",
+     "confidence": "high",
+     "theme": "amazing-grace",
+     "credit": "From the LilyPond score in the English Wikipedia article \"Amazing Grace\" (CC BY-SA).",
+     "from": -500,
+     "until": 500
+    },
+    {
+     "id": "grace-caravans",
+     "name": "Amazing Grace · Caravans and monsoons",
+     "about": "North America's ceremonial theme, an old hymn sung unaccompanied: a voice, the congregation, the voice again.",
+     "midi": "midi/grace-caravans.mid",
+     "score": "amazing-grace",
+     "beat": 0.6,
+     "meter": 3,
+     "source": "amazing-grace-score",
+     "confidence": "high",
+     "theme": "amazing-grace",
+     "credit": "From the LilyPond score in the English Wikipedia article \"Amazing Grace\" (CC BY-SA).",
+     "from": 500,
+     "until": 1400
+    },
+    {
+     "id": "grace-crossings",
+     "name": "Amazing Grace · Ocean crossings",
+     "about": "North America's ceremonial theme in the colonies' meeting houses: a voice, then the congregation with the men an octave below, a fiddle joining in the last verse.",
+     "midi": "midi/grace-crossings.mid",
+     "score": "amazing-grace",
+     "beat": 0.58,
+     "meter": 3,
+     "source": "amazing-grace-score",
+     "confidence": "high",
+     "theme": "amazing-grace",
+     "credit": "From the LilyPond score in the English Wikipedia article \"Amazing Grace\" (CC BY-SA).",
+     "from": 1400,
+     "until": 1800
+    },
+    {
+     "id": "grace-steam",
+     "name": "Amazing Grace · Steam and telegraph",
+     "about": "North America's ceremonial theme as The Southern Harmony printed it in 1835: a voice, then a fiddle, then the congregation, over a reed organ from 1840 and a brass band from 1850.",
+     "midi": "midi/grace-steam.mid",
+     "score": "amazing-grace",
+     "beat": 0.56,
+     "meter": 3,
+     "source": "amazing-grace-score",
+     "confidence": "high",
+     "theme": "amazing-grace",
+     "credit": "From the LilyPond score in the English Wikipedia article \"Amazing Grace\" (CC BY-SA).",
+     "from": 1800,
+     "until": 1900
+    },
+    {
+     "id": "grace-shared",
+     "name": "Amazing Grace · One shared map",
+     "about": "North America's ceremonial theme for singers and a film orchestra: the hymn, then strings, then horns, over the organ.",
+     "midi": "midi/grace-shared.mid",
+     "score": "amazing-grace",
+     "beat": 0.54,
+     "meter": 3,
+     "source": "amazing-grace-score",
+     "confidence": "high",
+     "theme": "amazing-grace",
+     "credit": "From the LilyPond score in the English Wikipedia article \"Amazing Grace\" (CC BY-SA).",
+     "from": 1900
+    },
+    {
+     "id": "gifts-early",
+     "name": "Simple Gifts · Early kingdoms",
+     "about": "North America's folk theme, a Shaker dance song, sung by one voice after another.",
+     "midi": "midi/gifts-early.mid",
+     "score": "simple-gifts",
+     "beat": 0.42,
+     "meter": 4,
+     "source": "simple-gifts-score",
+     "confidence": "high",
+     "theme": "simple-gifts",
+     "credit": "From the score on Wikimedia Commons after Mary Hazzard's 1848 New Lebanon manuscript (public domain).",
+     "until": -500
+    },
+    {
+     "id": "gifts-classical",
+     "name": "Simple Gifts · Classical empires",
+     "about": "North America's folk theme, a Shaker dance song, sung by one voice after another.",
+     "midi": "midi/gifts-classical.mid",
+     "score": "simple-gifts",
+     "beat": 0.41,
+     "meter": 4,
+     "source": "simple-gifts-score",
+     "confidence": "high",
+     "theme": "simple-gifts",
+     "credit": "From the score on Wikimedia Commons after Mary Hazzard's 1848 New Lebanon manuscript (public domain).",
+     "from": -500,
+     "until": 500
+    },
+    {
+     "id": "gifts-caravans",
+     "name": "Simple Gifts · Caravans and monsoons",
+     "about": "North America's folk theme, a Shaker dance song, sung by one voice after another.",
+     "midi": "midi/gifts-caravans.mid",
+     "score": "simple-gifts",
+     "beat": 0.4,
+     "meter": 4,
+     "source": "simple-gifts-score",
+     "confidence": "high",
+     "theme": "simple-gifts",
+     "credit": "From the score on Wikimedia Commons after Mary Hazzard's 1848 New Lebanon manuscript (public domain).",
+     "from": 500,
+     "until": 1400
+    },
+    {
+     "id": "gifts-crossings",
+     "name": "Simple Gifts · Ocean crossings",
+     "about": "North America's folk theme on fiddle, fife and drum, as the colonies' taverns and militias played: the fiddle, the fife, the fiddle again with the fife above.",
+     "midi": "midi/gifts-crossings.mid",
+     "score": "simple-gifts",
+     "beat": 0.4,
+     "meter": 4,
+     "source": "simple-gifts-score",
+     "confidence": "high",
+     "theme": "simple-gifts",
+     "credit": "From the score on Wikimedia Commons after Mary Hazzard's 1848 New Lebanon manuscript (public domain).",
+     "from": 1400,
+     "until": 1800
+    },
+    {
+     "id": "gifts-steam",
+     "name": "Simple Gifts · Steam and telegraph",
+     "about": "North America's folk theme in the nineteenth century: a fiddle, then a banjo, then voices, the parlour piano beneath.",
+     "midi": "midi/gifts-steam.mid",
+     "score": "simple-gifts",
+     "beat": 0.39,
+     "meter": 4,
+     "source": "simple-gifts-score",
+     "confidence": "high",
+     "theme": "simple-gifts",
+     "credit": "From the score on Wikimedia Commons after Mary Hazzard's 1848 New Lebanon manuscript (public domain).",
+     "from": 1800,
+     "until": 1900
+    },
+    {
+     "id": "gifts-shared",
+     "name": "Simple Gifts · One shared map",
+     "about": "North America's folk theme in the manner of Copland's Appalachian Spring: strings, then a fiddle, then horns, a harp beneath.",
+     "midi": "midi/gifts-shared.mid",
+     "score": "simple-gifts",
+     "beat": 0.38,
+     "meter": 4,
+     "source": "simple-gifts-score",
+     "confidence": "high",
+     "theme": "simple-gifts",
+     "credit": "From the score on Wikimedia Commons after Mary Hazzard's 1848 New Lebanon manuscript (public domain).",
+     "from": 1900
+    }
+   ]
+  },
+  {
    "id": "neutral",
    "name": "The atlas's own",
    "summary": "A plucked string over a drone, in a mode that belongs to no one viewpoint: for peoples whose music this atlas does not yet try to evoke, and for the sea.",
@@ -15517,14 +15900,6 @@
   },
   {
    "regions": [
-    "italy",
-    "sicily"
-   ],
-   "vp": "europe",
-   "from": 1000
-  },
-  {
-   "regions": [
     "iberia"
    ],
    "vp": "iberia",
@@ -15672,8 +16047,7 @@
   {
    "regions": [
     "peru",
-    "ecuador",
-    "atacama-chile"
+    "ecuador"
    ],
    "vp": "inca"
   },
@@ -15736,21 +16110,6 @@
   },
   {
    "regions": [
-    "mississippi",
-    "woodlands-southeast",
-    "ohio-valley"
-   ],
-   "vp": "mississippian"
-  },
-  {
-   "regions": [
-    "woodlands-northeast",
-    "great-lakes"
-   ],
-   "vp": "haudenosaunee"
-  },
-  {
-   "regions": [
     "arctic-canada",
     "alaska-arctic",
     "greenland",
@@ -15774,7 +16133,6 @@
     "tonga",
     "samoa",
     "west-polynesia-sea",
-    "aotearoa",
     "chatham",
     "kermadecs"
    ],
@@ -15907,20 +16265,14 @@
     "australia-west",
     "australia-inland",
     "australia-east",
-    "australia-south",
-    "australia-desert",
-    "tasmania"
+    "australia-desert"
    ],
    "tradition": "australia"
   },
   {
    "regions": [
-    "siberia-west",
-    "ob-irtysh",
-    "yenisei",
     "siberia-east",
     "siberia-lena",
-    "siberia-baikal",
     "chukotka",
     "kamchatka",
     "sakhalin",
@@ -15998,13 +16350,6 @@
   },
   {
    "regions": [
-    "pacific-northwest",
-    "columbia-plateau"
-   ],
-   "tradition": "northwest"
-  },
-  {
-   "regions": [
     "california"
    ],
    "tradition": "northwest",
@@ -16078,6 +16423,265 @@
    ],
    "vp": "iberia",
    "from": 1580
+  },
+  {
+   "regions": [
+    "woodlands-northeast"
+   ],
+   "vp": "haudenosaunee",
+   "until": 1783
+  },
+  {
+   "regions": [
+    "woodlands-northeast"
+   ],
+   "tradition": "americana",
+   "from": 1783
+  },
+  {
+   "regions": [
+    "canada-east"
+   ],
+   "vp": "haudenosaunee",
+   "until": 1608
+  },
+  {
+   "regions": [
+    "canada-east"
+   ],
+   "vp": "france",
+   "from": 1608
+  },
+  {
+   "regions": [
+    "chesapeake"
+   ],
+   "tradition": "americana",
+   "from": 1607
+  },
+  {
+   "regions": [
+    "ohio-valley"
+   ],
+   "vp": "mississippian",
+   "until": 1795
+  },
+  {
+   "regions": [
+    "ohio-valley"
+   ],
+   "tradition": "americana",
+   "from": 1795
+  },
+  {
+   "regions": [
+    "mississippi"
+   ],
+   "vp": "mississippian",
+   "until": 1800
+  },
+  {
+   "regions": [
+    "mississippi"
+   ],
+   "tradition": "americana",
+   "from": 1800
+  },
+  {
+   "regions": [
+    "woodlands-southeast"
+   ],
+   "vp": "mississippian",
+   "until": 1830
+  },
+  {
+   "regions": [
+    "woodlands-southeast"
+   ],
+   "tradition": "americana",
+   "from": 1830
+  },
+  {
+   "regions": [
+    "florida"
+   ],
+   "tradition": "americana",
+   "from": 1821
+  },
+  {
+   "regions": [
+    "great-plains"
+   ],
+   "tradition": "americana",
+   "from": 1870
+  },
+  {
+   "regions": [
+    "california"
+   ],
+   "tradition": "americana",
+   "from": 1848
+  },
+  {
+   "regions": [
+    "pacific-northwest"
+   ],
+   "tradition": "northwest",
+   "until": 1850
+  },
+  {
+   "regions": [
+    "pacific-northwest"
+   ],
+   "tradition": "americana",
+   "from": 1850
+  },
+  {
+   "regions": [
+    "columbia-plateau"
+   ],
+   "tradition": "northwest",
+   "until": 1860
+  },
+  {
+   "regions": [
+    "columbia-plateau"
+   ],
+   "tradition": "americana",
+   "from": 1860
+  },
+  {
+   "regions": [
+    "atacama-chile"
+   ],
+   "vp": "inca",
+   "until": 1541
+  },
+  {
+   "regions": [
+    "atacama-chile"
+   ],
+   "vp": "iberia",
+   "from": 1541
+  },
+  {
+   "regions": [
+    "colombia-andes"
+   ],
+   "vp": "iberia",
+   "from": 1538
+  },
+  {
+   "regions": [
+    "aotearoa"
+   ],
+   "vp": "polynesia",
+   "until": 1850
+  },
+  {
+   "regions": [
+    "aotearoa"
+   ],
+   "vp": "britain",
+   "from": 1850
+  },
+  {
+   "regions": [
+    "tasmania"
+   ],
+   "tradition": "australia",
+   "until": 1803
+  },
+  {
+   "regions": [
+    "tasmania"
+   ],
+   "vp": "britain",
+   "from": 1803
+  },
+  {
+   "regions": [
+    "australia-south"
+   ],
+   "tradition": "australia",
+   "until": 1836
+  },
+  {
+   "regions": [
+    "australia-south"
+   ],
+   "vp": "britain",
+   "from": 1836
+  },
+  {
+   "regions": [
+    "siberia-west"
+   ],
+   "tradition": "siberia",
+   "until": 1700
+  },
+  {
+   "regions": [
+    "siberia-west"
+   ],
+   "vp": "russia",
+   "from": 1700
+  },
+  {
+   "regions": [
+    "ob-irtysh"
+   ],
+   "tradition": "siberia",
+   "until": 1700
+  },
+  {
+   "regions": [
+    "ob-irtysh"
+   ],
+   "vp": "russia",
+   "from": 1700
+  },
+  {
+   "regions": [
+    "yenisei"
+   ],
+   "tradition": "siberia",
+   "until": 1750
+  },
+  {
+   "regions": [
+    "yenisei"
+   ],
+   "vp": "russia",
+   "from": 1750
+  },
+  {
+   "regions": [
+    "siberia-baikal"
+   ],
+   "tradition": "siberia",
+   "until": 1860
+  },
+  {
+   "regions": [
+    "siberia-baikal"
+   ],
+   "vp": "russia",
+   "from": 1860
+  },
+  {
+   "regions": [
+    "great-lakes"
+   ],
+   "vp": "zimbabwe",
+   "until": 1840
+  },
+  {
+   "regions": [
+    "great-lakes"
+   ],
+   "vp": "swahili",
+   "from": 1840
   }
  ],
  "airs": [
