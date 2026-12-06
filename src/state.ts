@@ -25,6 +25,8 @@ export interface State {
   speed: number;
   /** Timeline playback: show every journey under way, each given time on screen by its length, times `journeySpeed`. */
   allJourneys: boolean;
+  /** With allJourneys: only the viewpoint's own journeys (?journeys=own), as in a video of one civilisation's voyages. */
+  ownJourneys: boolean;
   /** Timeline camera: frame what the viewpoint knows and widen with it. Any touch on the map turns it off. */
   autoCamera: boolean;
   /** The journey list's "show on map": every route the list's filters match, drawn whole; null when off. */
@@ -98,6 +100,7 @@ export const DEFAULT_STATE: State = {
   playing: false,
   speed: 1,
   allJourneys: false,
+  ownJourneys: false,
   autoCamera: false,
   routes: null,
   journeySpeed: 1,
@@ -144,6 +147,7 @@ export function readUrl(): Partial<State> & {stop?: number} {
   if (q.get('globe') === '1') out.globe = true;
   if (q.get('view') === 'route') out.follow = false;
   if (q.get('journeys') === 'all') out.allJourneys = true;
+  if (q.get('journeys') === 'own') out.allJourneys = out.ownJourneys = true;
   if (q.get('camera') === 'auto') out.autoCamera = true;
   return out;
 }
@@ -167,7 +171,7 @@ export function writeUrl(s: State, currentStop: number | null) {
   if (s.book) q.set('book', s.book);
   if (s.living) q.set('living', s.living);
   if (s.globe) q.set('globe', '1');
-  if (s.allJourneys && !s.journey) q.set('journeys', 'all');
+  if (s.allJourneys && !s.journey) q.set('journeys', s.ownJourneys ? 'own' : 'all');
   if (s.autoCamera && !s.journey) q.set('camera', 'auto');
   if (getLang() === 'zh') q.set('lang', 'zh');
   const url = `${location.pathname}?${q.toString().replace(/%2C/g, ',')}`;

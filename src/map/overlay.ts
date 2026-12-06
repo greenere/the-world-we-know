@@ -1167,7 +1167,7 @@ export class OverlayModel {
 
   /** Inventions mark their place of origin for a century after they appear, fading as they age. */
   private inventionLayers(state: State, P: (p: LngLat) => LngLat): Layer[] {
-    const shown = visibleInventions(this.ctx.data.inventions, state);
+    const shown = visibleInventions(this.ctx.data.inventions, state, inv => inventionKnown(this.ctx, inv, state.vps, state.year));
     if (!shown.length) return [];
     const alpha = (d: InventionView) => (d.selected ? 255 : Math.round(255 - 150 * d.age));
     const key = shown.map(d => `${d.inv.id}${d.selected ? '*' : ''}${Math.round(d.age * 20)}`).join();
@@ -1284,15 +1284,32 @@ export interface InventionView {
   selected: boolean;
 }
 
+const inventionCells = new WeakMap<Invention, number>();
+
+/**
+ * Whether any of the viewpoints was in contact with the land an invention comes from in `year`, as a city
+ * needs to be shown: the Inca road stays off Spain's map until the Spanish reach Peru.
+ */
+export function inventionKnown(ctx: {grid: Grid; field: FogField}, inv: Invention, vps: VpId[], year: number): boolean {
+  if (vps.includes('humanity')) return true;
+  let cell = inventionCells.get(inv);
+  if (cell === undefined) {
+    cell = cellAt(ctx.grid, inv.lat, inv.lon);
+    inventionCells.set(inv, cell);
+  }
+  if (cell < 0) return true;
+  return vps.some(vp => ctx.field.cellState(vp, cell, year).level >= 2);
+}
+
 /** How long an invention keeps its mark on the map. */
 const INVENTION_YEARS = 100;
 
-export function visibleInventions(inventions: Invention[], state: State): InventionView[] {
+export function visibleInventions(inventions: Invention[], state: State, known: (inv: Invention) => boolean = () => true): InventionView[] {
   const out: InventionView[] = [];
   for (const inv of inventions) {
     const selected = state.invention === inv.id;
     const age = (state.year - inv.mid) / INVENTION_YEARS;
-    if (selected || (!state.journey && age >= 0 && age < 1)) out.push({inv, age: Math.max(0, Math.min(1, age)), selected});
+    if (selected || (!state.journey && age >= 0 && age < 1 && known(inv))) out.push({inv, age: Math.max(0, Math.min(1, age)), selected});
   }
   return out;
 }

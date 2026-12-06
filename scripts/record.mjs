@@ -120,6 +120,15 @@ const url = `${origin}/?${query}${lang}${opt.plain ? '' : `&capture=1${music}`}`
 /** A browser with the page loaded, ready for its first frame (and, unless plain, its clock started). */
 async function openPage() {
   const browser = await launch();
+  try {
+    return await loadPage(browser);
+  } catch (e) {
+    await closeBrowser(browser);
+    throw e;
+  }
+}
+
+async function loadPage(browser) {
   const page = await browser.newPage();
   page.on('pageerror', e => console.error('[page]', e.message));
   page.on('console', m => m.type() === 'error' && console.error('[console]', m.text()));
@@ -186,7 +195,16 @@ try {
         if (++restarts > 8) throw e;
         console.error(`\n  ${e.message} at frame ${n}; restarting the browser (${restarts}) and replaying ${n} frames…`);
         await closeBrowser(browser);
-        ({browser, page} = await openPage());
+        // A fresh browser can itself fail to load the page in time; try a few before giving up.
+        for (let tries = 1; ; tries++) {
+          try {
+            ({browser, page} = await openPage());
+            break;
+          } catch (err) {
+            if (tries >= 3) throw err;
+            console.error(`\n  ${err.message}; trying a fresh browser again…`);
+          }
+        }
         for (let k = 0; k < n; k++) await within(page.evaluate(ms => window.__clock.tick(ms), 1000 / fps), 120_000, 'a replayed frame');
         n--;
         continue;

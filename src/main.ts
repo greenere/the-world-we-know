@@ -23,7 +23,7 @@ import type {FogLayerUniforms} from './fog/layer';
 import type {JourneyGeo} from './journey-geo';
 import {atYear, buildJourneyGeo, currentStopIndex, km, legDuration, progressForYear, span, stepCount, travelled, yearAt} from './journey-geo';
 import {createMap, riverFilter} from './map/basemap';
-import {type CityView, cityStatus, clampLat, type InventionView, type LivingPoint, OverlayModel, type RouteView, type Traveller} from './map/overlay';
+import {type CityView, cityStatus, clampLat, inventionKnown, type InventionView, type LivingPoint, OverlayModel, type RouteView, type Traveller} from './map/overlay';
 import {WideningFrame} from './map/widen';
 import {Capture, captureOptions} from './capture';
 import {Sight} from './sight';
@@ -425,6 +425,8 @@ class App {
     const co = captureOptions();
     if (co) {
       this.capture = new Capture({data, store: this.store, geo: id => this.geo(id), playSeconds: PLAY_SECONDS, hearing: () => this.hearing()}, co);
+      // A video's own choice of theme, not saved as the reader's setting.
+      this.music.mood = co.mood ?? 'auto';
       for (const n of this.uiNodes) n.style.display = 'none';
       // The timeline's moments are told in the capture's own caption.
       const timeline = this.ui.timeline;
@@ -781,12 +783,13 @@ class App {
         this.paceRate = Number.isFinite(this.paceRate) ? Math.exp(Math.log(this.paceRate) + (Math.log(Math.max(target, 1e-6)) - Math.log(this.paceRate)) * k) : target;
         year = Math.min(year, s.year + dt * this.paceRate);
         // Never skip a journey's start.
-        for (const j of this.data.journeys) {
+        for (const j of this.shown(s)) {
           const t0 = j.t[0];
-          if (t0 > s.year && t0 <= year) year = t0;
+          // (A start already reached, give or take rounding, holds nothing up: re-snapping to it would freeze playback.)
+          if (t0 > s.year + 1e-6 && t0 <= year) year = t0;
         }
         x = sc.toX(year);
-        for (const j of this.data.journeys) {
+        for (const j of this.shown(s)) {
           const t0 = j.t[0];
           if (t0 > s.year - 1e-9 && t0 <= year && t0 !== this.announced) {
             this.announced = t0;
@@ -856,8 +859,13 @@ class App {
     return paths.length ? [{id, name: tx.journey(id, 'name', j.name), years: tx.journey(id, 'years', j.years), color: hexToRgb(this.data.vp[j.viewpoint].color), paths, faint}] : [];
   }
 
+  /** The journeys timeline playback shows: every one, or (?journeys=own) only the viewpoint's own. */
+  private shown(s: State = this.store.state) {
+    return s.ownJourneys ? this.data.journeys.filter(j => s.vps.includes(j.viewpoint)) : this.data.journeys;
+  }
+
   private journeyUnderWay(year: number) {
-    return this.data.journeys.some(j => year >= j.t[0] && year <= j.t[j.t.length - 1] + FADE_YEARS);
+    return this.shown().some(j => year >= j.t[0] && year <= j.t[j.t.length - 1] + FADE_YEARS);
   }
 
   /** Playback's eased rate in years a second while every journey is shown; NaN until playing starts. */
@@ -874,7 +882,7 @@ class App {
     let logs = 0;
     let n = 0;
     let ahead = Infinity;
-    for (const j of this.data.journeys) {
+    for (const j of this.shown()) {
       const t0 = j.t[0];
       const t1 = j.t[j.t.length - 1];
       if (year >= t0 && year <= t1 + FADE_YEARS) {
@@ -894,7 +902,7 @@ class App {
     const me = geo ? travelled(geo, s.progress).pos : null;
     const ref = me ? me[0] : this.map.getCenter().lng;
     const out: (Traveller & {km: number; where: string})[] = [];
-    for (const j of this.data.journeys) {
+    for (const j of geo ? this.data.journeys : this.shown(s)) {
       if (geo && j.id === geo.journey.id) continue;
       const g = this.geo(j.id)!;
       const [t0, t1] = span(g);
@@ -933,7 +941,7 @@ class App {
     }
     for (const x of this.data.inventions) {
       const said = x.book ? 'Published: ' : 'Invented: ';
-      if (x.mid > from && x.mid <= to) this.ui.timeline.showCaption(isZh() ? `${t(said)}${tx.invention(x.id, 'name', x.name)}` : `${said}${x.name.charAt(0).toLowerCase()}${x.name.slice(1)}`, '#8a6628');
+      if (x.mid > from && x.mid <= to && inventionKnown({grid: this.grid, field: this.field}, x, s.vps, x.mid)) this.ui.timeline.showCaption(isZh() ? `${t(said)}${tx.invention(x.id, 'name', x.name)}` : `${said}${x.name.charAt(0).toLowerCase()}${x.name.slice(1)}`, '#8a6628');
     }
   }
 

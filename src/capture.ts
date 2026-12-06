@@ -46,6 +46,8 @@ export interface CaptureOptions {
   zoom: number | null;
   /** The video has the atlas's music: its credit is shown at the end. */
   music: boolean;
+  /** ?mood=folk or ceremonial: every tradition plays that theme throughout (else the reader's setting, as Auto). */
+  mood: 'folk' | 'ceremonial' | null;
 }
 
 export function captureOptions(): CaptureOptions | null {
@@ -67,6 +69,7 @@ export function captureOptions(): CaptureOptions | null {
     credit: q.get('credit') ?? 'greenere.github.io/the-world-we-know',
     zoom: q.has('zoom') ? num('zoom', 3) : null,
     music: q.get('music') === '1',
+    mood: q.get('mood') === 'folk' || q.get('mood') === 'ceremonial' ? (q.get('mood') as 'folk' | 'ceremonial') : null,
   };
 }
 
