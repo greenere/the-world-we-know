@@ -431,7 +431,7 @@ europe,north-atlantic-west,1497,3,high,hoc,
 iberia,brazil-coast,1500,2,high,hoc,Cabral sights Brazil; the coast is charted by Coelho and Vespucci in 1501–1502
 iberia,north-atlantic-east,1500,4,high,hoc,
 germany,pampas,1502,1,low,waldseemuller,
-germany,south-america,1507,2,high,waldseemuller,A new continent named America
+germany,south-america,1507,1,high,waldseemuller,A new continent named America; its Pacific coast is a guess
 germany,north-america,1507,1,medium,waldseemuller,
 iberia,caribbean,1510,4,high,hoc,
 france,woodlands-southeast,1524,2,high,hoc,Verrazzano
@@ -509,6 +509,8 @@ iberia,pacific-south,1600,3,medium,hoc,
 iberia,pacific-central,1600,3,medium,hoc,
 iberia,tuamotu,1606,2,medium,hoc,
 iberia,remote-melanesia,1606,2,high,hoc,Quirós at Espiritu Santo
+iberia,tarim,1615,3,high,trigault-ricci,Bento de Góis crosses from Lahore through the Tarim basin to China (1603–1605)
+iberia,tibet,1626,3,high,andrade-1626,António de Andrade reaches Tsaparang in western Tibet (1624)
 germany,australia-north,1606,2,high,tasman,The Duyfken on Cape York
 nusantara,australia-north,1720,3,medium,macknight-1976,"Marege', the trepang coast"
 germany,magellan-strait,1616,4,high,hoc,Le Maire and Schouten round Cape Horn

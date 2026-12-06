@@ -1,0 +1,25 @@
+{
+  "id": "tome-pires",
+  "name": "Tomé Pires's embassy to the Ming",
+  "traveler": "Tomé Pires",
+  "years": "1517–1524",
+  "kind": "envoy",
+  "viewpoint": "iberia",
+  "summary": "Tomé Pires, an apothecary who wrote the Suma Oriental at Malacca, sails with Fernão Pires de Andrade's fleet as Manuel I's ambassador to the Zhengde Emperor. The embassy waits at Canton, then travels north to Nanjing, where the emperor receives it briefly, and on to Beijing. But the emperor dies, news of Malacca's conquest and of Simão de Andrade's raids turns the court against the Portuguese, and Pires is sent back to Canton a prisoner.",
+  "source": "barros-iii",
+  "confidence": "medium",
+  "stops": [
+    {"year": 1517, "place": "Malacca", "lat": 2.19, "lon": 102.25, "note": "Fernão Pires de Andrade's fleet carries Tomé Pires as Manuel I's ambassador to the Ming.", "date": "June 1517"},
+    {"year": 1517, "place": "Tamão", "lat": 22.4, "lon": 113.8, "note": "At the mouth of the Pearl River the fleet waits a month for leave to go up.", "by": "sea", "date": "15 August 1517"},
+    {"year": 1517, "place": "Canton", "lat": 23.13, "lon": 113.26, "note": "A cannon salute alarms the city. The embassy is lodged and waits two years for word from the court.", "by": "river"},
+    {"waypoint": true, "lat": 25.25, "lon": 114.32},
+    {"waypoint": true, "lat": 28.68, "lon": 115.86},
+    {"year": 1520, "place": "Nanjing", "lat": 32.06, "lon": 118.78, "note": "Over the Meiling pass and down the rivers to the Yangzi. The Zhengde Emperor, touring the south, grants a quick audience and sends them on to Beijing.", "by": "river", "date": "May 1520"},
+    {"year": 1520, "place": "Beijing", "lat": 39.9, "lon": 116.4, "note": "Twice a month they prostrate before a wall of the Forbidden City, waiting for an audience that never comes. The emperor dies in April 1521.", "by": "land"},
+    {"year": 1521, "place": "Canton", "lat": 23.13, "lon": 113.26, "note": "Sent back south as prisoners while Ming ships fight the Portuguese at Tamão. Pires dies in captivity, by one account in 1524.", "by": "land", "date": "September 1521"}
+  ],
+  "informs": [
+    {"region": "jiangnan", "level": 3, "homeKnows": 1524, "confidence": "medium", "note": "Letters from the Canton prison"},
+    {"region": "hebei", "level": 2, "homeKnows": 1524, "confidence": "medium", "note": "Beijing"}
+  ]
+}

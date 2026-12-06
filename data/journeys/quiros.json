@@ -1,0 +1,30 @@
+{
+  "id": "quiros",
+  "name": "Queirós to Espíritu Santo",
+  "traveler": "Pedro Fernandes de Queirós",
+  "years": "1605–1606",
+  "kind": "fleet",
+  "viewpoint": "iberia",
+  "summary": "Queirós, a Portuguese pilot in Spain's service, sails from Peru to find the great southern continent and claim it for Spain and the Church. Through the Tuamotus and the northern Cook Islands he reaches the island he takes for the continent itself and names it Austrialia del Espíritu Santo. A few weeks later his flagship is separated from the others, perhaps by mutiny, and sails home to Mexico; he spends the rest of his life petitioning the king for another voyage.",
+  "source": "quiros-voyages",
+  "confidence": "high",
+  "by": "sea",
+  "lifts": false,
+  "stops": [
+    {"year": 1605, "place": "Callao", "lat": -12.05, "lon": -77.15, "note": "Three ships sail under Queirós to find the southern continent.", "date": "21 December 1605"},
+    {"waypoint": true, "lat": -20.0, "lon": -100.0},
+    {"year": 1606, "place": "Henderson Island", "lat": -24.37, "lon": -128.32, "note": "The first land, near what is now Pitcairn.", "by": "sea", "date": "January 1606"},
+    {"year": 1606, "place": "Tuamotu atolls", "lat": -18.0, "lon": -140.5, "note": "Through the low coral islands of the Tuamotus.", "by": "sea", "date": "February 1606"},
+    {"year": 1606, "place": "Rakahanga", "lat": -10.03, "lon": -161.08, "note": "Gente Hermosa, the island of beautiful people, in the northern Cook Islands.", "by": "sea", "date": "March 1606"},
+    {"year": 1606, "place": "Taumako", "lat": -9.95, "lon": 167.2, "note": "In the Duff Islands the chief Tumai tells them of many lands to the south.", "by": "sea", "date": "April 1606"},
+    {"year": 1606, "place": "Espíritu Santo", "lat": -15.1, "lon": 166.9, "note": "Queirós takes the island for the southern continent, names it Austrialia del Espíritu Santo, and founds a city, Nueva Jerusalén, on the bay.", "by": "sea", "date": "May 1606"},
+    {"waypoint": true, "lat": 5.0, "lon": 172.0},
+    {"waypoint": true, "lat": 25.0, "lon": 180.0},
+    {"waypoint": true, "lat": 36.0, "lon": -150.0},
+    {"year": 1606, "place": "Acapulco", "lat": 16.85, "lon": -99.9, "note": "Separated from the other ships on the night of 11 June, perhaps by mutiny, Queirós sails north and home to Mexico.", "by": "sea", "date": "November 1606"}
+  ],
+  "informs": [
+    {"region": "remote-melanesia", "level": 2, "homeKnows": 1607, "confidence": "high", "note": "Austrialia del Espíritu Santo"},
+    {"region": "tuamotu", "level": 2, "homeKnows": 1607, "confidence": "medium"}
+  ]
+}

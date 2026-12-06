@@ -1,0 +1,35 @@
+{
+  "id": "covilha",
+  "name": "Pêro da Covilhã's secret journey to India",
+  "traveler": "Pêro da Covilhã",
+  "years": "1487–1493",
+  "kind": "envoy",
+  "viewpoint": "iberia",
+  "summary": "João II sends Pêro da Covilhã, a squire who speaks Arabic, overland to find where the spices grow and the land of Prester John, while Dias goes round by sea. Disguised as a merchant, he sees Calicut, Goa and Hormuz and sails down Africa's east coast to Sofala, then sends the king a report on the trade and the sea route to India. He reaches Ethiopia, where the emperor honours him and never lets him leave.",
+  "source": "alvares-preste",
+  "confidence": "medium",
+  "stops": [
+    {"year": 1487, "place": "Santarém", "lat": 39.24, "lon": -8.69, "note": "Covilhã and Afonso de Paiva set out on the king's orders, with a map of the Indian Ocean and a letter of credence for all the countries of the world.", "date": "7 May 1487"},
+    {"year": 1487, "place": "Barcelona", "lat": 41.38, "lon": 2.17, "note": "Overland across Spain.", "by": "land"},
+    {"year": 1487, "place": "Naples", "lat": 40.85, "lon": 14.27, "note": "The Medici's bankers pay their bills of exchange.", "by": "sea"},
+    {"year": 1487, "place": "Rhodes", "lat": 36.44, "lon": 28.22, "note": "They buy a stock of honey so they can pass as merchants.", "by": "sea"},
+    {"year": 1487, "place": "Alexandria", "lat": 31.2, "lon": 29.92, "note": "Both men fall ill with fever.", "by": "sea"},
+    {"year": 1488, "place": "Cairo", "lat": 30.04, "lon": 31.24, "note": "Up the Nile, then a caravan to the Red Sea.", "by": "river"},
+    {"year": 1488, "place": "El-Tor", "lat": 28.24, "lon": 33.62, "note": "A port on the Sinai shore of the Red Sea.", "by": "land"},
+    {"year": 1488, "place": "Aden", "lat": 12.79, "lon": 45.03, "note": "The two part here: Paiva for Ethiopia, Covilhã for India. They agree to meet in Cairo.", "by": "sea"},
+    {"year": 1488, "place": "Calicut", "lat": 11.25, "lon": 75.78, "note": "Across the ocean in a trading dhow to the hub of the pepper trade.", "by": "sea", "city": "calicut"},
+    {"year": 1488, "place": "Goa", "lat": 15.5, "lon": 73.83, "note": "North along the Malabar coast.", "by": "sea"},
+    {"year": 1489, "place": "Hormuz", "lat": 27.1, "lon": 56.45, "note": "The great market at the mouth of the Persian Gulf.", "by": "sea"},
+    {"year": 1490, "place": "Sofala", "lat": -20.15, "lon": 34.73, "note": "Down Africa's east coast to the farthest port the Arab ships reach. He learns the sea runs on south.", "by": "sea"},
+    {"year": 1491, "place": "El-Tor", "lat": 28.24, "lon": 33.62, "note": "Back up the Red Sea.", "by": "sea"},
+    {"year": 1491, "place": "Cairo", "lat": 30.04, "lon": 31.24, "note": "Paiva has died. Covilhã sends the king his report on the spice trade and the sea route to India by José Sapateiro.", "by": "land"},
+    {"year": 1492, "place": "Jeddah", "lat": 21.49, "lon": 39.19, "note": "The port of Mecca; he later told Álvares he went on to Mecca and Medina.", "by": "land"},
+    {"year": 1493, "place": "Zeila", "lat": 11.35, "lon": 43.47, "note": "Across the Red Sea to the African shore.", "by": "sea"},
+    {"year": 1493, "place": "The court of Prester John", "lat": 9.6, "lon": 39.5, "note": "Emperor Eskender gives him lands and a wife but will not let him leave. Álvares finds him there in 1520, thirty years later.", "by": "land"}
+  ],
+  "informs": [
+    {"region": "east-africa-coast", "level": 2, "homeKnows": 1491, "confidence": "medium", "note": "Covilhã's report on Sofala"},
+    {"region": "malabar", "level": 2, "homeKnows": 1491, "confidence": "medium", "note": "Covilhã's report on Calicut"},
+    {"region": "persian-gulf", "level": 2, "homeKnows": 1491, "confidence": "medium"}
+  ]
+}

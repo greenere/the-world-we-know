@@ -1,0 +1,23 @@
+{
+  "id": "albuquerque-malacca",
+  "name": "Albuquerque takes Malacca",
+  "traveler": "Afonso de Albuquerque",
+  "years": "1511–1512",
+  "kind": "fleet",
+  "viewpoint": "iberia",
+  "summary": "Malacca commands the strait through which all the trade between India and China passes. Albuquerque sails from Cochin with eighteen ships, demands the release of Portuguese prisoners, and after two assaults on the bridge at the heart of the city takes it in August 1511. From Malacca he sends ships on to the Spice Islands and envoys to Siam and Pegu.",
+  "source": "albuquerque-commentaries",
+  "confidence": "high",
+  "by": "sea",
+  "lifts": false,
+  "stops": [
+    {"year": 1511, "place": "Cochin", "lat": 9.97, "lon": 76.24, "note": "Eighteen ships and over a thousand men, Portuguese and Malabari, sail against the monsoon's end; there is no turning back until it changes.", "date": "April 1511"},
+    {"year": 1511, "place": "Malacca", "lat": 2.19, "lon": 102.25, "note": "Flags, trumpets and a half-hour salvo in the harbour. Albuquerque demands the Portuguese captives taken in 1509.", "by": "sea", "date": "1 July 1511"},
+    {"year": 1511, "place": "Malacca", "lat": 2.19, "lon": 102.25, "note": "After the assaults on the bridge, the city falls and is sacked; Albuquerque begins a fortress.", "date": "24 August 1511"},
+    {"year": 1512, "place": "Off Pasai", "lat": 5.27, "lon": 97.49, "note": "Homeward, the flagship Flor do Mar founders off Sumatra with the plunder of Malacca.", "by": "sea", "date": "January 1512"},
+    {"year": 1512, "place": "Cochin", "lat": 9.97, "lon": 76.24, "note": "Back in India.", "by": "sea"}
+  ],
+  "informs": [
+    {"region": "malacca-strait", "level": 4, "homeKnows": 1512, "confidence": "high", "note": "Malacca taken"}
+  ]
+}

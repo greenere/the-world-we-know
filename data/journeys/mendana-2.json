@@ -1,0 +1,30 @@
+{
+  "id": "mendana-2",
+  "name": "Mendaña's second voyage: the Marquesas and Santa Cruz",
+  "traveler": "Álvaro de Mendaña, Isabel Barreto and Pedro Fernandes de Queirós",
+  "years": "1595–1596",
+  "kind": "fleet",
+  "viewpoint": "iberia",
+  "summary": "Mendaña sails again to settle the Solomons, with four ships and 378 men, women and children, his wife Isabel Barreto among them. They find the Marquesas, where some 200 islanders are killed, and then Nendö, which they name Santa Cruz. The settlement there collapses in fever and violence; Mendaña dies, and his chief pilot Queirós brings the surviving ship to Manila without charts.",
+  "source": "quiros-voyages",
+  "confidence": "high",
+  "by": "sea",
+  "lifts": false,
+  "stops": [
+    {"year": 1595, "place": "Callao", "lat": -12.05, "lon": -77.15, "note": "Four ships and 378 men, women and children sail to found a colony in the Solomons.", "date": "9 April 1595"},
+    {"waypoint": true, "lat": -12.0, "lon": -100.0},
+    {"waypoint": true, "lat": -10.5, "lon": -125.0},
+    {"year": 1595, "place": "Marquesas", "lat": -9.97, "lon": -139.1, "note": "Four hundred islanders come out in canoes. Mendaña names the islands for the viceroy's wife; when they leave two weeks later, Queirós reckons 200 Marquesans have been killed.", "by": "sea", "date": "21 July 1595"},
+    {"waypoint": true, "lat": -10.0, "lon": -160.0},
+    {"waypoint": true, "lat": -10.5, "lon": 175.0},
+    {"year": 1595, "place": "Santa Cruz", "lat": -10.75, "lon": 165.8, "note": "At Graciosa Bay on Nendö a settlement is begun. Fever and killings follow; Mendaña dies on 18 October.", "by": "sea", "date": "8 September 1595"},
+    {"waypoint": true, "lat": -2.0, "lon": 162.0},
+    {"waypoint": true, "lat": 8.0, "lon": 155.0},
+    {"waypoint": true, "lat": 13.0, "lon": 146.0},
+    {"year": 1596, "place": "Manila", "lat": 14.58, "lon": 120.97, "note": "Queirós brings the San Gerónimo into Manila Bay without charts. Of the 378 who left Peru, about 100 survive.", "by": "sea", "date": "11 February 1596"}
+  ],
+  "informs": [
+    {"region": "marquesas", "level": 2, "homeKnows": 1596, "confidence": "high", "note": "Las Marquesas de Mendoza"},
+    {"region": "remote-melanesia", "level": 1, "homeKnows": 1596, "confidence": "medium", "note": "Santa Cruz"}
+  ]
+}

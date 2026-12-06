@@ -1,0 +1,34 @@
+{
+  "id": "mendana",
+  "name": "Mendaña to the Solomon Islands",
+  "traveler": "Álvaro de Mendaña",
+  "years": "1567–1569",
+  "kind": "fleet",
+  "viewpoint": "iberia",
+  "summary": "Two ships sail west from Peru in search of the southern land and the isles of gold that Inca tales spoke of. After eighty days they find a great island, Santa Isabel, and explore Guadalcanal, Malaita and Makira, where trade for food turns again and again into violence. The islands are named the Solomons on the way home, a long voyage north past Wake Island and across to Mexico.",
+  "source": "mendana-1568",
+  "confidence": "high",
+  "by": "sea",
+  "lifts": false,
+  "stops": [
+    {"year": 1567, "place": "Callao", "lat": -12.05, "lon": -77.15, "note": "Los Reyes and Todos Santos sail with about 150 sailors, soldiers, priests and slaves.", "date": "20 November 1567"},
+    {"waypoint": true, "lat": -14.0, "lon": -100.0},
+    {"waypoint": true, "lat": -12.0, "lon": -130.0},
+    {"waypoint": true, "lat": -9.0, "lon": -160.0},
+    {"year": 1568, "place": "Nui", "lat": -7.24, "lon": 177.15, "note": "A small island is sighted, probably Nui in Tuvalu.", "by": "sea", "date": "January 1568"},
+    {"year": 1568, "place": "Santa Isabel", "lat": -8.1, "lon": 159.2, "note": "A great island: the expedition has found the islands later called the Solomons.", "by": "sea", "date": "7 February 1568"},
+    {"year": 1568, "place": "Guadalcanal", "lat": -9.43, "lon": 160.0, "note": "A brigantine built on Santa Isabel explores Guadalcanal, Malaita and Choiseul.", "by": "sea"},
+    {"year": 1568, "place": "Makira", "lat": -10.6, "lon": 161.8, "note": "San Cristóbal, the last island. A council of captains and pilots decides to sail home.", "by": "sea"},
+    {"waypoint": true, "lat": -3.0, "lon": 166.0},
+    {"waypoint": true, "lat": 8.0, "lon": 168.0},
+    {"year": 1568, "place": "Wake Island", "lat": 19.3, "lon": 166.6, "note": "A lonely atoll on the long way north, probably Wake.", "by": "sea"},
+    {"waypoint": true, "lat": 30.0, "lon": 180.0},
+    {"waypoint": true, "lat": 30.0, "lon": -140.0},
+    {"year": 1569, "place": "Colima coast", "lat": 19.1, "lon": -104.4, "note": "After months of storms and scurvy they reach Mexico.", "by": "sea", "date": "January 1569"},
+    {"year": 1569, "place": "Callao", "lat": -12.05, "lon": -77.15, "note": "Home to Peru.", "by": "sea"}
+  ],
+  "informs": [
+    {"region": "near-oceania", "level": 2, "homeKnows": 1569, "confidence": "high", "note": "Mendaña in the Solomons"},
+    {"region": "west-polynesia-sea", "level": 1, "homeKnows": 1569, "confidence": "medium"}
+  ]
+}

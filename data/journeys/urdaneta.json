@@ -1,0 +1,30 @@
+{
+  "id": "urdaneta",
+  "name": "Urdaneta finds the way back across the Pacific",
+  "traveler": "Andrés de Urdaneta and Felipe de Salcedo",
+  "years": "1565",
+  "kind": "sailor",
+  "parent": "legazpi",
+  "fork": "Cebu",
+  "viewpoint": "iberia",
+  "summary": "Every Spanish ship that had tried to sail east from Asia had been driven back. Urdaneta, a veteran of the Loaísa expedition, takes the San Pedro north-east to the 38th parallel, where the westerlies carry it across the ocean to California and down the coast to Acapulco. His route, the tornaviaje, is the one the Manila galleons follow for 250 years.",
+  "source": "legazpi-relation",
+  "confidence": "high",
+  "by": "sea",
+  "stops": [
+    {"year": 1565, "place": "Cebu", "lat": 10.3, "lon": 123.9, "note": "Urdaneta pilots the San Pedro under Legazpi's 17-year-old grandson Felipe de Salcedo, sailing with the south-west monsoon.", "date": "1 June 1565"},
+    {"year": 1565, "place": "San Bernardino Strait", "lat": 12.55, "lon": 124.25, "note": "Out through the islands to the open ocean."},
+    {"waypoint": true, "lat": 22.0, "lon": 133.0},
+    {"waypoint": true, "lat": 32.0, "lon": 142.0},
+    {"year": 1565, "place": "The westerlies", "lat": 38.0, "lon": 155.0, "note": "North-east to the 38th parallel, where steady westerly winds carry them across the ocean."},
+    {"waypoint": true, "lat": 39.0, "lon": 175.0},
+    {"waypoint": true, "lat": 38.0, "lon": -160.0},
+    {"waypoint": true, "lat": 36.0, "lon": -135.0},
+    {"year": 1565, "place": "Santa Catalina Island", "lat": 33.38, "lon": -118.42, "note": "Land at last, off California.", "date": "18 September 1565"},
+    {"year": 1565, "place": "Acapulco", "lat": 16.85, "lon": -99.9, "note": "Four months and eight days at sea; only 18 men are still strong enough to work the ship. The way back across the Pacific is found.", "date": "8 October 1565"}
+  ],
+  "informs": [
+    {"region": "pacific-north", "level": 3, "homeKnows": 1566, "confidence": "high", "note": "The tornaviaje"},
+    {"region": "pacific-central", "level": 3, "homeKnows": 1566, "confidence": "high"}
+  ]
+}

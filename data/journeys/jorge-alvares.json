@@ -1,0 +1,21 @@
+{
+  "id": "jorge-alvares",
+  "name": "Jorge Álvares reaches China",
+  "traveler": "Jorge Álvares",
+  "years": "1513–1514",
+  "kind": "merchant",
+  "viewpoint": "iberia",
+  "summary": "Two years after Malacca falls, Jorge Álvares sails north with a small fleet of junks and lands on an island at the mouth of the Pearl River, the first Portuguese on Chinese soil. He raises a padrão and trades; the island the Portuguese call Tamão, perhaps Lintin or Lantau, becomes their first foothold in China.",
+  "source": "barros-iii",
+  "confidence": "medium",
+  "by": "sea",
+  "stops": [
+    {"year": 1513, "place": "Malacca", "lat": 2.19, "lon": 102.25, "note": "Álvares sails in a junk from Pegu with five other junks, under licence from Malacca's captain.", "date": "May 1513"},
+    {"year": 1513, "place": "Tamão", "lat": 22.4, "lon": 113.8, "note": "On an island at the mouth of the Pearl River he raises a padrão, the first Portuguese on Chinese soil, and trades.", "by": "sea"},
+    {"year": 1514, "place": "Malacca", "lat": 2.19, "lon": 102.25, "note": "Back with news of Canton's riches.", "by": "sea"}
+  ],
+  "informs": [
+    {"region": "south-china-sea", "level": 3, "homeKnows": 1514, "confidence": "high"},
+    {"region": "lingnan", "level": 2, "homeKnows": 1514, "confidence": "medium", "note": "The Pearl River and Canton"}
+  ]
+}

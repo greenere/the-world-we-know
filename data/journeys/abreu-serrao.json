@@ -1,0 +1,31 @@
+{
+  "id": "abreu-serrao",
+  "name": "Abreu and Serrão to the Spice Islands",
+  "traveler": "António de Abreu and Francisco Serrão",
+  "years": "1511–1512",
+  "kind": "fleet",
+  "parent": "albuquerque-malacca",
+  "fork": "Malacca",
+  "viewpoint": "iberia",
+  "summary": "Guided by Malay pilots, three ships sail east from Malacca along Java and the Lesser Sundas to Banda, the world's only source of nutmeg and mace. Abreu brings the first spices bought at their source back to Malacca. Serrão is wrecked, makes his way to Ambon, and goes on to Ternate, where he becomes the sultan's adviser and writes the letters about the Spice Islands that help send his friend Magellan west.",
+  "source": "barros-iii",
+  "confidence": "high",
+  "by": "sea",
+  "stops": [
+    {"year": 1511, "place": "Malacca", "lat": 2.19, "lon": 102.25, "note": "António de Abreu and Francisco Serrão take three ships east with Malay pilots.", "date": "November 1511"},
+    {"year": 1511, "place": "Gresik", "lat": -7.16, "lon": 112.65, "note": "On Java's north coast, where Serrão marries a Javanese woman who sails on with him.", "by": "sea"},
+    {"waypoint": true, "lat": -7.6, "lon": 117.0},
+    {"waypoint": true, "lat": -7.7, "lon": 121.5},
+    {"waypoint": true, "lat": -6.2, "lon": 126.0},
+    {"year": 1512, "place": "Banda Islands", "lat": -4.53, "lon": 129.9, "note": "The only source of nutmeg and mace. A month of buying, with cloves from Banda's market.", "by": "sea", "date": "early 1512"},
+    {"year": 1512, "place": "Hitu, Ambon", "lat": -3.6, "lon": 128.2, "note": "Serrão's junk is wrecked; his men seize the boat of the islanders who come to plunder them and land at Hitu. From here the sultan of Ternate calls him north.", "by": "sea"},
+    {"waypoint": true, "lat": -4.5, "lon": 125.0},
+    {"waypoint": true, "lat": -7.0, "lon": 118.0},
+    {"year": 1512, "place": "Malacca", "lat": 2.19, "lon": 102.25, "note": "Abreu returns with the first spices the Portuguese have bought at their source.", "by": "sea", "date": "December 1512"}
+  ],
+  "informs": [
+    {"region": "moluccas", "level": 3, "homeKnows": 1512, "confidence": "high", "note": "Banda and Ambon"},
+    {"region": "java-sea", "level": 3, "homeKnows": 1512, "confidence": "high"},
+    {"region": "lesser-sunda", "level": 2, "homeKnows": 1512, "confidence": "high"}
+  ]
+}

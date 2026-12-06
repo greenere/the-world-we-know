@@ -1,0 +1,36 @@
+{
+  "id": "de-soto",
+  "name": "De Soto through the Southeast",
+  "traveler": "Hernando de Soto and Luis de Moscoso",
+  "years": "1539–1543",
+  "kind": "military",
+  "viewpoint": "iberia",
+  "summary": "Rich from the conquest of Peru, Hernando de Soto lands in Florida with over 600 men and 220 horses to find another golden kingdom. For four years the army wanders through the great Mississippian chiefdoms of the Southeast, seizing food, porters and women, fighting at Mabila, and crossing the Mississippi. De Soto dies on its banks in 1542; under Luis de Moscoso about 300 survivors build boats, float down the river and reach Mexico. They leave the only European description of these societies before epidemics swept them away.",
+  "source": "elvas",
+  "confidence": "medium",
+  "by": "land",
+  "lifts": false,
+  "stops": [
+    {"year": 1539, "place": "Havana", "lat": 23.14, "lon": -82.36, "note": "Nine ships, over 600 men and 220 horses sail from Cuba.", "date": "May 1539"},
+    {"year": 1539, "place": "Tampa Bay", "lat": 27.6, "lon": -82.65, "note": "Ashore at the bay they call Espíritu Santo. They find Juan Ortiz, a survivor of Narváez's expedition who has lived among the Mocoso and becomes their interpreter.", "by": "sea", "date": "May 1539"},
+    {"year": 1539, "place": "Anhaica", "lat": 30.44, "lon": -84.27, "note": "The winter camp in the Apalachee capital, beside today's Tallahassee.", "date": "October 1539"},
+    {"year": 1540, "place": "Cofitachequi", "lat": 34.25, "lon": -80.6, "note": "The Lady of Cofitachequi gives them pearls; they take her with them as a hostage.", "date": "May 1540"},
+    {"year": 1540, "place": "Joara", "lat": 35.75, "lon": -81.68, "note": "Into the foothills of the Appalachians."},
+    {"year": 1540, "place": "Coosa", "lat": 34.55, "lon": -84.87, "note": "A month in the great chiefdom of Coosa.", "date": "July 1540"},
+    {"year": 1540, "place": "Mabila", "lat": 32.1, "lon": -87.4, "note": "Tuskaloosa's warriors attack. The Spanish burn the town and win, but lose most of their baggage and a quarter of their horses.", "date": "18 October 1540"},
+    {"year": 1540, "place": "Chicaza", "lat": 34.26, "lon": -88.7, "note": "Winter among the Chickasaw, who burn their camp when de Soto demands porters."},
+    {"year": 1541, "place": "The Mississippi", "lat": 34.55, "lon": -90.55, "note": "They reach the great river and build barges to cross it.", "date": "8 May 1541"},
+    {"year": 1541, "place": "Casqui", "lat": 35.27, "lon": -90.55, "note": "The town at Parkin, Arkansas; its people raise a cross on their mound for him."},
+    {"year": 1541, "place": "Tula", "lat": 34.4, "lon": -93.6, "note": "On the Caddo River the people fight harder than any yet.", "date": "October 1541"},
+    {"year": 1541, "place": "Autiamque", "lat": 34.45, "lon": -92.2, "note": "Winter camp on the Arkansas River. Juan Ortiz dies, and with him their way of speaking to the people."},
+    {"year": 1542, "place": "Guachoya", "lat": 33.6, "lon": -91.2, "note": "De Soto dies of fever. His men sink his body in the river so that the people will not learn he was mortal.", "date": "21 May 1542"},
+    {"year": 1542, "place": "East Texas", "lat": 31.6, "lon": -94.6, "note": "Under Luis de Moscoso they try to walk to Mexico, but turn back in the dry country of the hunters."},
+    {"year": 1543, "place": "Aminoya", "lat": 34.0, "lon": -91.0, "note": "Back on the Mississippi they spend the winter building seven boats."},
+    {"year": 1543, "place": "Mouth of the Mississippi", "lat": 29.15, "lon": -89.25, "note": "Down the river, chased by war canoes, and out into the Gulf.", "by": "river", "date": "July 1543"},
+    {"year": 1543, "place": "Pánuco", "lat": 22.05, "lon": -98.18, "note": "About 300 survivors, dressed in skins, reach the Spanish town on the Pánuco.", "by": "sea", "date": "September 1543"}
+  ],
+  "informs": [
+    {"region": "woodlands-southeast", "level": 3, "homeKnows": 1543, "confidence": "high", "note": "De Soto's march through the Southeast"},
+    {"region": "mississippi", "level": 2, "homeKnows": 1543, "confidence": "medium"}
+  ]
+}

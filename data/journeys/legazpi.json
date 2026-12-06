@@ -1,0 +1,28 @@
+{
+  "id": "legazpi",
+  "name": "Legazpi to the Philippines",
+  "traveler": "Miguel López de Legazpi",
+  "years": "1564–1565",
+  "kind": "fleet",
+  "viewpoint": "iberia",
+  "summary": "Sent by Philip II from New Spain, Legazpi crosses the Pacific with five ships and about 500 men, many of them born in Mexico, and the friar-navigator Andrés de Urdaneta. After Guam they reach Samar and make blood compacts with the datus of Samar and Bohol, then found a Spanish town at Cebu: the start of 333 years of Spanish rule in the Philippines, and of the Manila galleon trade.",
+  "source": "legazpi-relation",
+  "confidence": "high",
+  "by": "sea",
+  "lifts": false,
+  "stops": [
+    {"year": 1564, "place": "Barra de Navidad", "lat": 19.2, "lon": -104.68, "note": "Five ships and about 500 soldiers, sailors and friars, with Urdaneta as adviser and navigator.", "date": "21 November 1564"},
+    {"waypoint": true, "lat": 12.0, "lon": -130.0},
+    {"waypoint": true, "lat": 10.0, "lon": -160.0},
+    {"waypoint": true, "lat": 10.0, "lon": 170.0},
+    {"year": 1565, "place": "Guam", "lat": 13.44, "lon": 144.7, "note": "They anchor after 93 days, take on water, and fight the Chamorro.", "by": "sea", "date": "January 1565"},
+    {"year": 1565, "place": "Samar", "lat": 11.6, "lon": 125.5, "note": "The Philippines. Legazpi makes a blood compact with Datu Urrao.", "by": "sea", "date": "13 February 1565"},
+    {"year": 1565, "place": "Limasawa", "lat": 9.93, "lon": 125.07, "note": "Received by Datu Bankaw.", "by": "sea"},
+    {"year": 1565, "place": "Bohol", "lat": 9.65, "lon": 123.85, "note": "The blood compact with Datu Sikatuna, who tells them about Cebu.", "by": "sea", "date": "16 March 1565"},
+    {"year": 1565, "place": "Cebu", "lat": 10.3, "lon": 123.9, "note": "Rajah Tupas resists and is beaten. Legazpi founds the Villa del Santísimo Nombre de Jesús, the first Spanish town in the islands.", "by": "sea", "date": "27 April 1565"}
+  ],
+  "informs": [
+    {"region": "philippines", "level": 4, "homeKnows": 1566, "confidence": "high", "note": "Legazpi at Cebu"},
+    {"region": "micronesia", "level": 3, "homeKnows": 1566, "confidence": "high"}
+  ]
+}

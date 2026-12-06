@@ -1,0 +1,26 @@
+{
+  "id": "xavier-japan",
+  "name": "Francis Xavier in Japan",
+  "traveler": "Francis Xavier",
+  "years": "1549–1552",
+  "kind": "traveler",
+  "viewpoint": "iberia",
+  "summary": "Francis Xavier, the first Jesuit in Asia, sails from Goa with Anjirō, a Japanese man he had met at Malacca, to bring Christianity to Japan. He lands at Kagoshima, preaches at Hirado and Yamaguchi, walks through winter to Kyoto hoping to see the emperor and finds the capital half ruined by war, and leaves congregations at Hirado, Yamaguchi and Bungo when he sails back after more than two years. His letters give Europe its first full picture of Japan.",
+  "source": "xavier-letters",
+  "confidence": "high",
+  "stops": [
+    {"year": 1549, "place": "Goa", "lat": 15.5, "lon": 73.83, "note": "Xavier sails for Japan with Anjirō, two other Japanese men, Cosme de Torres and Juan Fernández.", "date": "15 April 1549"},
+    {"year": 1549, "place": "Malacca", "lat": 2.19, "lon": 102.25, "note": "On to Malacca, where they take passage on a Chinese junk.", "by": "sea"},
+    {"year": 1549, "place": "Kagoshima", "lat": 31.6, "lon": 130.56, "note": "Ashore at Anjirō's home port. The daimyo Shimazu Takahisa receives him kindly.", "by": "sea", "date": "15 August 1549"},
+    {"year": 1550, "place": "Hirado", "lat": 33.37, "lon": 129.55, "note": "Portuguese ships trade here, and the lord lets him preach.", "by": "sea"},
+    {"year": 1550, "place": "Yamaguchi", "lat": 34.18, "lon": 131.47, "note": "He preaches in the streets of Ōuchi Yoshitaka's city in a poor cassock, with little success.", "by": "land"},
+    {"year": 1551, "place": "Kyoto", "lat": 35.01, "lon": 135.77, "note": "Through winter to the capital, hoping to see the emperor. The city is half in ruins from war, and he is not received.", "by": "land", "date": "January 1551"},
+    {"year": 1551, "place": "Yamaguchi", "lat": 34.18, "lon": 131.47, "note": "Back in fine clothes as the King of Portugal's envoy, with presents of a clock and a musical instrument. Ōuchi lets him preach, and a congregation grows.", "by": "land"},
+    {"year": 1551, "place": "Funai, Bungo", "lat": 33.24, "lon": 131.61, "note": "A Portuguese ship is in port, and the young lord Ōtomo Yoshishige welcomes him.", "by": "land"},
+    {"year": 1551, "place": "Shangchuan Island", "lat": 21.68, "lon": 112.8, "note": "Homeward, a storm puts him in at an island off Canton, and he resolves to try China next.", "by": "sea"},
+    {"year": 1552, "place": "Goa", "lat": 15.5, "lon": 73.83, "note": "Back in India; his letters about Japan go to Europe.", "by": "sea"}
+  ],
+  "informs": [
+    {"region": "japan", "level": 4, "homeKnows": 1552, "confidence": "high", "note": "Xavier's letters from Japan"}
+  ]
+}

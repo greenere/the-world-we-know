@@ -1,0 +1,24 @@
+{
+  "id": "balboa",
+  "name": "Balboa crosses Panama to the South Sea",
+  "traveler": "Vasco Núñez de Balboa",
+  "years": "1513–1514",
+  "kind": "military",
+  "viewpoint": "iberia",
+  "summary": "Told by Panquiaco, son of the cacique Comogre, of another sea and a kingdom rich in gold, Balboa marches from Santa María la Antigua across the Isthmus of Panama with 190 Spaniards, Native guides and allies, and a pack of dogs. On 25 September 1513 he sees the Pacific from a ridge, and four days later wades into it and claims it for Castile as the Mar del Sur.",
+  "source": "oviedo",
+  "confidence": "high",
+  "stops": [
+    {"year": 1513, "place": "Santa María la Antigua del Darién", "lat": 8.03, "lon": -77.06, "note": "Balboa sets out with 190 Spaniards, Native guides and a pack of dogs to find the sea Panquiaco spoke of.", "date": "1 September 1513"},
+    {"year": 1513, "place": "Careta", "lat": 8.85, "lon": -77.68, "note": "By brigantine and canoes along the coast to the land of his ally Careta.", "by": "sea"},
+    {"year": 1513, "place": "Ponca", "lat": 8.7, "lon": -77.9, "note": "Inland with a thousand of Careta's men; Ponca is beaten.", "by": "land", "date": "6 September 1513"},
+    {"year": 1513, "place": "The ridge above the Chucunaque", "lat": 8.62, "lon": -78.02, "note": "Going ahead of his men, Balboa sees the South Sea from the summit.", "by": "land", "date": "25 September 1513"},
+    {"year": 1513, "place": "Gulf of San Miguel", "lat": 8.42, "lon": -78.27, "note": "He wades in and claims the sea and all its shores for Castile, naming the bay for the archangel's feast day.", "by": "land", "date": "29 September 1513"},
+    {"year": 1513, "place": "Pearl Islands", "lat": 8.4, "lon": -78.9, "note": "In canoes toward the islands of the pearl-rich cacique Terarequí, against the October weather.", "by": "sea", "date": "October 1513"},
+    {"year": 1514, "place": "Santa María la Antigua del Darién", "lat": 8.03, "lon": -77.06, "note": "Back across the isthmus with gold and pearls. Word of the South Sea goes to Spain.", "by": "land", "date": "19 January 1514"}
+  ],
+  "informs": [
+    {"region": "central-america", "level": 3, "homeKnows": 1514, "confidence": "high", "note": "Balboa crosses the isthmus"},
+    {"region": "pacific-central", "level": 2, "homeKnows": 1514, "confidence": "high", "note": "The Mar del Sur"}
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "torres",
+  "name": "Torres sails through Torres Strait",
+  "traveler": "Luís Vaz de Torres",
+  "years": "1606–1607",
+  "kind": "fleet",
+  "parent": "quiros",
+  "fork": "Espíritu Santo",
+  "viewpoint": "iberia",
+  "summary": "Left behind at Espíritu Santo, Torres waits for Queirós in vain, then sails west for Manila. Contrary winds keep him off New Guinea's north coast, so he follows its south coast and threads the reefs and islands of the strait between New Guinea and Australia, the first European known to do so. His report is filed away in Manila, and the strait stays unknown to the rest of Europe until the British capture Manila in 1762.",
+  "source": "quiros-voyages",
+  "confidence": "medium",
+  "by": "sea",
+  "stops": [
+    {"year": 1606, "place": "Espíritu Santo", "lat": -15.1, "lon": 166.9, "note": "Torres waits for Queirós in vain, then sails west with two ships for Manila.", "date": "26 June 1606"},
+    {"year": 1606, "place": "Louisiade Archipelago", "lat": -11.5, "lon": 153.5, "note": "Probably Tagula. Contrary winds keep them off New Guinea's north coast, so they turn west along its south.", "by": "sea", "date": "14 July 1606"},
+    {"waypoint": true, "lat": -10.0, "lon": 148.0},
+    {"waypoint": true, "lat": -9.8, "lon": 144.5},
+    {"year": 1606, "place": "Torres Strait", "lat": -10.6, "lon": 142.3, "note": "The reefs and islands between New Guinea and Australia: the first known European passage of the strait.", "by": "sea", "date": "October 1606"},
+    {"waypoint": true, "lat": -9.0, "lon": 139.5},
+    {"waypoint": true, "lat": -6.5, "lon": 137.5},
+    {"year": 1606, "place": "Western New Guinea", "lat": -2.9, "lon": 132.0, "note": "The western end of New Guinea, after claiming the island for Spain on 18 October.", "by": "sea", "date": "27 October 1606"},
+    {"year": 1607, "place": "Ternate", "lat": 0.79, "lon": 127.38, "note": "Among the Spice Islands.", "by": "sea", "date": "January 1607"},
+    {"year": 1607, "place": "Manila", "lat": 14.58, "lon": 120.97, "note": "Torres writes his report to the king. It is filed away in Manila.", "by": "sea", "date": "May 1607"}
+  ],
+  "informs": [
+    {"region": "new-guinea", "level": 3, "homeKnows": 1608, "confidence": "medium", "note": "New Guinea's south coast"},
+    {"region": "coral-sea", "level": 2, "homeKnows": 1608, "confidence": "medium"}
+  ]
+}
